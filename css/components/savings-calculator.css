@@ -88,6 +88,11 @@
   transition: background var(--transition-fast);
 }
 
+.calculator-range-slider:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
 .calculator-range-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
@@ -222,7 +227,7 @@
 
 .package-pill-btn.is-active {
   background: var(--color-accent);
-  color: #FFFFFF;
+  color: var(--text-inverse);
   box-shadow: 0 2px 6px rgba(0, 119, 182, 0.3);
 }
 
@@ -321,7 +326,7 @@
 
 .btn-switch-pkg1:hover {
   background: var(--color-accent);
-  color: #FFFFFF;
+  color: var(--text-inverse);
   box-shadow: 0 2px 6px rgba(0, 119, 182, 0.3);
 }
 
@@ -481,7 +486,7 @@
 
 .intent-pill-btn.is-active {
   background: var(--color-accent);
-  color: #FFFFFF;
+  color: var(--text-inverse);
   box-shadow: 0 2px 6px rgba(0, 119, 182, 0.3);
 }
 

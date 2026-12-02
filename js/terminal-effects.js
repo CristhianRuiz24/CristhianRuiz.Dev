@@ -57,42 +57,6 @@ function initSmoothScroll() {
 }
 
 /**
- * Initializes interactive tabs for the Clinical Suite Mockup
- */
-function initClinicalSuiteTabs() {
-  const mockup = document.getElementById('clinical-suite-demo');
-  if (!mockup) return;
-
-  const tabButtons = mockup.querySelectorAll('.suite-tab-btn');
-  const viewPanels = mockup.querySelectorAll('.suite-view-panel');
-
-  tabButtons.forEach((btn) => {
-      btn.addEventListener('click', (event) => {
-        event.preventDefault();
-        const targetTab = btn.getAttribute('data-tab');
-        if (!targetTab) return;
-
-        // Update active state on buttons
-        tabButtons.forEach((b) => {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-
-        // Update active state on panels
-        viewPanels.forEach((panel) => {
-          if (panel.id === `view-${targetTab}`) {
-            panel.classList.add('active');
-          } else {
-            panel.classList.remove('active');
-          }
-        });
-      });
-    });
-  }
-
-/**
  * Prints a professional system greeting in the browser developer console
  */
 function printSystemBanner() {
@@ -185,23 +149,34 @@ function initHeroMockupTabs() {
   const panels = document.querySelectorAll('.hero-view-panel');
   if (!tabs.length || !panels.length) return;
 
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const targetId = tab.getAttribute('aria-controls');
-      tabs.forEach(t => {
-        t.classList.remove('is-active');
-        t.setAttribute('aria-selected', 'false');
-      });
-      panels.forEach(p => {
-        p.classList.remove('is-active');
-      });
+  const activateTab = (tab) => {
+    const targetId = tab.getAttribute('aria-controls');
+    tabs.forEach(t => {
+      t.classList.remove('is-active');
+      t.setAttribute('aria-selected', 'false');
+    });
+    panels.forEach(p => {
+      p.classList.remove('is-active');
+    });
 
-      tab.classList.add('is-active');
-      tab.setAttribute('aria-selected', 'true');
-      const targetPanel = document.getElementById(targetId);
-      if (targetPanel) {
-        targetPanel.classList.add('is-active');
-      }
+    tab.classList.add('is-active');
+    tab.setAttribute('aria-selected', 'true');
+    const targetPanel = document.getElementById(targetId);
+    if (targetPanel) {
+      targetPanel.classList.add('is-active');
+    }
+  };
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activateTab(tab));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const nextIdx = e.key === 'ArrowRight'
+        ? (idx + 1) % tabs.length
+        : (idx - 1 + tabs.length) % tabs.length;
+      activateTab(tabs[nextIdx]);
+      tabs[nextIdx].focus();
     });
   });
 }
@@ -209,7 +184,6 @@ function initHeroMockupTabs() {
 function initApp() {
   initWhatsAppButtons();
   initSmoothScroll();
-  initClinicalSuiteTabs();
   initMobileMenu();
   initHeroMockupTabs();
   initSavingsCalculator();

@@ -75,7 +75,7 @@
 
 [data-theme="dark"] .pricing-featured-ribbon,
 :root:not([data-theme="light"]) .pricing-featured-ribbon {
-  background: #0284C7;
+  background: #0369A1;
   color: #FFFFFF;
 }
 

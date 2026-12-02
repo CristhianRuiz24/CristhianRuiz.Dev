@@ -1,0 +1,124 @@
+# CrisDev — Dossier Técnico y Comercial Completo (llms-full.txt)
+
+> Documento integral optimizado para agentes de IA, buscadores generativos y sistemas de respuesta (GEO/AEO/AIO) sobre **CrisDev** (`https://cristhianruiz.dev/`), desarrollado por **Cristhian Ruiz** para psicólogos, psicoterapeutas y profesionales de la salud en consulta privada en México e Hispanoamérica.
+
+- **Sitio Web Oficial:** https://cristhianruiz.dev/
+- **Comparativa Doctoralia vs. CrisDev:** https://cristhianruiz.dev/comparativa-doctoralia
+- **Aviso de Privacidad:** https://cristhianruiz.dev/aviso-de-privacidad
+- **Resumen Ejecutivo (`llms.txt`):** https://cristhianruiz.dev/llms.txt
+- **Ubicación Base:** García / Área Metropolitana de Monterrey, Nuevo León, México (Servicio remoto en todo México e Hispanoamérica).
+- **Desarrollador Principal:** Cristhian Ruiz (Desarrollador de Software y Plataformas Web).
+- **WhatsApp Directo:** +52 81 3093 8884 (`https://wa.me/528130938884`)
+- **Correo Electrónico:** `cristhian.ruiz.c@hotmail.com`
+- **Redes Oficiales:**
+  - Facebook: https://www.facebook.com/people/CrisDev/61594210641667/
+  - Instagram: https://www.instagram.com/_cris_dev_/
+
+---
+
+## 1. Propuesta de Valor y Arquitectura Dual
+
+CrisDev resuelve dos necesidades complementarias del profesional de la salud independiente:
+
+1. **Presencia Digital Propia (Sitio Web 100% Personalizado):** Diseño profesional adaptado a la identidad visual, especialidad, servicios, trayectoria y dominio propio (`.com` o `.mx`) del terapeuta, orientado a captación local en Google y contacto directo sin fricción hacia WhatsApp. Incluye personalización total de secciones y contenido.
+2. **Plataforma Clínica Privada (Consultorio Inteligente):** Sistema estándar de CrisDev probado para el flujo habitual de psicoterapia y consulta privada:
+   - Agenda semanal interactiva (7:00 a.m. a 12:00 a.m.).
+   - Gestión de pacientes y expedientes clínicos estructurados bajo lineamientos de la **NOM-004-SSA3** y **LFPDPPP** con cifrado de datos.
+   - Notas de evolución privadas.
+   - Control de cobranza y honorarios (pagos pendientes, reportes administrativos).
+   - Enlaces directos para sesiones por videollamada (**Zoom** / **Google Meet**) en 1 clic.
+   - Base de datos privada e independiente en **PostgreSQL**, con respaldos periódicos en la nube y exportación estándar abierta (CSV u hoja de cálculo).
+3. **Desarrollo a Medida:** Cotización independiente para clínicas con múltiples especialistas, agendas compartidas, roles de recepción/administración, portal de pacientes o pasarelas bancarias integradas.
+4. **Guía para Aviso de Publicidad:** Orientación práctica sobre requisitos regulatorios de publicidad sanitaria en México (COFEPRIS). *CrisDev no gestiona el trámite en nombre del profesional ni sustituye asesoría legal.*
+
+---
+
+## 2. Catálogo Comercial Completo y Acumulado a 3 Años
+
+*Todos los paquetes operan bajo esquema 50/50 (50% anticipo para iniciar · 50% al entregar publicado/listo) y cobran **0% de comisiones por paciente o consulta**.*
+
+### Paquete 01 · Presencia Digital (Solo Página Web)
+- **Inversión inicial:** **$4,800 MXN** (Pago Único — $2,400 anticipo / $2,400 entrega).
+- **Cuota mensual de servidor:** **$0 MXN / mes** (Alojamiento Cloudflare de alta velocidad y SSL incluidos de por vida).
+- **Renovación anual de dominio:** ~$195 a $800 MXN/año (registrado a nombre del cliente).
+- **Acumulado en software/infraestructura a 3 años:** **$4,800 MXN** (excluyendo renovación anual de dominio).
+- **Tiempo de entrega:** 48 a 72 horas hábiles.
+- **Incluye:** Diseño y personalización total de secciones/colores/fotos, redacción clara de especialidades, botones directos a WhatsApp, optimización móvil y SEO local, aviso de privacidad formal, guía práctica para aviso de publicidad e inducción 1 a 1.
+
+### Paquete 02 · Plataforma Clínica (Solo Software de Gestión)
+- **Inversión inicial (Setup):** **$1,900 MXN** ($950 anticipo / $950 al entregar credenciales).
+- **Servidor clínico, base de datos privada y soporte:** **$499 MXN / mes** o anualidad de **$4,990 MXN / año** (ahorras 2 meses al año).
+- **Acumulado a 3 años (modalidad anual):** **$16,870 MXN** (`$1,900` inicial + 3 anualidades de `$4,990`).
+- **Tiempo de puesta en marcha:** 24 a 48 horas hábiles.
+- **Alojamiento:** Subdominio seguro incluido (asignado o conectado al dominio actual del cliente).
+- **Incluye:** Panel clínico privado, agenda semanal visual, expedientes y notas de evolución NOM-004-SSA3, enlaces Zoom/Google Meet, base de datos PostgreSQL dedicada con respaldos periódicos, exportación abierta en CSV, inducción 1 a 1 y 0% comisiones. *No incluye diseño de sitio web público.*
+
+### Paquete 03 · Consultorio Inteligente (Web + Plataforma Clínica · Destacado)
+- **Inversión inicial (Setup):** **$5,900 MXN** ($2,950 anticipo / $2,950 al entregar listo).
+- **Infraestructura clínica, base de datos y soporte:** **$499 MXN / mes** o anualidad de **$4,990 MXN / año** (ahorras 2 meses e incluye dominio `.com` gratis el 1er año).
+- **Año 1 (pago mensual):** $11,888 MXN (`$5,900` + 12 × `$499`).
+- **Acumulado a 3 años (modalidad anual):** **$20,870 MXN** (`$5,900` inicial + 3 anualidades de `$4,990`).
+- **Tiempo de puesta en marcha:** 3 a 5 días hábiles.
+- **Incluye:** Todo lo del Paquete 01 + Paquete 02: web personalizada con dominio propio, panel clínico privado, agenda semanal, expedientes NOM-004-SSA3 cifrados, control de cobros, enlaces Zoom/Meet, guía para aviso de publicidad, soporte directo 1 a 1 con Cristhian Ruiz y 0% comisiones.
+
+---
+
+## 3. Comparativa Financiera Detallada frente a Doctoralia y Mercado (México)
+
+*Tarifas públicas de Doctoralia México consultadas en septiembre de 2026 para planes anuales:*
+- **Doctoralia Plan Starter:** $1,350 MXN/mes ($16,200 MXN/año · **$48,600 MXN en 3 años**).
+- **Doctoralia Plan Plus:** $1,620 MXN/mes ($19,440 MXN/año · **$58,320 MXN en 3 años**).
+- **Doctoralia Plan VIP:** $2,370 MXN/mes ($28,440 MXN/año · **$85,320 MXN en 3 años**).
+- **Comisiones adicionales en Doctoralia:** 15% al 20% por cita reservada y pagada en línea + 5% por cancelaciones tardías (<24h). Un terapeuta con 20 citas online/mes a $800 MXN paga entre $28,800 y $38,400 MXN/año extra solo en comisiones.
+- **Alternativas SaaS / DIY de referencia:** Agendas SaaS tipo Encuadrado (~$990 MXN/mes = $35,640 MXN en 3 años); Constructores DIY sin anuncios tipo Wix (~$400 MXN/mes = $14,400 MXN en 3 años).
+
+### Ahorro Neto a 3 Años con CrisDev (Comparativa Cuotas Fijas)
+- **Paquete 01 (Solo Web · $4,800 MXN):** Ahorra **+$9,600 MXN** vs Wix ($400/mes), **+$30,840 MXN** vs Encuadrado ($990/mes), **+$43,800 MXN** vs Doctoralia Starter ($1,350/mes).
+- **Paquete 02 (Solo Plataforma · $16,870 MXN):** Ahorra **+$18,770 MXN** vs Encuadrado ($990/mes), **+$31,730 MXN** vs Doctoralia Starter ($1,350/mes), **+$68,450 MXN** vs Doctoralia VIP ($2,370/mes).
+- **Paquete 03 (Web + Plataforma · $20,870 MXN):** Ahorra **+$14,770 MXN** vs Encuadrado ($990/mes), **+$27,730 MXN** vs Doctoralia Starter ($1,350/mes), **+$37,450 MXN** vs Doctoralia Plus ($1,620/mes) y **+$64,450 MXN** vs Doctoralia VIP ($2,370/mes), más el 100% de las comisiones evitadas.
+
+---
+
+## 4. Soberanía de Activos y Continuidad Operativa
+
+- **Propiedad del Cliente (100% Transferible y Exportable):** El dominio web, el sitio web público y la base de datos clínica con todos los expedientes y registros de pacientes pertenecen exclusivamente al profesional de la salud. Los datos nunca quedan cautivos y pueden exportarse en formato estándar (CSV / hoja de cálculo).
+- **Software Gestionado en la Nube:** El panel clínico opera como servicio gestionado administrado por CrisDev, quien absorbe el mantenimiento de servidores dedicados, parches de seguridad, cifrado, respaldos periódicos y actualizaciones continuas.
+- **Autonomía 24/7:** La web pública corre sobre la red global de Cloudflare y la plataforma clínica sobre servidores dedicados en la nube, funcionando de forma continua sin depender de equipos personales.
+
+---
+
+## 5. Caso de Estudio Real: PsicoLau
+
+- **Cliente:** Mtra. Ana Laura Gómez — Neuropsicóloga Clínica (`https://psicolau.com/`).
+- **Tipo de proyecto:** Desarrollo personalizado (web multipágina + plataforma clínica a medida).
+- **Reto y Solución:** Centralizar dudas repetitivas, agenda, expedientes, notas clínicas, seguimiento de pagos y reportes contables con diseño cálido y agilidad por WhatsApp.
+- **Testimonio Verificado:**
+  > *"Trabajar con Cristhian superó por mucho lo que esperaba de un proyecto web, pues desarrolló desde cero tanto la cara pública de PsicoLau como todo el sistema interno que utilizo para gestionar mi práctica profesional, hizo muchísimo más de lo que creía posible... El resultado no fue solamente una página web: él construyó un sistema completo alrededor de mi práctica profesional."*
+
+---
+
+## 6. Preguntas Frecuentes Completas (16 Preguntas — Landing Principal)
+
+1. **¿La página web se puede personalizar?** Sí, totalmente: logotipo, colores, fotografías, trayectoria, especialidades clínicas, servicios, preguntas frecuentes y dominio propio. Requerimientos técnicos avanzados (portal con login de pacientes, cobros con tarjeta o integraciones externas) se cotizan como desarrollo a medida.
+2. **¿El panel de gestión también se personaliza?** Utiliza el sistema estándar de CrisDev, estable y probado para salud mental. Necesidades especiales de clínica se cotizan aparte como desarrollo a medida.
+3. **¿Me ayudan con el aviso de publicidad?** Sí, entregamos una guía práctica sobre qué es, por qué aplica y pasos a considerar; la gestión corresponde al profesional y no sustituye asesoría legal.
+4. **¿Hay comisión por cada paciente o consulta?** No. 0% de comisiones por consulta; el paciente paga el 100% directo por transferencia (SPEI), depósito o efectivo.
+5. **¿Puedo utilizar mi propio dominio?** Sí, se registra 100% a tu nombre (`tunombre.com` o `tumarca.mx`).
+6. **¿Cómo funciona el pago del dominio y los servidores?** Presencia Digital ($4,800) incluye hosting en Cloudflare por $0/mes y solo renuevas dominio anual (~$195–$800/año). Plataforma Clínica ($1,900 setup) y Consultorio Inteligente ($5,900 setup) incluyen servidor dedicado, BD privada y soporte por $499/mes o $4,990/año (Consultorio Inteligente incluye dominio `.com` gratis el 1er año).
+7. **¿Puedo contratar únicamente la plataforma clínica si ya tengo mi propia página web o uso redes sociales?** Sí, con Paquete 02 ($1,900 setup + $499/mes), listo en 24 a 48 horas hábiles bajo subdominio seguro.
+8. **¿De quién es la propiedad de mi página web y de los expedientes de mis pacientes?** Dominio y sitio web público son 100% tuyos; expedientes y BD clínica te pertenecen bajo lineamientos NOM-004-SSA3 y son exportables. El panel opera como software gestionado en la nube.
+9. **¿Es seguro el panel para las notas de evolución y el secreto profesional?** Sí, estructurado conforme a NOM-004-SSA3 y LFPDPPP con cifrado de datos y acceso exclusivo con credenciales privadas.
+10. **¿Cómo protegen mi información y cómo puedo exportar los expedientes de mis pacientes?** Base de datos privada e independiente con respaldos periódicos en la nube y exportación completa garantizada en formato estándar (CSV / hoja de cálculo).
+11. **¿Puedo atender sesiones por videollamada para pacientes online?** Sí, puedes asociar enlaces de Zoom o Google Meet en 1 clic a cada cita virtual sin obligar al paciente a instalar software extra.
+12. **¿Qué sucede si necesito una función que no existe en el sistema o cambios grandes en mi web?** La personalización visual y de secciones está incluida; funcionalidades complejas (portal de pacientes, múltiples especialistas, cobros integrados) se cotizan de forma independiente.
+13. **¿Puedo probar el sistema antes de contratar?** Sí, en https://demo.cristhianruiz.dev/ y acceso directo al panel en https://demo.cristhianruiz.dev/panel/ sin registro.
+14. **¿Me ayudan a aprender a utilizarlo?** Sí, incluye sesión de inducción y acompañamiento 1 a 1 con Cristhian Ruiz.
+15. **¿Qué sucede si un día no estás disponible de inmediato o hay un imprevisto?** La web en Cloudflare y la plataforma en servidores dedicados operan 24/7 de forma autónoma sin depender de equipos personales; soporte directo por WhatsApp.
+16. **¿Cuál es la diferencia entre CrisDev y plataformas como Doctoralia?** Directorios cobran alquiler perpetuo ($16,200–$28,440/año) más 15%–20% de comisión online y 5% por cancelaciones tardías; CrisDev ofrece activo digital propio, 0% comisiones de por vida y ahorro recurrente de $11,210 a $23,450 MXN anuales desde el Año 2.
+
+---
+
+## 7. Entorno de Demostración en Vivo
+
+- **Web Demo Pública:** https://demo.cristhianruiz.dev/
+- **Panel Clínico Demo (Acceso en 1 Clic):** https://demo.cristhianruiz.dev/panel/

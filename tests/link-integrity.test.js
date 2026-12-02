@@ -27,6 +27,16 @@ function extractHrefs(html) {
   return hrefs;
 }
 
+function extractAnchorHrefs(html) {
+  const hrefs = [];
+  const anchorRegex = /<a\b[^>]*\bhref=["']([^"']+)["'][^>]*>/gi;
+  let match;
+  while ((match = anchorRegex.exec(html)) !== null) {
+    hrefs.push(match[1]);
+  }
+  return hrefs;
+}
+
 describe('Navigation & Link Integrity Suite', () => {
   const indexPath = path.join(rootDir, 'index.html');
   const indexHtml = fs.readFileSync(indexPath, 'utf8');
@@ -35,13 +45,15 @@ describe('Navigation & Link Integrity Suite', () => {
 
   const privacyPath = path.join(rootDir, 'aviso-de-privacidad.html');
   const privacyHtml = fs.readFileSync(privacyPath, 'utf8');
-  const privacyIds = extractIds(privacyHtml);
-  const privacyHrefs = extractHrefs(privacyPath ? privacyHtml : '');
+  const privacyHrefs = extractHrefs(privacyHtml);
 
   const compPath = path.join(rootDir, 'comparativa-doctoralia.html');
-  const compHtml = fs.existsSync(compPath) ? fs.readFileSync(compPath, 'utf8') : '';
-  const compIds = extractIds(compHtml);
+  const compHtml = fs.readFileSync(compPath, 'utf8');
   const compHrefs = extractHrefs(compHtml);
+
+  const notFoundPath = path.join(rootDir, '404.html');
+  const notFoundHtml = fs.readFileSync(notFoundPath, 'utf8');
+  const notFoundHrefs = extractHrefs(notFoundHtml);
 
   test('All internal anchor links in index.html must point to existing IDs', () => {
     const internalAnchors = indexHrefs.filter(h => h.startsWith('#') && h.length > 1);
@@ -55,43 +67,66 @@ describe('Navigation & Link Integrity Suite', () => {
     }
   });
 
-  test('All links to index.html anchors from aviso-de-privacidad.html must point to existing IDs in index.html', () => {
-    const crossAnchors = privacyHrefs.filter(h => h.startsWith('index.html#'));
+  test('All cross-links to home anchors (/#id) from secondary pages must point to existing IDs in index.html', () => {
+    const secondaryPages = [
+      { name: 'aviso-de-privacidad.html', hrefs: privacyHrefs },
+      { name: 'comparativa-doctoralia.html', hrefs: compHrefs },
+      { name: '404.html', hrefs: notFoundHrefs }
+    ];
 
-    for (const anchor of crossAnchors) {
-      const targetId = anchor.replace('index.html#', '');
-      assert.ok(
-        indexIds.has(targetId),
-        `Broken cross-link in aviso-de-privacidad.html: href="${anchor}" points to missing id="${targetId}" in index.html.`
-      );
+    for (const { name, hrefs } of secondaryPages) {
+      const crossAnchors = hrefs.filter(h => h.startsWith('/#') || h.startsWith('index.html#'));
+      for (const anchor of crossAnchors) {
+        const targetId = anchor.split('#')[1];
+        assert.ok(
+          indexIds.has(targetId),
+          `Broken cross-link in ${name}: href="${anchor}" points to missing id="${targetId}" in index.html.`
+        );
+      }
     }
   });
 
-  test('All links to index.html anchors from comparativa-doctoralia.html must point to existing IDs in index.html', () => {
-    const crossAnchors = compHrefs.filter(h => h.startsWith('index.html#'));
+  test('Internal <a> navigation links must use clean URLs without .html extension (avoiding HTTP 308)', () => {
+    const htmlPages = [
+      { name: 'index.html', html: indexHtml },
+      { name: 'aviso-de-privacidad.html', html: privacyHtml },
+      { name: 'comparativa-doctoralia.html', html: compHtml },
+      { name: '404.html', html: notFoundHtml }
+    ];
 
-    for (const anchor of crossAnchors) {
-      const targetId = anchor.replace('index.html#', '');
-      assert.ok(
-        indexIds.has(targetId),
-        `Broken cross-link in comparativa-doctoralia.html: href="${anchor}" points to missing id="${targetId}" in index.html.`
-      );
+    for (const { name, html } of htmlPages) {
+      const anchorHrefs = extractAnchorHrefs(html);
+      for (const href of anchorHrefs) {
+        if (href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('#')) {
+          continue;
+        }
+        const pathOnly = href.split('#')[0].split('?')[0];
+        assert.ok(
+          !pathOnly.endsWith('.html'),
+          `Internal link with .html extension found in ${name}: "${href}". Use clean routes instead.`
+        );
+      }
     }
   });
 
-  test('Local file targets referenced in hrefs must physically exist in repo', () => {
-    const allHrefs = [...indexHrefs, ...privacyHrefs, ...compHrefs];
+  test('Local file targets referenced in hrefs (clean routes & assets) must physically exist in repo', () => {
+    const allHrefs = [...indexHrefs, ...privacyHrefs, ...compHrefs, ...notFoundHrefs];
     const localFiles = allHrefs.filter(h => !h.startsWith('http') && !h.startsWith('#') && !h.startsWith('mailto:') && !h.startsWith('tel:'));
 
     for (const fileHref of localFiles) {
       const cleanPath = fileHref.split('#')[0].split('?')[0];
-      if (cleanPath) {
-        const filePath = path.join(rootDir, cleanPath);
-        assert.ok(
-          fs.existsSync(filePath),
-          `Missing target file referenced in HTML: "${cleanPath}" does not exist at ${filePath}`
-        );
+      if (!cleanPath || cleanPath === '/') {
+        assert.ok(fs.existsSync(path.join(rootDir, 'index.html')));
+        continue;
       }
+
+      const relPath = cleanPath.startsWith('/') ? cleanPath.slice(1) : cleanPath;
+      const directPath = path.join(rootDir, relPath);
+      const htmlResolvedPath = path.join(rootDir, `${relPath}.html`);
+      assert.ok(
+        fs.existsSync(directPath) || fs.existsSync(htmlResolvedPath),
+        `Missing target file referenced in HTML: "${cleanPath}" does not resolve to ${directPath} or ${htmlResolvedPath}`
+      );
     }
   });
 
@@ -99,7 +134,8 @@ describe('Navigation & Link Integrity Suite', () => {
     const htmlFiles = [
       { name: 'index.html', html: indexHtml },
       { name: 'aviso-de-privacidad.html', html: privacyHtml },
-      { name: 'comparativa-doctoralia.html', html: compHtml }
+      { name: 'comparativa-doctoralia.html', html: compHtml },
+      { name: '404.html', html: notFoundHtml }
     ];
 
     const scriptRegex = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
@@ -123,7 +159,8 @@ describe('Navigation & Link Integrity Suite', () => {
     const htmlFiles = [
       { name: 'index.html', html: indexHtml },
       { name: 'aviso-de-privacidad.html', html: privacyHtml },
-      { name: 'comparativa-doctoralia.html', html: compHtml }
+      { name: 'comparativa-doctoralia.html', html: compHtml },
+      { name: '404.html', html: notFoundHtml }
     ];
 
     const srcRegex = /<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi;
@@ -134,7 +171,8 @@ describe('Navigation & Link Integrity Suite', () => {
         const src = match[1];
         if (!src.startsWith('http') && !src.startsWith('//')) {
           const cleanPath = src.split('?')[0];
-          const filePath = path.join(rootDir, cleanPath);
+          const relPath = cleanPath.startsWith('/') ? cleanPath.slice(1) : cleanPath;
+          const filePath = path.join(rootDir, relPath);
           assert.ok(
             fs.existsSync(filePath),
             `Missing script file referenced in ${name}: "${cleanPath}" does not exist at ${filePath}`
@@ -148,7 +186,8 @@ describe('Navigation & Link Integrity Suite', () => {
     const htmlFiles = [
       { name: 'index.html', html: indexHtml },
       { name: 'aviso-de-privacidad.html', html: privacyHtml },
-      { name: 'comparativa-doctoralia.html', html: compHtml }
+      { name: 'comparativa-doctoralia.html', html: compHtml },
+      { name: '404.html', html: notFoundHtml }
     ];
 
     for (const { name, html } of htmlFiles) {
@@ -168,10 +207,11 @@ describe('Navigation & Link Integrity Suite', () => {
   });
 
   test('Asset ownership and managed clinical software copy integrity', () => {
+    const llmsContent = fs.readFileSync(path.join(rootDir, 'llms.txt'), 'utf8');
     const publicFiles = [
       { name: 'index.html', content: indexHtml },
       { name: 'comparativa-doctoralia.html', content: compHtml },
-      { name: 'llms.txt', content: fs.readFileSync(path.join(rootDir, 'llms.txt'), 'utf8') }
+      { name: 'llms.txt', content: llmsContent }
     ];
 
     for (const { name, content } of publicFiles) {
@@ -185,7 +225,6 @@ describe('Navigation & Link Integrity Suite', () => {
       );
     }
 
-    // Verify key ownership and data sovereignty messaging is present
     assert.ok(
       indexHtml.includes('Soberanía de datos y web propia:'),
       'Missing "Soberanía de datos y web propia:" in index.html comparison section.'
@@ -246,55 +285,22 @@ describe('Navigation & Link Integrity Suite', () => {
   });
 
   test('Feature 024: Triad Commercial Suite Integrity (Paquete 01, 02 y 03)', () => {
-    // 1. Check index.html pricing cards in sequential order
-    assert.ok(
-      indexHtml.includes('Paquete 01 · Solo Página Web'),
-      'Missing Paquete 01 badge in index.html'
-    );
-    assert.ok(
-      indexHtml.includes('Paquete 02 · Solo Software Clínico'),
-      'Missing Paquete 02 badge in index.html'
-    );
-    assert.ok(
-      indexHtml.includes('Paquete 03 · Web + Plataforma'),
-      'Missing Paquete 03 badge in index.html'
-    );
-    assert.ok(
-      indexHtml.includes('1,900'),
-      'Missing $1,900 MXN pricing for Paquete 02 in index.html'
-    );
-    assert.ok(
-      indexHtml.includes('$950 MXN anticipo'),
-      'Missing $950 MXN 50/50 breakdown in index.html'
-    );
+    assert.ok(indexHtml.includes('Paquete 01 · Solo Página Web'), 'Missing Paquete 01 badge in index.html');
+    assert.ok(indexHtml.includes('Paquete 02 · Solo Software Clínico'), 'Missing Paquete 02 badge in index.html');
+    assert.ok(indexHtml.includes('Paquete 03 · Web + Plataforma'), 'Missing Paquete 03 badge in index.html');
+    assert.ok(indexHtml.includes('1,900'), 'Missing $1,900 MXN pricing for Paquete 02 in index.html');
+    assert.ok(indexHtml.includes('$950 MXN anticipo'), 'Missing $950 MXN 50/50 breakdown in index.html');
     assert.ok(
       indexHtml.includes('¿Puedo contratar únicamente la plataforma clínica si ya tengo mi propia página web o uso redes sociales?'),
       'Missing standalone platform FAQ in index.html'
     );
 
-    // 2. Check calculator toggle buttons for pkg1, pkg2, pkg3
-    assert.ok(
-      indexHtml.includes('data-package="pkg1"'),
-      'Missing pkg1 button in savings calculator in index.html'
-    );
-    assert.ok(
-      indexHtml.includes('data-package="pkg2"'),
-      'Missing pkg2 button in savings calculator in index.html'
-    );
-    assert.ok(
-      indexHtml.includes('Paquete 02 (Solo Plataforma)'),
-      'Missing Paquete 02 label in savings calculator'
-    );
-    assert.ok(
-      indexHtml.includes('data-package="pkg3"'),
-      'Missing pkg3 button in savings calculator in index.html'
-    );
-    assert.ok(
-      indexHtml.includes('Paquete 03 (Web + Plataforma)'),
-      'Missing Paquete 03 label in savings calculator'
-    );
+    assert.ok(indexHtml.includes('data-package="pkg1"'), 'Missing pkg1 button in savings calculator');
+    assert.ok(indexHtml.includes('data-package="pkg2"'), 'Missing pkg2 button in savings calculator');
+    assert.ok(indexHtml.includes('Paquete 02 (Solo Plataforma)'), 'Missing Paquete 02 label in savings calculator');
+    assert.ok(indexHtml.includes('data-package="pkg3"'), 'Missing pkg3 button in savings calculator');
+    assert.ok(indexHtml.includes('Paquete 03 (Web + Plataforma)'), 'Missing Paquete 03 label in savings calculator');
 
-    // 3. Check comparativa-doctoralia.html
     assert.ok(
       compHtml.includes('Plataforma Clínica (Paquete 02) ($1,900 MXN de puesta en marcha + $499 MXN/mes)'),
       'Missing Paquete 02 reference in comparativa-doctoralia.html'
@@ -304,21 +310,47 @@ describe('Navigation & Link Integrity Suite', () => {
       'Missing standalone software FAQ in comparativa-doctoralia.html'
     );
 
-    // 4. Check llms.txt
+    const llmsContent = fs.readFileSync(path.join(rootDir, 'llms.txt'), 'utf8');
+    assert.ok(llmsContent.includes('### Paquete 02: Plataforma Clínica (Solo Software de Gestión)'));
+    assert.ok(llmsContent.includes('### Paquete 03: Consultorio Inteligente (Web + Plataforma Clínica)'));
+    assert.ok(llmsContent.includes('$1,900 MXN'));
+  });
+
+  test('Spec 025: Single WhatsApp FAB, 404.html, and AIO llms-full.txt Integrity', () => {
+    assert.ok(
+      !indexHtml.includes('class="floating-whatsapp"'),
+      'Duplicate .floating-whatsapp button must not exist in index.html'
+    );
+    assert.ok(
+      indexHtml.includes('class="fab-whatsapp"'),
+      'Canonical .fab-whatsapp button must exist in index.html'
+    );
+    assert.ok(
+      fs.existsSync(path.join(rootDir, '404.html')),
+      '404.html must exist to avoid Cloudflare Pages Soft-404'
+    );
+    assert.ok(
+      fs.existsSync(path.join(rootDir, '_redirects')),
+      '_redirects must exist in root'
+    );
+
+    const llmsFullPath = path.join(rootDir, 'llms-full.txt');
+    assert.ok(fs.existsSync(llmsFullPath), 'llms-full.txt must exist in root');
+    const llmsFull = fs.readFileSync(llmsFullPath, 'utf8');
+    assert.ok(llmsFull.includes('$20,870 MXN'), 'llms-full.txt must document 3-year total $20,870 MXN');
+
     const llmsContent = fs.readFileSync(path.join(rootDir, 'llms.txt'), 'utf8');
     assert.ok(
-      llmsContent.includes('### Paquete 02: Plataforma Clínica (Solo Software de Gestión)'),
-      'Missing Paquete 02 heading in llms.txt'
+      llmsContent.includes('https://cristhianruiz.dev/comparativa-doctoralia'),
+      'llms.txt must link to /comparativa-doctoralia'
     );
     assert.ok(
-      llmsContent.includes('### Paquete 03: Consultorio Inteligente (Web + Plataforma Clínica)'),
-      'Missing Paquete 03 heading in llms.txt'
+      llmsContent.includes('https://cristhianruiz.dev/llms-full.txt'),
+      'llms.txt must link to /llms-full.txt'
     );
     assert.ok(
-      llmsContent.includes('$1,900 MXN'),
-      'Missing $1,900 MXN setup in llms.txt'
+      !llmsContent.includes('aviso-de-privacidad.html'),
+      'llms.txt must use clean URL /aviso-de-privacidad without .html'
     );
   });
 });
-
-

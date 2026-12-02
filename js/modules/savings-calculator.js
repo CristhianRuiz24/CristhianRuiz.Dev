@@ -9,7 +9,7 @@
  * Calculates 3-year subscription costs, CrisDev investment, and net savings.
  * 
  * @param {number} monthlyExpense - Monthly fee paid to traditional SaaS or directories (in MXN)
- * @param {'pkg1' | 'pkg2' | 'pkg3'} packageType - 'pkg1' ($4,800), 'pkg2' ($5,900 + renewals), 'pkg3' ($1,900 + $499/mo)
+ * @param {'pkg1' | 'pkg2' | 'pkg3'} packageType - 'pkg1' ($4,800), 'pkg2' ($1,900 + 3*$4,990/yr), 'pkg3' ($5,900 + 3*$4,990/yr)
  * @returns {object} Calculation breakdown
  */
 export function calculateSavings(monthlyExpense, packageType = 'pkg1') {
@@ -17,40 +17,34 @@ export function calculateSavings(monthlyExpense, packageType = 'pkg1') {
   const saasTotal = expense * 36;
   
   // Package 01: $4,800 single payment. Hosting $0/mo.
-  // Package 02 (Plataforma Clínica): $1,900 setup + ($499/mo * 36) = $19,864 total at 3 years.
-  // Package 03 (Consultorio Inteligente): $5,900 Year 1 + $4,990/year for Years 2 and 3 = $15,880 total at 3 years.
+  // Package 02 (Plataforma Clínica): $1,900 setup + 3 annual plans ($4,990/yr * 3) = $16,870 total at 3 years.
+  // Package 03 (Consultorio Inteligente): $5,900 setup + 3 annual plans ($4,990/yr * 3) = $20,870 total at 3 years.
   let crisdevTotal = 4800;
   if (packageType === 'pkg2') {
-    crisdevTotal = 19864;
+    crisdevTotal = 16870;
   } else if (packageType === 'pkg3') {
-    crisdevTotal = 15880;
+    crisdevTotal = 20870;
   }
 
   const netSavings = saasTotal - crisdevTotal;
   const isConsultative = netSavings <= 0;
   
   // Real ROI in months
+  const monthlyRecurring = 4990 / 12;
   let roiMonths = 0;
   if (!isConsultative && expense > 0) {
     if (packageType === 'pkg1') {
       // Single upfront payment with $0/mo maintenance in Cloudflare
       roiMonths = Math.ceil(4800 / expense);
     } else if (packageType === 'pkg2') {
-      // Package 02 (Plataforma Clínica): Initial setup is $1,900. Monthly maintenance is $499.
-      // Net monthly savings = expense - 499.
-      const monthlySavings = expense - 499;
+      const monthlySavings = expense - monthlyRecurring;
       if (monthlySavings > 0) {
         roiMonths = Math.ceil(1900 / monthlySavings);
       }
     } else if (packageType === 'pkg3') {
-      // Package 03 (Consultorio Inteligente): Year 1 upfront investment is $5,900 (hosting/panel included in Year 1).
-      // If expense >= 492 MXN/mo ($5,900 / 12), it pays off within the first year.
-      if (expense >= 492) {
-        roiMonths = Math.ceil(5900 / expense);
-      } else {
-        // If expense < 492 but netSavings > 0 (between 442 and 491 MXN/mo),
-        // Year 2 renewal is $4,990 ($10,890 total).
-        roiMonths = Math.ceil(10890 / expense);
+      const monthlySavings = expense - monthlyRecurring;
+      if (monthlySavings > 0) {
+        roiMonths = Math.ceil(5900 / monthlySavings);
       }
     }
   }
@@ -136,7 +130,7 @@ export function initSavingsCalculator() {
 
   if (!slider || !saasDisplay || !netSavingsDisplay) return;
 
-  let currentPackage = 'pkg1';
+  let currentPackage = 'pkg3';
 
   function setPackage(pkg) {
     currentPackage = pkg;
@@ -161,9 +155,9 @@ export function initSavingsCalculator() {
 
     if (crisdevPeriod) {
       if (currentPackage === 'pkg2') {
-        crisdevPeriod.textContent = 'Incluye $1,900 de puesta en marcha + $499/mes para servidor dedicado, base de datos privada y soporte.';
+        crisdevPeriod.textContent = 'Incluye $1,900 de inicio + 3 anualidades de $4,990/año (ahorras 2 meses/año, BD privada y soporte).';
       } else if (currentPackage === 'pkg3') {
-        crisdevPeriod.textContent = 'Incluye $5,900 de inicio + $4,990/año desde el año 2 para la plataforma clínica, base de datos y dominio.';
+        crisdevPeriod.textContent = 'Incluye $5,900 de inicio + 3 anualidades de $4,990/año (ahorras 2 meses/año, incluye dominio 1er año, BD privada y soporte).';
       } else {
         crisdevPeriod.textContent = 'Pago único. Hosting $0/mes en Cloudflare de por vida. Solo renuevas tu dominio anual (~$300-$500/año).';
       }
@@ -296,12 +290,24 @@ export function initSavingsCalculator() {
     });
   });
 
-  // Package toggle click events
-  packageBtns.forEach(btn => {
+  // Package toggle click & keyboard arrow events
+  packageBtns.forEach((btn, idx) => {
     btn.addEventListener('click', () => {
       const pkg = btn.getAttribute('data-package');
       if (!pkg || pkg === currentPackage) return;
       setPackage(pkg);
+    });
+
+    btn.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const nextIdx = e.key === 'ArrowRight'
+        ? (idx + 1) % packageBtns.length
+        : (idx - 1 + packageBtns.length) % packageBtns.length;
+      const nextBtn = packageBtns[nextIdx];
+      const pkg = nextBtn.getAttribute('data-package');
+      if (pkg) setPackage(pkg);
+      nextBtn.focus();
     });
   });
 
@@ -322,23 +328,35 @@ export function initContactIntentSelector() {
   const URL_CHAT = 'https://wa.me/528130938884?text=Hola%20Cristhian,%20vi%20tu%20sitio%20y%20me%20interesa%20modernizar%20mi%20consulta';
   const URL_DEMO = 'https://wa.me/528130938884?text=Hola%20Cristhian,%20me%20gustar%C3%ADa%20agendar%20una%20demostraci%C3%B3n%20en%20vivo%20de%2015%20minutos%20en%20pantalla%20compartida%20de%20tu%20plataforma%20cl%C3%ADnica.';
 
-  intentBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const intent = btn.getAttribute('data-intent');
-      intentBtns.forEach(b => {
-        b.classList.remove('is-active');
-        b.setAttribute('aria-checked', 'false');
-      });
-      btn.classList.add('is-active');
-      btn.setAttribute('aria-checked', 'true');
+  const selectIntent = (btn) => {
+    const intent = btn.getAttribute('data-intent');
+    intentBtns.forEach(b => {
+      b.classList.remove('is-active');
+      b.setAttribute('aria-checked', 'false');
+    });
+    btn.classList.add('is-active');
+    btn.setAttribute('aria-checked', 'true');
 
-      if (intent === 'demo') {
-        mainWhatsappBtn.href = URL_DEMO;
-        if (btnSpan) btnSpan.textContent = 'Agendar Demo de 15 Min por WhatsApp';
-      } else {
-        mainWhatsappBtn.href = URL_CHAT;
-        if (btnSpan) btnSpan.textContent = 'Hablar con Cristhian por WhatsApp';
-      }
+    if (intent === 'demo') {
+      mainWhatsappBtn.href = URL_DEMO;
+      if (btnSpan) btnSpan.textContent = 'Agendar Demo de 15 Min por WhatsApp';
+    } else {
+      mainWhatsappBtn.href = URL_CHAT;
+      if (btnSpan) btnSpan.textContent = 'Hablar con Cristhian por WhatsApp';
+    }
+  };
+
+  intentBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => selectIntent(btn));
+    btn.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const nextIdx = e.key === 'ArrowRight'
+        ? (idx + 1) % intentBtns.length
+        : (idx - 1 + intentBtns.length) % intentBtns.length;
+      const nextBtn = intentBtns[nextIdx];
+      selectIntent(nextBtn);
+      nextBtn.focus();
     });
   });
 }

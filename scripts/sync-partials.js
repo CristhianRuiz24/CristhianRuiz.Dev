@@ -17,7 +17,7 @@ const footerPartial = fs.readFileSync(footerPartialPath, 'utf8').trim();
 function replaceBlock(content, blockName, newContent) {
   const startMarker = `<!-- BEGIN:${blockName} -->`;
   const endMarker = `<!-- END:${blockName} -->`;
-  
+
   const startIndex = content.indexOf(startMarker);
   const endIndex = content.indexOf(endMarker);
 
@@ -37,8 +37,7 @@ export function syncPartials() {
   const indexPath = path.join(rootDir, 'index.html');
   let indexContent = fs.readFileSync(indexPath, 'utf8');
 
-  const indexHeader = headerPartial
-    .replace(/\{\{PREFIX\}\}/g, '');
+  const indexHeader = headerPartial.replace(/\{\{PREFIX\}\}/g, '');
   const indexFooter = footerPartial
     .replace(/\{\{PREFIX\}\}/g, '')
     .replace(/\{\{PRIVACY_ACTIVE\}\}/g, '')
@@ -54,7 +53,7 @@ export function syncPartials() {
   let privacyContent = fs.readFileSync(privacyPath, 'utf8');
 
   const privacyFooter = footerPartial
-    .replace(/\{\{PREFIX\}\}/g, 'index.html')
+    .replace(/\{\{PREFIX\}\}/g, '/')
     .replace(/\{\{PRIVACY_ACTIVE\}\}/g, ' active')
     .replace(/\{\{COMPARISON_ACTIVE\}\}/g, '');
 
@@ -69,7 +68,7 @@ export function syncPartials() {
     let compContent = fs.readFileSync(compPath, 'utf8');
 
     const compFooter = footerPartial
-      .replace(/\{\{PREFIX\}\}/g, 'index.html')
+      .replace(/\{\{PREFIX\}\}/g, '/')
       .replace(/\{\{PRIVACY_ACTIVE\}\}/g, '')
       .replace(/\{\{COMPARISON_ACTIVE\}\}/g, ' active');
 
@@ -77,6 +76,22 @@ export function syncPartials() {
     compContent = replaceBlock(compContent, 'FOOTER', compFooter);
     fs.writeFileSync(compPath, compContent, 'utf8');
     console.log('✔ comparativa-doctoralia.html synchronized successfully.');
+  }
+
+  // 4. Sync 404.html
+  const notFoundPath = path.join(rootDir, '404.html');
+  if (fs.existsSync(notFoundPath)) {
+    let notFoundContent = fs.readFileSync(notFoundPath, 'utf8');
+
+    const notFoundFooter = footerPartial
+      .replace(/\{\{PREFIX\}\}/g, '/')
+      .replace(/\{\{PRIVACY_ACTIVE\}\}/g, '')
+      .replace(/\{\{COMPARISON_ACTIVE\}\}/g, '');
+
+    notFoundContent = replaceBlock(notFoundContent, 'HEADER', headerPrivacyPartial);
+    notFoundContent = replaceBlock(notFoundContent, 'FOOTER', notFoundFooter);
+    fs.writeFileSync(notFoundPath, notFoundContent, 'utf8');
+    console.log('✔ 404.html synchronized successfully.');
   }
 }
 

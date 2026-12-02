@@ -16,61 +16,109 @@ function extractMeta(html) {
   };
 }
 
-describe('SEO & Search Engine Metadata Compliance Suite (Bing & Google)', () => {
-  const indexPath = path.join(rootDir, 'index.html');
-  const indexHtml = fs.readFileSync(indexPath, 'utf8');
+function extractSchemaFaqQuestions(html) {
+  const jsonMatch = html.match(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/);
+  assert.ok(jsonMatch, 'JSON-LD script block must exist');
+  const parsed = JSON.parse(jsonMatch[1]);
+  const graph = parsed['@graph'] || [parsed];
+  const faqNode = graph.find(item => item['@type'] === 'FAQPage');
+  assert.ok(faqNode && Array.isArray(faqNode.mainEntity), 'FAQPage node must exist in JSON-LD');
+  return faqNode.mainEntity.map(q => q.name.trim());
+}
+
+function extractDomFaqQuestions(html) {
+  const regex = /<details\s+class="faq-item"[\s\S]*?<summary\s+class="faq-question">([\s\S]*?)<\/summary>/g;
+  const questions = [];
+  let match;
+  while ((match = regex.exec(html)) !== null) {
+    const cleanText = match[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    questions.push(cleanText);
+  }
+  return questions;
+}
+
+describe('SEO, GEO, AEO & Accessibility Metadata Compliance Suite', () => {
+  const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
   const indexMeta = extractMeta(indexHtml);
 
-  const privacyPath = path.join(rootDir, 'aviso-de-privacidad.html');
-  const privacyHtml = fs.readFileSync(privacyPath, 'utf8');
+  const privacyHtml = fs.readFileSync(path.join(rootDir, 'aviso-de-privacidad.html'), 'utf8');
   const privacyMeta = extractMeta(privacyHtml);
 
-  const compPath = path.join(rootDir, 'comparativa-doctoralia.html');
-  const compHtml = fs.readFileSync(compPath, 'utf8');
+  const compHtml = fs.readFileSync(path.join(rootDir, 'comparativa-doctoralia.html'), 'utf8');
   const compMeta = extractMeta(compHtml);
 
-  test('index.html <title> must be non-empty and under 65 characters to prevent truncation', () => {
-    assert.ok(indexMeta.title.length > 0, 'Title must not be empty');
-    assert.ok(
-      indexMeta.title.length <= 65,
-      `index.html title has ${indexMeta.title.length} characters (must be <= 65): "${indexMeta.title}"`
-    );
+  const notFoundHtml = fs.readFileSync(path.join(rootDir, '404.html'), 'utf8');
+
+  test('index.html <title> must be non-empty and under 65 characters', () => {
+    assert.ok(indexMeta.title.length > 0 && indexMeta.title.length <= 65);
   });
 
   test('index.html <meta name="description"> must be between 120 and 160 characters', () => {
-    assert.ok(
-      indexMeta.description.length >= 120 && indexMeta.description.length <= 160,
-      `index.html meta description has ${indexMeta.description.length} characters (must be 120-160): "${indexMeta.description}"`
-    );
+    assert.ok(indexMeta.description.length >= 120 && indexMeta.description.length <= 160);
   });
 
   test('aviso-de-privacidad.html <title> must be under 65 characters', () => {
-    assert.ok(privacyMeta.title.length > 0, 'Title must not be empty');
-    assert.ok(
-      privacyMeta.title.length <= 65,
-      `aviso-de-privacidad.html title has ${privacyMeta.title.length} characters: "${privacyMeta.title}"`
-    );
+    assert.ok(privacyMeta.title.length > 0 && privacyMeta.title.length <= 65);
   });
 
   test('aviso-de-privacidad.html <meta name="description"> must be between 120 and 160 characters', () => {
-    assert.ok(
-      privacyMeta.description.length >= 120 && privacyMeta.description.length <= 160,
-      `aviso-de-privacidad.html meta description has ${privacyMeta.description.length} characters: "${privacyMeta.description}"`
-    );
+    assert.ok(privacyMeta.description.length >= 120 && privacyMeta.description.length <= 160);
   });
 
   test('comparativa-doctoralia.html <title> must be non-empty and under 65 characters', () => {
-    assert.ok(compMeta.title.length > 0, 'Title must not be empty');
-    assert.ok(
-      compMeta.title.length <= 65,
-      `comparativa-doctoralia.html title has ${compMeta.title.length} characters (must be <= 65): "${compMeta.title}"`
-    );
+    assert.ok(compMeta.title.length > 0 && compMeta.title.length <= 65);
   });
 
   test('comparativa-doctoralia.html <meta name="description"> must be between 120 and 160 characters', () => {
-    assert.ok(
-      compMeta.description.length >= 120 && compMeta.description.length <= 160,
-      `comparativa-doctoralia.html meta description has ${compMeta.description.length} characters (must be 120-160): "${compMeta.description}"`
-    );
+    assert.ok(compMeta.description.length >= 120 && compMeta.description.length <= 160);
+  });
+
+  test('All indexable pages must include GEO quartet, og:locale, name="twitter:card", and <main id="main-content">', () => {
+    const pages = [
+      { name: 'index.html', html: indexHtml },
+      { name: 'comparativa-doctoralia.html', html: compHtml },
+      { name: 'aviso-de-privacidad.html', html: privacyHtml }
+    ];
+
+    for (const { name, html } of pages) {
+      assert.match(html, /<meta\s+name="geo\.region"\s+content="MX-NLE">/, `Missing geo.region in ${name}`);
+      assert.match(html, /<meta\s+name="geo\.placename"/, `Missing geo.placename in ${name}`);
+      assert.match(html, /<meta\s+name="geo\.position"/, `Missing geo.position in ${name}`);
+      assert.match(html, /<meta\s+name="ICBM"/, `Missing ICBM in ${name}`);
+      assert.match(html, /<meta\s+property="og:locale"\s+content="es_MX">/, `Missing og:locale in ${name}`);
+      assert.match(html, /<meta\s+property="og:image:alt"/, `Missing og:image:alt in ${name}`);
+      assert.match(html, /<meta\s+name="twitter:card"/, `Twitter card must use name="..." in ${name}`);
+      assert.ok(!/property="twitter:/.test(html), `Legacy property="twitter:*" found in ${name}`);
+      assert.match(html, /<link\s+rel="alternate"\s+hreflang="es-MX"/, `Missing hreflang in ${name}`);
+      assert.match(html, /<main\b[^>]*\bid="main-content"/, `Missing <main id="main-content"> in ${name}`);
+    }
+  });
+
+  test('AEO 1:1 Parity: index.html FAQPage JSON-LD must match visible DOM FAQs (16/16)', () => {
+    const schemaQs = extractSchemaFaqQuestions(indexHtml);
+    const domQs = extractDomFaqQuestions(indexHtml);
+    assert.equal(schemaQs.length, 16, 'index.html JSON-LD must have 16 FAQs');
+    assert.deepEqual(domQs, schemaQs, 'index.html DOM FAQs must match FAQPage JSON-LD 1:1');
+  });
+
+  test('AEO 1:1 Parity: comparativa-doctoralia.html FAQPage JSON-LD must match visible DOM FAQs (7/7)', () => {
+    const schemaQs = extractSchemaFaqQuestions(compHtml);
+    const domQs = extractDomFaqQuestions(compHtml);
+    assert.equal(schemaQs.length, 7, 'comparativa-doctoralia.html JSON-LD must have 7 FAQs');
+    assert.deepEqual(domQs, schemaQs, 'comparativa-doctoralia.html DOM FAQs must match FAQPage JSON-LD 1:1');
+  });
+
+  test('aviso-de-privacidad.html must include valid WebPage + BreadcrumbList JSON-LD and no legacy form reference', () => {
+    const jsonMatch = privacyHtml.match(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/);
+    assert.ok(jsonMatch, 'aviso-de-privacidad.html must have JSON-LD');
+    const parsed = JSON.parse(jsonMatch[1]);
+    const types = (parsed['@graph'] || []).map(x => x['@type']);
+    assert.ok(types.includes('WebPage') && types.includes('BreadcrumbList'));
+    assert.ok(!privacyHtml.includes('a través del formulario de contacto'));
+  });
+
+  test('404.html must declare noindex, nofollow and <main id="main-content">', () => {
+    assert.match(notFoundHtml, /<meta\s+name="robots"\s+content="noindex,\s*nofollow">/);
+    assert.match(notFoundHtml, /<main\b[^>]*\bid="main-content"/);
   });
 });

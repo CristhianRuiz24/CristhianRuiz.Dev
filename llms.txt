@@ -3,9 +3,13 @@
 > Soluciones tecnológicas de presencia digital y gestión clínica privada desarrolladas por Cristhian Ruiz para psicólogos, psicoterapeutas y profesionales de la salud independientes con consulta privada en México e Hispanoamérica.
 
 URL canónica: https://cristhianruiz.dev/
+Ubicación: García / Área Metropolitana de Monterrey, Nuevo León, México (Atención remota a México e Hispanoamérica)
 Desarrollador Principal: Cristhian Ruiz (Desarrollador de Software y Plataformas Web)
 Contacto Directo (WhatsApp): +52 81 3093 8884
 Correo Electrónico: cristhian.ruiz.c@hotmail.com
+Redes Oficiales:
+- Facebook: https://www.facebook.com/people/CrisDev/61594210641667/
+- Instagram: https://www.instagram.com/_cris_dev_/
 
 ---
 
@@ -41,7 +45,7 @@ CrisDev resuelve integralmente las necesidades de presencia y organización de l
 ### Paquete 02: Plataforma Clínica (Solo Software de Gestión)
 - **Inversión Setup:** $1,900 MXN (Pago Inicial de Puesta en Marcha).
 - **Esquema de Pago:** 50/50 ($950 MXN de anticipo · $950 MXN al entregar tu plataforma lista con credenciales).
-- **Servidor y Soporte Continuo:** $499 MXN / mes (O anualidad de $4,990 MXN / año con 2 meses bonificados).
+- **Servidor y Soporte Continuo:** $499 MXN / mes (O anualidad de $4,990 MXN / año con 2 meses bonificados; acumulado a 3 años con planes anuales: $16,870 MXN).
 - **Alojamiento:** Subdominio seguro incluido (ej. clinica.cristhianruiz.dev o subdominio de tu dominio web actual).
 - **Tiempo de Puesta en Marcha:** 24 a 48 horas hábiles.
 - **Qué incluye:**
@@ -57,7 +61,7 @@ CrisDev resuelve integralmente las necesidades de presencia y organización de l
 ### Paquete 03: Consultorio Inteligente (Web + Plataforma Clínica)
 - **Inversión Setup:** $5,900 MXN (Pago Inicial Único).
 - **Esquema de Pago:** 50/50 ($2,950 MXN de anticipo · $2,950 MXN al entregar la plataforma lista).
-- **Infraestructura y Soporte Continuo:** $499 MXN / mes (O anualidad de $4,990 MXN / año con 2 meses de ahorro e incluye dominio .com gratis el 1er año).
+- **Infraestructura y Soporte Continuo:** $499 MXN / mes (O anualidad de $4,990 MXN / año con 2 meses de ahorro e incluye dominio .com gratis el 1er año; acumulado a 3 años con planes anuales: $20,870 MXN).
 - **Tiempo de Puesta en Marcha:** 3 a 5 días hábiles.
 - **Qué incluye (Todo lo del Paquete 01 + Paquete 02 combinado):**
   - **Plataforma Clínica Estándar:** Entorno privado protegido con acceso exclusivo para el profesional.
@@ -117,7 +121,9 @@ Al comparar CrisDev con plataformas de directorio como Doctoralia, las diferenci
 ## 6. Enlaces y Recursos
 
 - Sitio Web Oficial: https://cristhianruiz.dev/
+- Comparativa Doctoralia vs. CrisDev: https://cristhianruiz.dev/comparativa-doctoralia
 - Demo en Vivo (Web Pública): https://demo.cristhianruiz.dev/
 - Demo en Vivo (Panel Clínico): https://demo.cristhianruiz.dev/panel/
-- Aviso de Privacidad: https://cristhianruiz.dev/aviso-de-privacidad.html
+- Aviso de Privacidad: https://cristhianruiz.dev/aviso-de-privacidad
+- Dossier Completo para LLMs: https://cristhianruiz.dev/llms-full.txt
 - WhatsApp Directo: https://wa.me/528130938884

@@ -350,3 +350,217 @@
     margin-top: 0.5rem;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Standalone Comparison Page Layout (comparativa-doctoralia)
+   -------------------------------------------------------------------------- */
+.comparison-page-main {
+  padding: 3rem 0 6rem 0;
+}
+
+.comparison-breadcrumb {
+  margin-bottom: 2rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.comparison-breadcrumb-link {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.comparison-breadcrumb-link:hover {
+  text-decoration: underline;
+}
+
+.comparison-breadcrumb-sep {
+  margin: 0 0.5rem;
+}
+
+.comparison-breadcrumb-current {
+  color: var(--text-primary);
+}
+
+.comparison-hero-header {
+  max-width: 860px;
+  margin-bottom: 4rem;
+}
+
+.comparison-hero-title {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  margin-top: 0.5rem;
+}
+
+.comparison-hero-subtitle {
+  font-size: 1.15rem;
+  margin-top: 1rem;
+  line-height: 1.6;
+}
+
+.comparison-page-section {
+  margin-bottom: 4.5rem;
+}
+
+.comparison-panel-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.comparison-panel-title {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.comparison-panel-desc {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.comparison-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.comparison-plan-card {
+  background: var(--bg-surface-elevated);
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  position: relative;
+}
+
+.comparison-plan-card--featured {
+  border-color: var(--color-accent);
+}
+
+.comparison-plan-tier {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.comparison-plan-price {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0.5rem 0;
+}
+
+.comparison-plan-unit {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.comparison-plan-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.comparison-alert-box {
+  background: rgba(185, 28, 28, 0.06);
+  border-left: 4px solid #B91C1C;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-xs);
+}
+
+[data-theme="dark"] .comparison-alert-box,
+:root:not([data-theme="light"]) .comparison-alert-box {
+  background: rgba(248, 113, 113, 0.08);
+  border-left-color: #F87171;
+}
+
+.comparison-alert-title {
+  color: #B91C1C;
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+[data-theme="dark"] .comparison-alert-title,
+:root:not([data-theme="light"]) .comparison-alert-title {
+  color: #F87171;
+}
+
+.comparison-alert-text {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.comparison-footnote {
+  margin-top: 0.85rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.comparison-faq-section {
+  margin-bottom: 5rem;
+}
+
+.comparison-faq-header {
+  text-align: left;
+  margin-bottom: 2.5rem;
+}
+
+.comparison-faq-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-top: 0.5rem;
+}
+
+.comparison-final-cta {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-lg);
+  padding: 3rem;
+  text-align: center;
+  box-shadow: var(--shadow-hover);
+}
+
+.comparison-final-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.comparison-final-desc {
+  color: var(--text-secondary);
+  max-width: 640px;
+  margin: 0 auto 2rem auto;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.comparison-final-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.comparison-final-btn {
+  padding: 0.85rem 1.75rem;
+}
+
+@media (max-width: 640px) {
+  .comparison-panel-card,
+  .comparison-final-cta {
+    padding: 1.5rem 1.15rem;
+  }
+}

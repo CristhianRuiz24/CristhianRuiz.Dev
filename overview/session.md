@@ -1,7 +1,7 @@
 # Sesión activa — CrisDev (`cristhianruiz.dev`)
 
-**Última actualización:** 2026-10-04
-**Fase SDD actual:** Cierre de Sesión — Feature 024 (Paquete 03: Plataforma Clínica y Tríada Comercial) completada y probada al 100% (v5.4.0)
+**Última actualización:** 2026-12-02
+**Fase SDD actual:** Cierre de Sesión — Feature 025 (Remediación Integral SEO, GEO, AEO, AIO y SXO) completada (`v5.5.0`, `?v=11.0`)
 
 ## Lo que se logró en esta sesión
 
@@ -119,17 +119,27 @@
       - **Remediación de Caché CSS (`v=10.0`):** Al detectar que el navegador retenía en caché la versión antigua de `pricing.css?v=9.0` (la cual declaraba 2 columnas), se elevó de forma obligatoria el cache-busting declarativo a `?v=10.0` en todos los archivos HTML y se añadió `min-width: 0;` a `.pricing-card`. Verificado con Firefox headless en 1920x1080 y 1280x950 con renderizado perfecto de 3 columnas en una sola fila.
       - **49/49 pruebas pasando al 100% en verde** con `npm test`.
 
+12. **Feature 025: Remediación Integral SEO, GEO, AEO, AIO y SXO (`v5.5.0`, `?v=11.0`):**
+    - **SEO de borde y rutas limpias:** Creados `404.html` (`noindex, nofollow`, evitando Soft-404 en Cloudflare Pages) y `_redirects`; purgados enlaces internos `.html` (eliminando `HTTP 308`); actualizado `robots.txt` (`OAI-SearchBot`) y `sitemap.xml` (`2026-12-02`); corregido `aviso-de-privacidad.html` quitando referencias al formulario retirado.
+    - **SEO/GEO y Paridad AEO 1:1:** Añadido cuarteto `geo.*`/`ICBM`, `name="twitter:*"`, `og:locale`, `og:site_name`, `hreflang` y `llms-full-txt` en las 3 páginas. Sincronizada paridad 1:1 entre `FAQPage` JSON-LD y DOM en `index.html` (16/16) y `comparativa-doctoralia.html` (7/7); modelado `UnitPriceSpecification` ($499/mes), `GeoCoordinates`, `image` en `Person`, `WebPage` + `BreadcrumbList` en privacidad, y extraídos estilos inline de `comparativa-doctoralia.html` a `comparison.css`.
+    - **Coherencia matemática 3 años y AIO:** Unificada calculadora a `$4,800` (`pkg1`), `$16,870` (`pkg2`) y `$20,870` (`pkg3`), alineando el estado SSR de `index.html` a `pkg3` (`+$27,730 MXN`). Actualizado `llms.txt` y creado `llms-full.txt`.
+    - **SXO y WCAG 2.1 AA:** Eliminado `.floating-whatsapp` duplicado, corregidos contrastes en modo oscuro y claro (`--color-success` `#047857`, `--text-muted` dark `#94A3B8`, `.btn-primary` dark `#0369A1`, píldoras activas con `var(--text-inverse)`, `.footer-copy` y `.fab-whatsapp` `#128C7E`), agregados `<main id="main-content">`, `.skip-to-content`, `:focus-visible`, teclado en tabs/radiogroups, dimensiones en imágenes, objetivos táctiles `44×44 px` en móvil y eliminados 2 assets huérfanos y `initClinicalSuiteTabs()`.
+    - **Validación:** **56/56 pruebas pasando** con `npm test` en ~197ms y verificación visual en Firefox headless (`1280×800` y `390×844`) sobre `/`, `/comparativa-doctoralia` y `/404` (`HTTP 200`).
+
 ## En qué quedó el proyecto
 
-- **Features 001 a 024:** Todas especificadas, implementadas, probadas y validadas al 100%.
-- **Catálogo Comercial Coherente:** Secuencia ordenada en 3 columnas: Paquete 01 (Solo Web), Paquete 02 (Solo Software) y Paquete 03 (Web + Software - Destacado).
-- **Cache-Busting Actualizado:** `?v=10.0` forzado en todos los assets estáticos.
-- **Suite de Pruebas:** 49/49 tests pasando al 100% en verde (`npm test`).
-- **Git Status:** Cambios listos en el árbol de trabajo, esperando autorización del usuario para commit y push.
+- **Features 001 a 025:** Especificadas e implementadas localmente al 100% (`v5.5.0`, cache-busting `?v=11.0`, pendiente de autorización del usuario para `git commit` y `git push`).
+- **Tríada Comercial en Producción (referencia 3 años):**
+  - **Paquete 01:** Presencia Digital (Solo Web) — $4,800 MXN pago único ($4,800 a 3 años).
+  - **Paquete 02:** Plataforma Clínica (Solo Software) — $1,900 MXN setup + $499 MXN/mes ($16,870 a 3 años con anualidad).
+  - **Paquete 03:** Consultorio Inteligente (Web + Plataforma · Destacado) — $5,900 MXN setup + $499 MXN/mes ($20,870 a 3 años con anualidad).
+- **Suite de Pruebas Automatizadas:** 56/56 tests pasando al 100% en verde con `node:test` nativo.
 
 ## Próximo paso
 
-1. Presentar solución al usuario y solicitar confirmación para commit y push a `origin/main`.
+1. Autorizar `git commit` y `git push` para desplegar `v5.5.0` en Cloudflare Pages.
+2. En **Cloudflare Dashboard**, activar el registro DNS proxied para `www` y la regla de redirección `301` (`www.cristhianruiz.dev/* → https://cristhianruiz.dev/$1`) para resolver el `HTTP 522`.
+3. Ejecutar `npm run ping:indexnow` tras desplegar en producción.
 
 
 

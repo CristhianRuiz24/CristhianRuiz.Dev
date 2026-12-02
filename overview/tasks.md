@@ -402,4 +402,22 @@ Referencia: `specs/024-paquete-03-plataforma-clinica-independiente/tasks.md`
 | **T7** | Verificación Visual en Navegador (Desktop y Móvil), Validación de Consola y Cierre Documental | ✅ hecho | Viewport desktop y móvil, 0 errores en consola, gobernanza Git. |
 | **T8** | Reordenamiento Numérico Coherente (01 Solo Web, 02 Solo Software, 03 Web + Plataforma) | ✅ hecho | Badges en precios, Schema.org, píldoras y presets de calculadora, comparativa, llms.txt y tests. 49/49 tests en verde. |
 
+---
+
+# Feature 025: Remediación Integral SEO, GEO, AEO, AIO y SXO (`v5.5.0`, `?v=11.0`)
+
+**Estado:** ✅ Completada y Validada (56/56 tests + verificación visual Firefox headless)  
+**Referencia:** `specs/025-remediacion-seo-geo-aeo-aio-sxo/tasks.md`
+
+| ID | Tarea | Estado | Nota |
+| :--- | :--- | :--- | :--- |
+| **T1** | Documentación SDD inicial (Spec 025) | ✅ hecho | `specs/025-remediacion-seo-geo-aeo-aio-sxo/spec.md` y `tasks.md`. |
+| **T2** | SEO de borde, rutas limpias, `404.html`, `_redirects`, `robots.txt` y `sitemap.xml` | ✅ hecho | Erradicados enlaces internos `.html` (sin `308`), `404.html` (`noindex, nofollow`), `OAI-SearchBot` y `lastmod` `2026-12-02`. |
+| **T3** | Metadatos SEO/GEO, Paridad AEO 1:1 y limpieza de estilos inline | ✅ hecho | Cuarteto GEO, `name="twitter:*"`, `og:locale`, `hreflang`, paridad FAQ 16/16 (`index`) y 7/7 (`comparativa`), `UnitPriceSpecification`, JSON-LD en privacidad y CSS extraído a `comparison.css`. |
+| **T4** | Coherencia matemática 3 años en calculadora y estado SSR inicial | ✅ hecho | `pkg1 = $4,800`, `pkg2 = $16,870`, `pkg3 = $20,870`; estado inicial en `pkg3` (`+$27,730 MXN`). |
+| **T5** | Actualización de `llms.txt` y creación de `llms-full.txt` | ✅ hecho | Dossier completo AIO y enlaces canónicos limpios. |
+| **T6** | SXO: Botón flotante único, WCAG AA, landmarks, teclado, CLS y limpieza | ✅ hecho | Eliminado `.floating-whatsapp`, ajustes WCAG AA, `<main id="main-content">`, `.skip-to-content`, `:focus-visible`, teclado en tabs/radiogroups, `44×44 px` móvil, purga de assets muertos, `?v=11.0` (`v5.5.0`). |
+| **T7** | Ampliación de suites de pruebas (`npm test`) | ✅ hecho | `56/56` pruebas en verde en ~197ms. |
+| **T8** | Verificación visual en navegador y cierre documental | ✅ hecho | Capturas Firefox headless en desktop (`1280×800`) y móvil (`390×844`); pendiente configurar `301 www → apex` en Cloudflare Dashboard. |
+
 Estados: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⛔ bloqueado · ⏸️ pospuesta

@@ -15,6 +15,9 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: PerplexityBot
 Allow: /
 
@@ -39,3 +42,4 @@ Allow: /
 # Canonical Sitemaps & Structured Content for AI
 Sitemap: https://cristhianruiz.dev/sitemap.xml
 # LLM / AI Discovery: https://cristhianruiz.dev/llms.txt
+# LLM Full Dossier: https://cristhianruiz.dev/llms-full.txt

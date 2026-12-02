@@ -9,15 +9,24 @@
   <meta name="description" content="Desarrollo web y plataformas clínicas para psicólogos y terapeutas. Agenda automatizada, expedientes NOM-004 y captación de pacientes sin comisiones.">
   <meta name="author" content="Cristhian Ruiz">
   <meta name="robots" content="index, follow">
+  <meta name="geo.region" content="MX-NLE">
+  <meta name="geo.placename" content="García, Nuevo León, México">
+  <meta name="geo.position" content="25.8147;-100.5947">
+  <meta name="ICBM" content="25.8147, -100.5947">
   <meta name="theme-color" content="#F8F9FA" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0A0C10" media="(prefers-color-scheme: dark)">
 
   <!-- Canonical URL & AI Agent Discovery -->
   <link rel="canonical" href="https://cristhianruiz.dev/">
+  <link rel="alternate" hreflang="es-MX" href="https://cristhianruiz.dev/">
+  <link rel="alternate" hreflang="x-default" href="https://cristhianruiz.dev/">
   <link rel="llms-txt" type="text/plain" href="https://cristhianruiz.dev/llms.txt">
+  <link rel="llms-full-txt" type="text/plain" href="https://cristhianruiz.dev/llms-full.txt">
 
   <!-- Open Graph / Facebook / WhatsApp -->
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="CrisDev">
   <meta property="og:url" content="https://cristhianruiz.dev/">
   <meta property="og:title" content="CrisDev | Cristhian Ruiz — Software & Web para Psicoterapeutas">
   <meta property="og:description" content="Presencia digital de alta conversión y gestión clínica privada para psicólogos y terapeutas. Menos tareas administrativas, más pacientes y control total.">
@@ -29,11 +38,11 @@
   <meta property="og:image:alt" content="CrisDev | Cristhian Ruiz — Software & Web Engineering para Psicoterapeutas">
 
   <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://cristhianruiz.dev/">
-  <meta property="twitter:title" content="CrisDev | Cristhian Ruiz — Software & Web para Psicoterapeutas">
-  <meta property="twitter:description" content="Presencia digital de alta conversión y gestión clínica privada para psicólogos y terapeutas independientes.">
-  <meta property="twitter:image" content="https://cristhianruiz.dev/assets/images/og-image.png?v=4.0-crisp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://cristhianruiz.dev/">
+  <meta name="twitter:title" content="CrisDev | Cristhian Ruiz — Software & Web para Psicoterapeutas">
+  <meta name="twitter:description" content="Presencia digital de alta conversión y gestión clínica privada para psicólogos y terapeutas independientes.">
+  <meta name="twitter:image" content="https://cristhianruiz.dev/assets/images/og-image.png?v=4.0-crisp">
 
   <!-- Structured Data / Schema.org (JSON-LD) for Search Engines -->
   <!-- Structured Data / Schema.org (JSON-LD) for Search Engines & AI Crawlers -->
@@ -54,9 +63,20 @@
         "priceRange": "$$",
         "currenciesAccepted": "MXN",
         "paymentAccepted": "Transferencia bancaria, SPEI, Efectivo",
-        "areaServed": {
-          "@type": "Country",
-          "name": "México"
+        "areaServed": [
+          {
+            "@type": "Country",
+            "name": "México"
+          },
+          {
+            "@type": "Place",
+            "name": "Hispanoamérica"
+          }
+        ],
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 25.8147,
+          "longitude": -100.5947
         },
         "address": {
           "@type": "PostalAddress",
@@ -93,7 +113,14 @@
                 "description": "Software de gestión clínica privado para terapeutas: agenda semanal visual, expedientes protegidos NOM-004-SSA3, notas de evolución, enlaces para videollamadas, respaldos periódicos y exportación abierta en CSV. Alojamiento bajo subdominio seguro incluido."
               },
               "price": "1900",
-              "priceCurrency": "MXN"
+              "priceCurrency": "MXN",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": "499",
+                "priceCurrency": "MXN",
+                "billingDuration": 1,
+                "unitCode": "MON"
+              }
             },
             {
               "@type": "Offer",
@@ -103,7 +130,14 @@
                 "description": "Plataforma clínica integral para psicólogos: página web personalizada, agenda semanal visual, expedientes estructurados bajo lineamientos de la NOM-004-SSA3 con cifrado de datos, control de cobranza, enlaces para videollamadas y guía para aviso de publicidad."
               },
               "price": "5900",
-              "priceCurrency": "MXN"
+              "priceCurrency": "MXN",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": "499",
+                "priceCurrency": "MXN",
+                "billingDuration": 1,
+                "unitCode": "MON"
+              }
             }
           ]
         }
@@ -112,6 +146,8 @@
         "@type": "Person",
         "@id": "https://cristhianruiz.dev/#person",
         "name": "Cristhian Ruiz",
+        "url": "https://cristhianruiz.dev/",
+        "image": "https://cristhianruiz.dev/assets/images/foto-cris.jpg",
         "jobTitle": "Desarrollador de Software y Plataformas Web",
         "email": "cristhian.ruiz.c@hotmail.com",
         "telephone": "+528130938884",
@@ -290,17 +326,17 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Modular CSS Architecture -->
-  <link rel="stylesheet" href="css/main.css?v=10.0">
-  <link rel="stylesheet" href="css/components/navbar.css?v=10.0">
-  <link rel="stylesheet" href="css/components/hero.css?v=10.0">
-  <link rel="stylesheet" href="css/components/terminal.css?v=10.0">
-  <link rel="stylesheet" href="css/components/trust-operator.css?v=10.0">
-  <link rel="stylesheet" href="css/components/pricing.css?v=10.0">
-  <link rel="stylesheet" href="css/components/savings-calculator.css?v=10.0">
-  <link rel="stylesheet" href="css/components/comparison.css?v=10.0">
-  <link rel="stylesheet" href="css/components/faq.css?v=10.0">
-  <link rel="stylesheet" href="css/components/form.css?v=10.0">
-  <link rel="stylesheet" href="css/components/footer.css?v=10.0">
+  <link rel="stylesheet" href="css/main.css?v=11.0">
+  <link rel="stylesheet" href="css/components/navbar.css?v=11.0">
+  <link rel="stylesheet" href="css/components/hero.css?v=11.0">
+  <link rel="stylesheet" href="css/components/terminal.css?v=11.0">
+  <link rel="stylesheet" href="css/components/trust-operator.css?v=11.0">
+  <link rel="stylesheet" href="css/components/pricing.css?v=11.0">
+  <link rel="stylesheet" href="css/components/savings-calculator.css?v=11.0">
+  <link rel="stylesheet" href="css/components/comparison.css?v=11.0">
+  <link rel="stylesheet" href="css/components/faq.css?v=11.0">
+  <link rel="stylesheet" href="css/components/form.css?v=11.0">
+  <link rel="stylesheet" href="css/components/footer.css?v=11.0">
 </head>
 <body>
 
@@ -311,10 +347,11 @@
 <!-- =========================================================================
      SITE HEADER / NAVBAR (Fuente Única de Verdad)
      ========================================================================= -->
+<a href="#main-content" class="skip-to-content">Saltar al contenido principal</a>
 <header class="site-header" id="header">
   <div class="container header-container">
     <a href="#hero" class="brand-logo" aria-label="CrisDev Inicio">
-      <img src="assets/images/logo-crisdev.svg" alt="CrisDev — Cristhian Ruiz" class="brand-logo-img">
+      <img src="/assets/images/logo-crisdev.svg" alt="CrisDev — Cristhian Ruiz" class="brand-logo-img" width="155" height="40">
     </a>
 
     <nav class="header-nav" aria-label="Navegación principal">
@@ -450,6 +487,8 @@
   </div>
 </nav>
   <!-- END:HEADER -->
+
+  <main id="main-content">
 
   <!-- =========================================================================
        2. HERO SECTION
@@ -712,7 +751,7 @@
 
               <div class="showcase-screen-body">
                 <div class="showcase-logo-frame">
-                  <img src="assets/images/psicolau-logo.png" alt="PsicoLau Logo - Neuropsicología Clínica" class="showcase-logo-img">
+                  <img src="assets/images/psicolau-logo.png" alt="PsicoLau Logo - Neuropsicología Clínica" class="showcase-logo-img" width="240" height="240" loading="lazy">
                 </div>
                 <div class="showcase-tags-row">
                   <span class="showcase-mini-tag">Web Multi-Página</span>
@@ -1402,13 +1441,13 @@
           <div class="package-toggle-box">
             <div class="package-toggle-label">Compara frente a tu solución CrisDev:</div>
             <div class="package-pills-group" role="radiogroup" aria-label="Selecciona paquete CrisDev">
-              <button type="button" class="package-pill-btn is-active" data-package="pkg1" role="radio" aria-checked="true">
+              <button type="button" class="package-pill-btn" data-package="pkg1" role="radio" aria-checked="false">
                 Paquete 01 (Solo Web)
               </button>
               <button type="button" class="package-pill-btn" data-package="pkg2" role="radio" aria-checked="false">
                 Paquete 02 (Solo Plataforma)
               </button>
-              <button type="button" class="package-pill-btn" data-package="pkg3" role="radio" aria-checked="false">
+              <button type="button" class="package-pill-btn is-active" data-package="pkg3" role="radio" aria-checked="true">
                 Paquete 03 (Web + Plataforma)
               </button>
             </div>
@@ -1427,18 +1466,18 @@
           <!-- Card 2: CrisDev Cost -->
           <div class="calc-metric-card">
             <div class="metric-card-header">Inversión en CrisDev</div>
-            <div class="metric-card-amount" id="crisdevTotalDisplay">$4,800 MXN</div>
-            <div class="metric-card-period" id="crisdevPeriodDisplay">Pago único. Hosting $0/mes en Cloudflare. Solo renuevas tu dominio anual (~$300-$500/año).</div>
+            <div class="metric-card-amount" id="crisdevTotalDisplay">$20,870 MXN</div>
+            <div class="metric-card-period" id="crisdevPeriodDisplay">Incluye $5,900 de inicio + 3 anualidades de $4,990/año (ahorras 2 meses/año, incluye dominio 1er año, BD privada y soporte).</div>
           </div>
 
           <!-- Card 3: Net Savings (Featured) -->
           <div class="calc-metric-card card-featured" id="netSavingsCard">
             <div class="metric-card-header" id="savingsCardHeader">Tu Ahorro Neto a 3 Años</div>
-            <div class="metric-card-amount" id="netSavingsDisplay">+$43,800 MXN</div>
+            <div class="metric-card-amount" id="netSavingsDisplay">+$27,730 MXN</div>
             <div class="metric-card-period" id="savingsCardPeriod">Dinero que se queda en tu consultorio privado en vez de pagar comisiones y rentas.</div>
             <div class="metric-badge-roi" id="roiBadgeDisplay">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span>Se amortiza en ~4 meses</span>
+              <span>Se amortiza en ~7 meses</span>
             </div>
           </div>
         </div>
@@ -1450,14 +1489,14 @@
             <polyline points="12 6 12 12 16 14"></polyline>
           </svg>
           <div class="recovery-banner-text" id="recoveryBannerText">
-            <strong>El valor oculto de no perder pacientes:</strong> Al enviar recordatorios automáticos por WhatsApp y recuperar solo 2 citas mensuales que antes se cancelaban por olvido (~$1,600 MXN), el software se paga completamente solo en tus primeros 90 días.
+            <strong>El valor oculto de no perder pacientes:</strong> Al enviar recordatorios automáticos por WhatsApp y recuperar solo 2 citas mensuales que antes se cancelaban por olvido (~$1,600 MXN), el software se amortiza solo en tus primeros 90 días.
           </div>
         </div>
 
         <!-- CTA Box -->
         <div class="calculator-cta-box">
           <div class="cta-subtext" id="calcCtaSubtext">¿Listo para dejar de pagar rentas mensuales y tener tu plataforma propia?</div>
-          <a href="https://wa.me/528130938884?text=Hola%20Cristhian,%20calcul%C3%A9%20un%20ahorro%20de%20%2B%2443,800%20MXN%20en%20la%20calculadora%20y%20me%20interesa%20tener%20mi%20plataforma%20propia" 
+          <a href="https://wa.me/528130938884?text=Hola%20Cristhian%2C%20calcul%C3%A9%20en%20tu%20sitio%20un%20ahorro%20de%20%2B%2427%2C730%20MXN%20a%203%20a%C3%B1os%20frente%20a%20pagar%20%241%2C350%20MXN%2Fmes%20en%20plataformas%20de%20renta.%20Me%20interesa%20cotizar%20mi%20Paquete%2003%20(Web%20%2B%20Consultorio%20Inteligente)." 
              class="btn btn-primary btn-calc-whatsapp" 
              id="calcWhatsappCta" 
              target="_blank" 
@@ -1672,7 +1711,7 @@
             </p>
             <div class="comparison-deepdive-box">
               ¿Deseas ver el desglose numérico de comisiones y la proyección de ahorro a 3 años?
-              <a href="comparativa-doctoralia.html" class="comparison-deepdive-link">
+              <a href="/comparativa-doctoralia" class="comparison-deepdive-link">
                 <span>Leer análisis detallado de Doctoralia vs. CrisDev</span>
                 <span class="comparison-deepdive-arrow">&rarr;</span>
               </a>
@@ -1684,7 +1723,7 @@
           </a>
         </div>
       </div>
-      <div style="margin-top: 0.85rem; font-size: 0.8rem; color: var(--text-muted); text-align: right;">
+      <div class="comparison-footnote">
         * Tarifas públicas de referencia para México consultadas en septiembre de 2026. No incluye el impacto de comisiones del 15% al 20% por cita online cobradas por plataformas intermediarias.
       </div>
     </div>
@@ -1766,7 +1805,7 @@
           <div class="operator-avatar-wrapper">
             <div class="operator-avatar">
               <!-- Real Profile Photo of Cristhian Ruiz -->
-              <img src="assets/images/foto-cris.jpg" alt="Cristhian Ruiz — Desarrollador de Software y Plataformas Web" class="operator-photo">
+              <img src="assets/images/foto-cris.jpg" alt="Cristhian Ruiz — Desarrollador de Software y Plataformas Web" class="operator-photo" width="170" height="170" loading="lazy">
             </div>
           </div>
 
@@ -2046,6 +2085,22 @@
             <p>Si requieres mantenimiento, ajustes o resolución de dudas, el soporte es directo y personal conmigo vía WhatsApp, pero la operación continua de tu consultorio y la recepción de pacientes nunca se detienen.</p>
           </div>
         </details>
+
+        <!-- FAQ 16: Comparativa frente a Doctoralia -->
+        <details class="faq-item">
+          <summary class="faq-question">
+            <span class="faq-title">¿Cuál es la diferencia entre CrisDev y plataformas como Doctoralia?</span>
+            <span class="faq-icon-box" aria-hidden="true">
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            <p>Los directorios médicos tradicionales operan bajo un modelo de alquiler perpetuo (entre $16,200 y $28,440 MXN anuales) donde además retienen entre 15% y 20% de comisión por cita online y 5% por cancelaciones tardías, diluyendo tu visibilidad junto a la de tus colegas.</p>
+            <p>Con CrisDev construyes un activo digital propio (pago inicial de $5,900 MXN y mantenimiento de $499 MXN/mes = $11,888 MXN Año 1 y ~$4,990/año posteriores) con <strong>0% de comisiones por paciente de por vida</strong>, dominio propio y un ahorro de $4,312 MXN en el primer año y de $11,210 a $23,450 MXN anuales recurrentes a partir del segundo año.</p>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -2116,6 +2171,7 @@
     </div>
   </section>
 
+  </main>
 
   <!-- =========================================================================
        8. FOOTER
@@ -2128,7 +2184,7 @@
   <div class="container footer-container">
     <div class="footer-brand">
       <div class="footer-logo">
-        <img src="assets/images/logo-crisdev-white.svg" alt="CrisDev — Cristhian Ruiz" class="footer-logo-img">
+        <img src="/assets/images/logo-crisdev-white.svg" alt="CrisDev — Cristhian Ruiz" class="footer-logo-img" width="165" height="42" loading="lazy">
       </div>
       <p class="footer-tagline">Páginas Web y Plataformas de Gestión para Profesionales de la Salud.</p>
     </div>
@@ -2148,9 +2204,9 @@
       <span class="footer-separator">·</span>
       <a href="#faq" class="footer-link">Preguntas Frecuentes</a>
       <span class="footer-separator">·</span>
-      <a href="aviso-de-privacidad.html" class="footer-link">Aviso de Privacidad</a>
+      <a href="/aviso-de-privacidad" class="footer-link">Aviso de Privacidad</a>
       <span class="footer-separator">·</span>
-      <a href="comparativa-doctoralia.html" class="footer-link">Comparativa Doctoralia</a>
+      <a href="/comparativa-doctoralia" class="footer-link">Comparativa Doctoralia</a>
       <span class="footer-separator">·</span>
       <a href="https://www.facebook.com/people/CrisDev/61594210641667/" target="_blank" rel="noopener noreferrer" class="footer-link">Facebook</a>
       <span class="footer-separator">·</span>
@@ -2158,7 +2214,7 @@
     </div>
 
     <div class="footer-meta">
-      <span class="footer-copy text-muted">© 2026 CrisDev — Cristhian Ruiz · Soluciones Digitales Clínicas</span>
+      <span class="footer-copy">© 2026 CrisDev — Cristhian Ruiz · Soluciones Digitales Clínicas</span>
     </div>
   </div>
 
@@ -2172,16 +2228,8 @@
   <!-- END:FOOTER -->
 
   <!-- JavaScript Modules -->
-  <script type="module" src="js/theme-manager.js?v=10.0"></script>
-  <script type="module" src="js/terminal-effects.js?v=10.0"></script>
-
-  <!-- Floating WhatsApp CTA Button for Instant Access -->
-  <a href="https://wa.me/528130938884?text=Hola%20Cristhian,%20vi%20tu%20sitio%20y%20me%20interesa%20una%20cotizaci%C3%B3n%20para%20mi%20consulta" class="floating-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp">
-    <svg class="icon-whatsapp" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-    </svg>
-    <span class="floating-whatsapp-label">Consultar por WhatsApp</span>
-  </a>
+  <script type="module" src="js/theme-manager.js?v=11.0"></script>
+  <script type="module" src="js/terminal-effects.js?v=11.0"></script>
 
 </body>
 </html>
