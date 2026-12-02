@@ -418,6 +418,6 @@ Referencia: `specs/024-paquete-03-plataforma-clinica-independiente/tasks.md`
 | **T5** | Actualización de `llms.txt` y creación de `llms-full.txt` | ✅ hecho | Dossier completo AIO y enlaces canónicos limpios. |
 | **T6** | SXO: Botón flotante único, WCAG AA, landmarks, teclado, CLS y limpieza | ✅ hecho | Eliminado `.floating-whatsapp`, ajustes WCAG AA, `<main id="main-content">`, `.skip-to-content`, `:focus-visible`, teclado en tabs/radiogroups, `44×44 px` móvil, purga de assets muertos, `?v=11.0` (`v5.5.0`). |
 | **T7** | Ampliación de suites de pruebas (`npm test`) | ✅ hecho | `56/56` pruebas en verde en ~197ms. |
-| **T8** | Verificación visual en navegador y cierre documental | ✅ hecho | Capturas Firefox headless en desktop (`1280×800`) y móvil (`390×844`); pendiente configurar `301 www → apex` en Cloudflare Dashboard. |
+| **T8** | Verificación visual en navegador, despliegue y cierre documental | ✅ hecho | Capturas Firefox headless (`1280×800` y `390×844`), `301 www → apex` activo en Cloudflare, `npm run ping:indexnow` (`HTTP 200`), commits `a85f478` y `7fdd6a6` en `origin/main`. |
 
 Estados: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⛔ bloqueado · ⏸️ pospuesta

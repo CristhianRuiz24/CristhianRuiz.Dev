@@ -6,7 +6,8 @@ aplicarlo solo, lo anota aquí para que tú decidas si lo promueves.
 
 ## Propuestas pendientes
 
-*(Ninguna propuesta pendiente actualmente)*
+- [ ] **Erradicación de Soft-404 y Redirección `www → apex` en Cloudflare Pages:** En Cloudflare Pages, la ausencia de `404.html` activa *SPA fallback* sirviendo `index.html` con `HTTP 200` en cualquier ruta inexistente (incluyendo `/llms-full.txt` si falta), y un `CNAME www` sin *Custom Domain* ni *Redirect Rule* produce `HTTP 522`. Incluir siempre `404.html` (`noindex, nofollow` + rutas root-relative `/css/...`, `/assets/...`, `/js/...`) y regla `Redirect Rule` `301` en Cloudflare Dashboard para `www → apex`.
+- [ ] **Paridad 1:1 `FAQPage` JSON-LD vs DOM y Enlaces Internos Limpios:** Toda pregunta declarada en `FAQPage` JSON-LD debe existir textualmente en los `<details>` visibles del DOM (validado automáticamente en `tests/seo-metadata.test.js`), y los enlaces internos entre páginas estáticas deben omitir `.html` (`/comparativa-doctoralia`, `/aviso-de-privacidad`) para evitar saltos `HTTP 308`.
 
 ## Reglas promovidas a AGENTS.md y GEMINI.md
 
