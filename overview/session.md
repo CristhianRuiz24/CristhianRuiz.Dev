@@ -1,7 +1,7 @@
 # Sesión activa — CrisDev (`cristhianruiz.dev`)
 
 **Última actualización:** 2026-12-10
-**Fase SDD actual:** Cierre de Sesión — Feature 027 (Precios finales sin IVA, hosting VPS y cuota anual del 01) implementada en local (`v5.7.5`, `?v=13.5`), pendiente de commit, deploy y validación legal/contable.
+**Fase SDD actual:** Cierre de Sesión — Feature 027 (Precios finales sin IVA, hosting VPS y cuota anual del 01) implementada, comprometida y desplegada en producción (`v5.7.5`, `?v=13.5`, commit `d2ae251`); pendiente validación legal/contable.
 
 ## Feature 027 — Precios finales, hosting VPS y cuota anual del 01 (2026-12-10)
 
@@ -14,7 +14,8 @@
 - **Legal:** términos con estado fiscal y hosting del 01; SLA y tablas de subprocesadores con VPS + Cloudflare DNS/CDN. Siguen siendo **BORRADOR** y no se publican.
 - **Playbook `demo`:** precios finales, VPS, renovación del 01 y claims corregidos (v5.7.5).
 - **Tests:** `56/56` en verde, incluido guard RF-ADV-1 contra regresiones de IVA/CFDI y RF-ADV-2 de invariantes aritméticos.
-- **Pendiente:** verificación visual 390/1280, revisión legal/contable, consentimientos de casos, video, analítica y commit/push con autorización.
+- **Cierre:** verificación visual 390/1280 sin overflow ni errores; commit `d2ae251` y push a `origin/main`; producción sirve “Precio final” y “$1,200 MXN/año” sin claims de IVA/CFDI.
+- **Pendiente:** revisión legal/contable, consentimientos de casos, video y analítica.
 
 ## Feature 026 — Catálogo puente, IVA, alcance y comparador (histórico, superado por 027)
 

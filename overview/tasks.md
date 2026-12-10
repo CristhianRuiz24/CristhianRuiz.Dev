@@ -471,8 +471,8 @@ Referencia: `specs/024-paquete-03-plataforma-clinica-independiente/tasks.md`
 | **T5** | Comparativa | ✅ hecho | Ahorros `$43,792.40 / $68,848.40 / $95,157.20`; Año 1 `$9,330.80`. |
 | **T6** | AIO y legal | ✅ hecho | `llms`, `llms-full`, `legal/` y playbook `demo` alineados. |
 | **T7** | Tests, guard y versión | ✅ hecho | `56/56`, RF-ADV-1/2, `v5.7.5`, `?v=13.5`. |
-| **T8** | Verificación visual | 🔄 en curso | 390 px y 1280 px. |
-| **T9** | Commit y deploy | ⬜ pendiente | Requiere autorización explícita. |
+| **T8** | Verificación visual | ✅ hecho | 390 px y 1280 px sin overflow; consola sin errores; calculadora 01/02/03 operativa. |
+| **T9** | Commit y deploy | ✅ hecho | Commit `d2ae251` y push a `origin/main`; producción verificada (`HTTP 200`, “Precio final”, “$1,200 MXN/año”, sin IVA/CFDI). |
 
 **Backlog posterior (no incluido en 027):**
 - [ ] P1: revisión legal/contable y firma de términos, DPA, aviso para pacientes y SLA; publicar solo después.
