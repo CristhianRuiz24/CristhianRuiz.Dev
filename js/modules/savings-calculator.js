@@ -1,71 +1,56 @@
 /**
  * ==========================================================================
  * SAVINGS CALCULATOR MODULE — CrisDev
- * Pure calculation logic and interactive DOM handler for 3-year ROI
+ * Pure calculation logic and interactive DOM handler for the 3-year
+ * cost-of-ownership comparison.
  * ==========================================================================
  */
 
+import { PRICING, getThreeYearCostGross, getAnnualGross, getSetupGross } from '../config/pricing.js?v=13.5';
+
 /**
  * Calculates 3-year subscription costs, CrisDev investment, and net savings.
- * 
- * @param {number} monthlyExpense - Monthly fee paid to traditional SaaS or directories (in MXN)
- * @param {'pkg1' | 'pkg2' | 'pkg3'} packageType - 'pkg1' ($4,800), 'pkg2' ($1,900 + 3*$4,990/yr), 'pkg3' ($5,900 + 3*$4,990/yr)
+ *
+ * @param {number} monthlyExpense - Monthly fee paid to traditional SaaS or directories (MXN)
+ * @param {'pkg1' | 'pkg2' | 'pkg3'} packageType - CrisDev package id
  * @returns {object} Calculation breakdown
  */
-export function calculateSavings(monthlyExpense, packageType = 'pkg1') {
+export function calculateSavings(monthlyExpense, packageType = 'pkg3') {
+  const pkg = PRICING[packageType] || PRICING.pkg3;
   const expense = Math.max(0, Number(monthlyExpense) || 0);
   const saasTotal = expense * 36;
-  
-  // Package 01: $4,800 single payment. Hosting $0/mo.
-  // Package 02 (Plataforma Clínica): $1,900 setup + 3 annual plans ($4,990/yr * 3) = $16,870 total at 3 years.
-  // Package 03 (Consultorio Inteligente): $5,900 setup + 3 annual plans ($4,990/yr * 3) = $20,870 total at 3 years.
-  let crisdevTotal = 4800;
-  if (packageType === 'pkg2') {
-    crisdevTotal = 16870;
-  } else if (packageType === 'pkg3') {
-    crisdevTotal = 20870;
-  }
-
+  const crisdevTotal = getThreeYearCostGross(pkg.id);
   const netSavings = saasTotal - crisdevTotal;
-  const isConsultative = netSavings <= 0;
-  
-  // Real ROI in months
-  const monthlyRecurring = 4990 / 12;
+  const monthlyRecurring = getAnnualGross(pkg.id) / 12;
+  const setupGross = getSetupGross(pkg.id);
+  const hasSavings = netSavings > 0;
+
   let roiMonths = 0;
-  if (!isConsultative && expense > 0) {
-    if (packageType === 'pkg1') {
-      // Single upfront payment with $0/mo maintenance in Cloudflare
-      roiMonths = Math.ceil(4800 / expense);
-    } else if (packageType === 'pkg2') {
-      const monthlySavings = expense - monthlyRecurring;
-      if (monthlySavings > 0) {
-        roiMonths = Math.ceil(1900 / monthlySavings);
-      }
-    } else if (packageType === 'pkg3') {
-      const monthlySavings = expense - monthlyRecurring;
-      if (monthlySavings > 0) {
-        roiMonths = Math.ceil(5900 / monthlySavings);
-      }
-    }
+  if (hasSavings && expense > monthlyRecurring) {
+    roiMonths = Math.ceil(setupGross / (expense - monthlyRecurring));
   }
 
   return {
     monthlyExpense: expense,
-    packageType,
+    packageType: pkg.id,
+    packageLabel: pkg.label,
     saasTotal,
     crisdevTotal,
     netSavings,
     roiMonths,
-    isConsultative
+    monthlyRecurring,
+    hasSavings,
+    // Backward-compatible alias for the commercial guardrail documented in AGENTS.md.
+    isConsultative: !hasSavings
   };
 }
 
 /**
  * Formats a number into clean Mexican Pesos string ($XX,XXX MXN).
  * Correctly positions the negative sign before currency symbol (-$X,XXX MXN).
- * 
- * @param {number} amount 
- * @param {boolean} includeSign 
+ *
+ * @param {number} amount
+ * @param {boolean} includeSign
  * @returns {string} Formatted currency string
  */
 export function formatCurrencyMXN(amount, includeSign = false) {
@@ -83,29 +68,41 @@ export function formatCurrencyMXN(amount, includeSign = false) {
 
 /**
  * Builds encoded WhatsApp CTA URL with dynamic savings payload or consultative message.
- * 
- * @param {number} netSavings 
- * @param {number} monthlyExpense 
- * @param {'pkg1' | 'pkg2' | 'pkg3'} packageType 
+ *
+ * @param {number} netSavings
+ * @param {number} monthlyExpense
+ * @param {'pkg1' | 'pkg2' | 'pkg3'} packageType
  * @returns {string} Full WhatsApp URL
  */
-export function buildWhatsappUrl(netSavings, monthlyExpense, packageType = 'pkg1') {
+export function buildWhatsappUrl(netSavings, monthlyExpense, packageType = 'pkg3') {
   if (netSavings <= 0) {
     const consultText = 'Hola Cristhian, estuve usando la calculadora de tu sitio y me gustaría que me asesores sobre qué paquete me conviene más para mi consultorio.';
     return `https://wa.me/528130938884?text=${encodeURIComponent(consultText)}`;
   }
 
+  const pkg = PRICING[packageType] || PRICING.pkg3;
   const savingsStr = formatCurrencyMXN(netSavings, true);
   const expenseStr = formatCurrencyMXN(monthlyExpense);
-  let pkgStr = 'Paquete 01 (Presencia Web)';
-  if (packageType === 'pkg2') {
-    pkgStr = 'Paquete 02 (Plataforma Clínica)';
-  } else if (packageType === 'pkg3') {
-    pkgStr = 'Paquete 03 (Web + Consultorio Inteligente)';
-  }
-  
-  const text = `Hola Cristhian, calculé en tu sitio un ahorro de ${savingsStr} a 3 años frente a pagar ${expenseStr}/mes en plataformas de renta. Me interesa cotizar mi ${pkgStr}.`;
+  const pkgStr = `Paquete ${pkg.id.replace('pkg', '0')} (${pkg.label})`;
+  const text = `Hola Cristhian, calculé en tu sitio un ahorro estimado de ${savingsStr} a 3 años frente a pagar ${expenseStr}/mes en plataformas de renta. Me interesa cotizar mi ${pkgStr}.`;
   return `https://wa.me/528130938884?text=${encodeURIComponent(text)}`;
+}
+
+/**
+ * Lightweight, dependency-free analytics hook.
+ * Dispatches a DOM event and forwards to Plausible if it is present.
+ * @param {string} name
+ * @param {object} detail
+ */
+function trackEvent(name, detail = {}) {
+  try {
+    window.dispatchEvent(new CustomEvent('crisdev:calculator', { detail: { name, ...detail } }));
+    if (typeof window.plausible === 'function') {
+      window.plausible(name, { props: detail });
+    }
+  } catch (_) {
+    // Analytics must never break the calculator.
+  }
 }
 
 /**
@@ -116,6 +113,7 @@ export function initSavingsCalculator() {
   const sliderDisplay = document.getElementById('sliderValueDisplay');
   const presetBtns = document.querySelectorAll('.preset-btn');
   const packageBtns = document.querySelectorAll('.package-pill-btn');
+  const pkg1Link = document.getElementById('pkg1Link');
   const saasDisplay = document.getElementById('saasTotalDisplay');
   const crisdevDisplay = document.getElementById('crisdevTotalDisplay');
   const crisdevPeriod = document.getElementById('crisdevPeriodDisplay');
@@ -131,6 +129,7 @@ export function initSavingsCalculator() {
   if (!slider || !saasDisplay || !netSavingsDisplay) return;
 
   let currentPackage = 'pkg3';
+  let hasTrackedInitial = false;
 
   function setPackage(pkg) {
     currentPackage = pkg;
@@ -139,11 +138,16 @@ export function initSavingsCalculator() {
       b.classList.toggle('is-active', isActive);
       b.setAttribute('aria-checked', isActive ? 'true' : 'false');
     });
+    if (pkg1Link) {
+      const isPkg1 = currentPackage === 'pkg1';
+      pkg1Link.classList.toggle('is-active', isPkg1);
+      pkg1Link.setAttribute('aria-pressed', isPkg1 ? 'true' : 'false');
+    }
     updateView();
   }
 
   function updateView() {
-    const expense = Number(slider.value) || 1350;
+    const expense = Number(slider.value) || 2018.4;
     const result = calculateSavings(expense, currentPackage);
 
     if (sliderDisplay) {
@@ -155,79 +159,36 @@ export function initSavingsCalculator() {
 
     if (crisdevPeriod) {
       if (currentPackage === 'pkg2') {
-        crisdevPeriod.textContent = 'Incluye $1,900 de inicio + 3 anualidades de $4,990/año (ahorras 2 meses/año, BD privada y soporte).';
+        crisdevPeriod.textContent = 'Incluye $2,900 de inicio + 3 anualidades de $5,990 (plan anual, ahorras 2 meses al año).';
       } else if (currentPackage === 'pkg3') {
-        crisdevPeriod.textContent = 'Incluye $5,900 de inicio + 3 anualidades de $4,990/año (ahorras 2 meses/año, incluye dominio 1er año, BD privada y soporte).';
+        crisdevPeriod.textContent = 'Incluye $7,900 de inicio + 3 anualidades de $6,990 (plan anual, dominio .com incluido el 1er año).';
       } else {
-        crisdevPeriod.textContent = 'Pago único. Hosting $0/mes en Cloudflare de por vida. Solo renuevas tu dominio anual (~$300-$500/año).';
+        crisdevPeriod.textContent = 'Incluye $5,900 de inicio + 2 renovaciones de hosting de $1,200 (años 2 y 3). Solo renuevas tu dominio (~$300–$500/año).';
       }
     }
 
-    // Dynamic recovery banner copy
     if (recoveryBannerText) {
       if (currentPackage === 'pkg1') {
-        recoveryBannerText.innerHTML = '<strong>El valor de tu web propia:</strong> Al captar solo 1 o 2 pacientes nuevos al año gracias a tu sitio web sin pagar comisiones por consulta, recuperas la inversión total de por vida.';
+        recoveryBannerText.innerHTML = '<strong>El valor de tu web propia:</strong> con 1 o 2 pacientes nuevos al año recuperas la inversión; el sitio es tuyo y no pagas comisión por consulta.';
       } else if (currentPackage === 'pkg2') {
-        recoveryBannerText.innerHTML = '<strong>El valor del orden y privacidad:</strong> Al centralizar expedientes NOM-004 y notas de evolución protegidas sin intermediarios, ahorras horas administrativas y proteges tus historiales sin pagar rentas abusivas.';
+        recoveryBannerText.innerHTML = '<strong>El valor del orden y la privacidad:</strong> centralizas agenda, expedientes y notas sin depender de un directorio; tu base de datos es privada y exportable.';
       } else {
-        recoveryBannerText.innerHTML = '<strong>El valor oculto de no perder pacientes:</strong> Al enviar recordatorios automáticos por WhatsApp y recuperar solo 2 citas mensuales que antes se cancelaban por olvido (~$1,600 MXN), el software se amortiza solo en tus primeros 90 días.';
+        recoveryBannerText.innerHTML = '<strong>El valor de no perder pacientes:</strong> si recuperas 2 citas al mes (~$1,600), el software se paga solo; además CrisDev no cobra comisiones por paciente.';
       }
     }
 
-    // Render Featured Savings vs Consultative State
-    if (result.isConsultative) {
-      if (netSavingsCard) {
-        netSavingsCard.classList.remove('card-featured');
-        netSavingsCard.classList.add('card-consultative');
-      }
-      if (savingsCardHeader) {
-        savingsCardHeader.textContent = 'Comparativa de Alcance';
-      }
-      netSavingsDisplay.innerHTML = '<span class="consultative-badge-label">Suite Clínica Avanzada</span>';
-      
-      if (savingsCardPeriod) {
-        savingsCardPeriod.innerHTML = 'Para sitios web básicos (~$400/mes), tu opción óptima es el <strong>Paquete 01 (Solo Web)</strong> donde ahorras <strong>+$9,600 MXN</strong>. Las soluciones clínicas incluyen base de datos privada y expedientes NOM-004.';
-      }
-
-      if (roiBadgeDisplay) {
-        roiBadgeDisplay.style.display = 'flex';
-        roiBadgeDisplay.className = 'metric-badge-consultative';
-        roiBadgeDisplay.innerHTML = `
-          <button type="button" class="btn-switch-pkg1" id="btnSwitchPkg1">
-            <span>Cambiar a Paquete 01 (Ahorro de +$9,600 MXN)</span>
-            <span aria-hidden="true">&rarr;</span>
-          </button>
-        `;
-        const switchBtn = document.getElementById('btnSwitchPkg1');
-        if (switchBtn) {
-          switchBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            setPackage('pkg1');
-          });
-        }
-      }
-
-      if (calcCtaSubtext) {
-        calcCtaSubtext.textContent = '¿Tienes dudas sobre qué solución se adapta mejor a tu consultorio?';
-      }
-
-      if (whatsappCta) {
-        whatsappCta.href = buildWhatsappUrl(result.netSavings, expense, currentPackage);
-        const ctaSpan = whatsappCta.querySelector('span');
-        if (ctaSpan) ctaSpan.textContent = 'Solicitar asesoría para mi consultorio';
-      }
-    } else {
+    if (result.hasSavings) {
       if (netSavingsCard) {
         netSavingsCard.classList.add('card-featured');
-        netSavingsCard.classList.remove('card-consultative');
+        netSavingsCard.classList.remove('card-negative');
       }
       if (savingsCardHeader) {
-        savingsCardHeader.textContent = 'Tu Ahorro Neto a 3 Años';
+        savingsCardHeader.textContent = 'Tu ahorro neto a 3 años';
       }
       netSavingsDisplay.textContent = formatCurrencyMXN(result.netSavings, true);
 
       if (savingsCardPeriod) {
-        savingsCardPeriod.textContent = 'Dinero que se queda en tu consultorio privado en vez de pagar comisiones y rentas.';
+        savingsCardPeriod.textContent = 'Dinero que se queda en tu consultorio comparado con Doctoralia + IVA, en vez de pagar comisiones y rentas.';
       }
 
       if (roiBadgeDisplay) {
@@ -236,7 +197,7 @@ export function initSavingsCalculator() {
         const months = result.roiMonths;
         roiBadgeDisplay.innerHTML = `
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span>Se amortiza en ~${months} ${months === 1 ? 'mes' : 'meses'}</span>
+          <span>Recuperas el enganche en ~${months} ${months === 1 ? 'mes' : 'meses'}</span>
         `;
       }
 
@@ -249,19 +210,46 @@ export function initSavingsCalculator() {
         const ctaSpan = whatsappCta.querySelector('span');
         if (ctaSpan) ctaSpan.textContent = 'Quiero este ahorro con mi plataforma propia';
       }
+    } else {
+      if (netSavingsCard) {
+        netSavingsCard.classList.remove('card-featured');
+        netSavingsCard.classList.add('card-negative');
+      }
+      if (savingsCardHeader) {
+        savingsCardHeader.textContent = 'Diferencia de inversión';
+      }
+      netSavingsDisplay.textContent = formatCurrencyMXN(result.netSavings, true);
+
+      if (savingsCardPeriod) {
+        savingsCardPeriod.textContent = 'Tu gasto actual es menor que el paquete seleccionado. Si necesitas expedientes y agenda, el costo se justifica por la operación; si solo buscas precio, el Paquete 01 es la opción.';
+      }
+
+      if (roiBadgeDisplay) {
+        roiBadgeDisplay.style.display = 'none';
+      }
+
+      if (calcCtaSubtext) {
+        calcCtaSubtext.textContent = '¿Quieres que veamos tu caso y el paquete que sí te conviene?';
+      }
+
+      if (whatsappCta) {
+        whatsappCta.href = buildWhatsappUrl(result.netSavings, expense, currentPackage);
+        const ctaSpan = whatsappCta.querySelector('span');
+        if (ctaSpan) ctaSpan.textContent = 'Solicitar asesoría para elegir mi paquete';
+      }
+    }
+
+    if (!hasTrackedInitial) {
+      hasTrackedInitial = true;
+      trackEvent('calculator_view', { package: currentPackage, expense });
     }
   }
 
   // Slider input event
   slider.addEventListener('input', () => {
-    // Unselect preset buttons if user moves slider away from preset value
     presetBtns.forEach(btn => {
       const val = Number(btn.getAttribute('data-preset-value'));
-      if (val === Number(slider.value)) {
-        btn.classList.add('is-active');
-      } else {
-        btn.classList.remove('is-active');
-      }
+      btn.classList.toggle('is-active', val === Number(slider.value));
     });
     updateView();
   });
@@ -275,18 +263,14 @@ export function initSavingsCalculator() {
       presetBtns.forEach(b => b.classList.remove('is-active'));
       btn.classList.add('is-active');
 
-      // Smart Package Switching: auto-select suggested package for this preset
       const suggestedPkg = btn.getAttribute('data-suggested-package');
-      if (suggestedPkg && (suggestedPkg === 'pkg1' || suggestedPkg === 'pkg2' || suggestedPkg === 'pkg3')) {
-        currentPackage = suggestedPkg;
-        packageBtns.forEach(b => {
-          const isActive = b.getAttribute('data-package') === currentPackage;
-          b.classList.toggle('is-active', isActive);
-          b.setAttribute('aria-checked', isActive ? 'true' : 'false');
-        });
+      if (suggestedPkg && PRICING[suggestedPkg]) {
+        setPackage(suggestedPkg);
+      } else {
+        updateView();
       }
 
-      updateView();
+      trackEvent('calculator_preset', { value: val, package: currentPackage });
     });
   });
 
@@ -296,6 +280,7 @@ export function initSavingsCalculator() {
       const pkg = btn.getAttribute('data-package');
       if (!pkg || pkg === currentPackage) return;
       setPackage(pkg);
+      trackEvent('calculator_package', { package: pkg });
     });
 
     btn.addEventListener('keydown', (e) => {
@@ -310,6 +295,19 @@ export function initSavingsCalculator() {
       nextBtn.focus();
     });
   });
+
+  if (pkg1Link) {
+    pkg1Link.addEventListener('click', () => {
+      setPackage('pkg1');
+      trackEvent('calculator_package', { package: 'pkg1' });
+    });
+  }
+
+  if (whatsappCta) {
+    whatsappCta.addEventListener('click', () => {
+      trackEvent('calculator_cta', { package: currentPackage, expense: Number(slider.value) || 2018.4 });
+    });
+  }
 
   // Initial trigger
   updateView();
@@ -360,4 +358,3 @@ export function initContactIntentSelector() {
     });
   });
 }
-

@@ -100,10 +100,16 @@
               "itemOffered": {
                 "@type": "Service",
                 "name": "Paquete 01 · Presencia Digital",
-                "description": "Sitio web profesional personalizado para psicólogos y terapeutas. Alojamiento web en infraestructura Cloudflare sin cuotas mensuales de servidor, guía para aviso de publicidad, botones directos a WhatsApp y optimización móvil."
+                "description": "Sitio web profesional personalizado para psicólogos y terapeutas. Alojamiento en VPS con Cloudflare como CDN/DNS, sin cuota mensual separada, guía para aviso de publicidad, botones directos a WhatsApp y optimización móvil."
               },
-              "price": "4800",
-              "priceCurrency": "MXN"
+              "price": "5900",
+              "priceCurrency": "MXN",
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "price": "5900",
+                "priceCurrency": "MXN",
+                "valueAddedTaxIncluded": true
+              }
             },
             {
               "@type": "Offer",
@@ -112,15 +118,24 @@
                 "name": "Paquete 02 · Plataforma Clínica",
                 "description": "Software de gestión clínica privado para terapeutas: agenda semanal visual, expedientes protegidos NOM-004-SSA3, notas de evolución, enlaces para videollamadas, respaldos periódicos y exportación abierta en CSV. Alojamiento bajo subdominio seguro incluido."
               },
-              "price": "1900",
+              "price": "2900",
               "priceCurrency": "MXN",
-              "priceSpecification": {
-                "@type": "UnitPriceSpecification",
-                "price": "499",
-                "priceCurrency": "MXN",
-                "billingDuration": 1,
-                "unitCode": "MON"
-              }
+              "priceSpecification": [
+                {
+                  "@type": "PriceSpecification",
+                  "price": "2900",
+                  "priceCurrency": "MXN",
+                  "valueAddedTaxIncluded": true
+                },
+                {
+                  "@type": "UnitPriceSpecification",
+                  "price": "599",
+                  "priceCurrency": "MXN",
+                  "billingDuration": 1,
+                  "unitCode": "MON",
+                  "valueAddedTaxIncluded": true
+                }
+              ]
             },
             {
               "@type": "Offer",
@@ -129,15 +144,24 @@
                 "name": "Paquete 03 · Consultorio Inteligente",
                 "description": "Plataforma clínica integral para psicólogos: página web personalizada, agenda semanal visual, expedientes estructurados bajo lineamientos de la NOM-004-SSA3 con cifrado de datos, control de cobranza, enlaces para videollamadas y guía para aviso de publicidad."
               },
-              "price": "5900",
+              "price": "7900",
               "priceCurrency": "MXN",
-              "priceSpecification": {
-                "@type": "UnitPriceSpecification",
-                "price": "499",
-                "priceCurrency": "MXN",
-                "billingDuration": 1,
-                "unitCode": "MON"
-              }
+              "priceSpecification": [
+                {
+                  "@type": "PriceSpecification",
+                  "price": "7900",
+                  "priceCurrency": "MXN",
+                  "valueAddedTaxIncluded": true
+                },
+                {
+                  "@type": "UnitPriceSpecification",
+                  "price": "699",
+                  "priceCurrency": "MXN",
+                  "billingDuration": 1,
+                  "unitCode": "MON",
+                  "valueAddedTaxIncluded": true
+                }
+              ]
             }
           ]
         }
@@ -165,6 +189,14 @@
           "https://www.facebook.com/people/CrisDev/61594210641667/",
           "https://www.instagram.com/_cris_dev_/"
         ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://cristhianruiz.dev/#webpage",
+        "url": "https://cristhianruiz.dev/",
+        "name": "CrisDev — Páginas web y plataforma clínica para psicólogos",
+        "datePublished": "2026-08-31",
+        "dateModified": "2026-12-10"
       },
       {
         "@type": "FAQPage",
@@ -215,7 +247,7 @@
             "name": "¿Cómo funciona el pago del dominio y los servidores?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "En Presencia Digital ($4,800 MXN), el alojamiento web en Cloudflare está incluido sin costo mensual permanente ($0 MXN/mes). El único costo recurrente es la renovación anual de tu dominio (~$195 a $800 MXN/año). En Plataforma Clínica ($1,900 MXN inicial), el servidor dedicado en la nube con base de datos privada tiene una cuota de $499 MXN/mes (o $4,990 MXN/año). En Consultorio Inteligente ($5,900 MXN inicial), el servidor clínico seguro, base de datos y soporte tienen la misma cuota de $499 MXN/mes o anualidad de $4,990 MXN/año (incluye dominio .com gratis el 1er año)."
+              "text": "En Presencia Digital ($5,900 MXN, precio final), el hosting está incluido el primer año en VPS (Cloudflare como CDN/DNS); después cuesta $1,200 MXN/año. El único costo recurrente adicional es la renovación anual de tu dominio (~$195 a $800 MXN/año). En Plataforma Clínica ($2,900 MXN de inicio), la cuota es de $599 MXN/mes o $5,990 MXN/año, con VPS, base de datos aislada y soporte incluidos. En Consultorio Inteligente ($7,900 MXN inicial), la cuota es de $699 MXN/mes o $6,990 MXN/año (incluye dominio .com gratis el 1er año solo con plan anual)."
             }
           },
           {
@@ -223,7 +255,7 @@
             "name": "¿Puedo contratar únicamente la plataforma clínica si ya tengo mi propia página web o uso redes sociales?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sí. El paquete Plataforma Clínica ($1,900 MXN de puesta en marcha + $499 MXN/mes) está diseñado para profesionales que ya tienen sitio web o gestionan pacientes por redes sociales y solo necesitan digitalizar su administración. Se configura en 24 a 48 horas hábiles bajo subdominio seguro con agenda visual, expedientes NOM-004-SSA3, enlaces de videollamadas y base de datos privada en PostgreSQL."
+              "text": "Sí. El paquete Plataforma Clínica ($2,900 MXN de puesta en marcha + $599 MXN/mes) está diseñado para profesionales que ya tienen sitio web o gestionan pacientes por redes sociales y solo necesitan digitalizar su administración. Se configura en 24 a 48 horas hábiles bajo subdominio seguro con agenda visual, expedientes alineados a NOM-004-SSA3, enlaces de videollamadas y base de datos aislada en PostgreSQL."
             }
           },
           {
@@ -231,7 +263,7 @@
             "name": "¿De quién es la propiedad de mi página web y de los expedientes de mis pacientes?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Tu dominio y tu sitio web público son 100% tu propiedad. Tus expedientes y base de datos clínica te pertenecen exclusivamente a ti bajo secreto profesional (lineamientos NOM-004-SSA3) y son exportables en cualquier momento. El panel clínico opera como un software gestionado en la nube con soporte continuo: nosotros nos encargamos del mantenimiento de servidores, la seguridad, los respaldos diarios y las actualizaciones para que tu consultorio funcione sin fricción técnica."
+              "text": "Tu dominio y el contenido de tu sitio son tuyos. La plantilla, el código y el panel son propiedad de CrisDev y se licencian mientras el servicio esté activo. Tus expedientes y datos clínicos te pertenecen y son exportables; el profesional es el responsable del expediente bajo los lineamientos NOM-004-SSA3. El panel opera como software gestionado en la nube con mantenimiento, seguridad, respaldos y actualizaciones."
             }
           },
           {
@@ -239,7 +271,7 @@
             "name": "¿Es seguro el panel para las notas de evolución y el secreto profesional?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Totalmente. El sistema está estructurado respetando los lineamientos de la norma mexicana NOM-004-SSA3 y la LFPDPPP. Los expedientes, datos de contacto y notas de evolución se resguardan con cifrado de datos. Únicamente tú tienes acceso mediante tus credenciales privadas."
+              "text": "El sistema está diseñado para apoyar el cumplimiento de los lineamientos de la NOM-004-SSA3 y la LFPDPPP. Los expedientes, datos de contacto y notas de evolución se resguardan con cifrado de datos y acceso mediante credenciales privadas. El profesional es el responsable del expediente clínico y del tratamiento de datos; CrisDev actúa como encargado y no sustituye la asesoría legal."
             }
           },
           {
@@ -287,7 +319,7 @@
             "name": "¿Qué sucede si un día no estás disponible de inmediato o hay un imprevisto?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Tu sitio web público está alojado sobre la infraestructura global de Cloudflare y tu plataforma clínica opera en servidores en la nube dedicados, por lo que funcionan de forma completamente autónoma las 24 horas del día sin depender de una computadora personal. Si requieres mantenimiento, ajustes o resolución de dudas, el soporte es directo y personal conmigo vía WhatsApp, pero la operación continua de tu consultorio y la recepción de pacientes nunca se detienen."
+              "text": "Tu sitio web y tu plataforma clínica operan en un VPS con Cloudflare como CDN/DNS, por lo que funcionan de forma autónoma las 24 horas del día sin depender de una computadora personal. Si requieres mantenimiento, ajustes o resolución de dudas, el soporte es directo y personal conmigo vía WhatsApp, pero la operación continua de tu consultorio y la recepción de pacientes nunca se detienen."
             }
           },
           {
@@ -295,7 +327,7 @@
             "name": "¿Cuál es la diferencia entre CrisDev y plataformas como Doctoralia?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Los directorios médicos tradicionales operan bajo un modelo de alquiler perpetuo (entre $16,200 y $28,440 MXN anuales) donde además retienen entre 15% y 20% de comisión por cita online y 5% por cancelaciones tardías, diluyendo tu visibilidad junto a la de tus colegas. Con CrisDev construyes un activo digital propio (pago inicial de $5,900 MXN y mantenimiento de $499 MXN/mes = $11,888 MXN Año 1 y ~$4,990/año posteriores) con 0% de comisiones por paciente de por vida, dominio propio y un ahorro de $4,312 MXN en el primer año y de $11,210 a $23,450 MXN anuales recurrentes a partir del segundo año."
+              "text": "Los directorios médicos operan con suscripción anual. La lista regular de Doctoralia PRO (consultada en diciembre de 2026, + IVA, facturada anual) es Starter $1,740/mes, Plus $2,340/mes y VIP $2,970/mes; pueden aplicar promociones. Además, Doctoralia puede cobrar comisiones sobre pagos en línea, con porcentaje según plan y contrato. Con CrisDev (precios finales, sin IVA) construyes un activo digital propio: $7,900 de inicio y $6,990/año, es decir $14,890 el Año 1 y $28,870 a 3 años, con 0% de comisiones por paciente. Frente a la lista regular de Starter (+IVA), el ahorro a 3 años es $43,792.40; frente a Plus, $68,848.40; frente a VIP, $95,157.20. Con la promoción de Doctoralia el Año 1 puede quedar casi empatado, pero a 3 años el ahorro sigue siendo de aproximadamente $22,494.80."
             }
           }
         ]
@@ -326,17 +358,17 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Modular CSS Architecture -->
-  <link rel="stylesheet" href="css/main.css?v=11.0">
-  <link rel="stylesheet" href="css/components/navbar.css?v=11.0">
-  <link rel="stylesheet" href="css/components/hero.css?v=11.0">
-  <link rel="stylesheet" href="css/components/terminal.css?v=11.0">
-  <link rel="stylesheet" href="css/components/trust-operator.css?v=11.0">
-  <link rel="stylesheet" href="css/components/pricing.css?v=11.0">
-  <link rel="stylesheet" href="css/components/savings-calculator.css?v=11.0">
-  <link rel="stylesheet" href="css/components/comparison.css?v=11.0">
-  <link rel="stylesheet" href="css/components/faq.css?v=11.0">
-  <link rel="stylesheet" href="css/components/form.css?v=11.0">
-  <link rel="stylesheet" href="css/components/footer.css?v=11.0">
+  <link rel="stylesheet" href="css/main.css?v=13.5">
+  <link rel="stylesheet" href="css/components/navbar.css?v=13.5">
+  <link rel="stylesheet" href="css/components/hero.css?v=13.5">
+  <link rel="stylesheet" href="css/components/terminal.css?v=13.5">
+  <link rel="stylesheet" href="css/components/trust-operator.css?v=13.5">
+  <link rel="stylesheet" href="css/components/pricing.css?v=13.5">
+  <link rel="stylesheet" href="css/components/savings-calculator.css?v=13.5">
+  <link rel="stylesheet" href="css/components/comparison.css?v=13.5">
+  <link rel="stylesheet" href="css/components/faq.css?v=13.5">
+  <link rel="stylesheet" href="css/components/form.css?v=13.5">
+  <link rel="stylesheet" href="css/components/footer.css?v=13.5">
 </head>
 <body>
 
@@ -1046,16 +1078,17 @@
           <div class="pricing-amount-box">
             <div class="pricing-main-price">
               <span class="currency">$</span>
-              <span class="amount">4,800</span>
-              <span class="period">MXN (Pago Único)</span>
+              <span class="amount">5,900</span>
+              <span class="period">MXN (Precio final)</span>
             </div>
+            <div class="pricing-payment-type">Pago inicial único</div>
             <div class="pricing-scheme">
-              ESQUEMA 50/50: $2,400 MXN anticipo · $2,400 MXN al entregar tu sitio publicado
+              ESQUEMA 50/50: $2,950 anticipo · $2,950 al entregar tu sitio publicado
             </div>
             <div class="pricing-recurring-details">
               <div class="detail-row">
-                <span>Hospedaje de alta velocidad:</span>
-                <strong class="text-accent">$0 MXN / mes (Alojamiento Cloudflare sin cuotas mensuales)</strong>
+                <span>Hosting en VPS (1er año):</span>
+                <strong class="text-accent">Incluido · después $1,200 MXN/año</strong>
               </div>
               <div class="detail-row">
                 <span>Costo Anual de Dominio Propio:</span>
@@ -1076,7 +1109,7 @@
             <ul class="pricing-feature-list">
               <li>
                 <span class="feature-check text-accent">✓</span>
-                <span><strong>Personalización total incluida:</strong> Adaptamos diseño, colores, fotos y secciones para tu práctica terapéutica.</span>
+                <span><strong>Personalización de diseño incluida:</strong> Adaptamos colores, fotos y hasta 8 páginas estándar, con 2 rondas de revisión.</span>
               </li>
               <li>
                 <span class="feature-check text-accent">✓</span>
@@ -1113,7 +1146,7 @@
                   </li>
                   <li>
                     <span class="feature-check text-accent">✓</span>
-                    <span><strong>Alojamiento en Cloudflare:</strong> Sin cuotas mensuales de servidor ($0 MXN/mes).</span>
+                    <span><strong>Hosting incluido en VPS:</strong> Primer año incluido; después $1,200 MXN/año (Cloudflare como CDN/DNS).</span>
                   </li>
                 </ul>
               </div>
@@ -1125,7 +1158,7 @@
           </div>
 
           <div class="pricing-action">
-            <a href="https://wa.me/528130938884?text=Hola%20Cristhian,%20me%20interesa%20el%20plan%20Presencia%20Digital%20($4,800%20MXN)%20para%20mi%20consulta" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block">
+            <a href="https://wa.me/528130938884?text=Hola%20Cristhian,%20me%20interesa%20el%20plan%20Presencia%20Digital%20($5,900%20MXN)%20para%20mi%20consulta" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block">
               <span>Quiero mi página web</span>
               <span class="btn-arrow">&rarr;</span>
             </a>
@@ -1145,19 +1178,20 @@
           <div class="pricing-amount-box">
             <div class="pricing-main-price">
               <span class="currency">$</span>
-              <span class="amount">1,900</span>
-              <span class="period">MXN (Pago Inicial de Puesta en Marcha)</span>
+              <span class="amount">2,900</span>
+              <span class="period">MXN (Precio final)</span>
             </div>
+            <div class="pricing-payment-type">Pago inicial de puesta en marcha</div>
             <div class="pricing-scheme">
-              ESQUEMA 50/50: $950 MXN anticipo · $950 MXN al entregar tu plataforma lista
+              ESQUEMA 50/50: $1,450 anticipo · $1,450 al entregar tu plataforma lista
             </div>
             <div class="pricing-recurring-details">
               <div class="detail-row">
-                <span>Servidor clínico, base de datos y soporte:</span>
-                <strong class="text-accent">$499 MXN / mes</strong>
+                <span>VPS, base de datos y soporte:</span>
+                <strong class="text-accent">$599 MXN / mes</strong>
               </div>
               <div class="detail-row detail-row-sub">
-                <span class="text-secondary">O anualidad: $4,990 MXN / año (Ahorras 2 meses de servicio). Alojamiento bajo subdominio seguro incluido.</span>
+                <span class="text-secondary">O anualidad: $5,990 MXN / año (ahorras 2 meses de servicio). Hosting en VPS y subdominio seguro incluidos.</span>
               </div>
               <div class="detail-row">
                 <span>Tiempo de Puesta en Marcha:</span>
@@ -1175,19 +1209,19 @@
               </li>
               <li>
                 <span class="feature-check text-accent">✓</span>
-                <span><strong>Gestión de expedientes:</strong> Expedientes clínicos y notas de evolución protegidas (NOM-004-SSA3).</span>
+                <span><strong>Gestión de expedientes:</strong> Expedientes y notas de evolución cifrados, alineados a los lineamientos NOM-004-SSA3.</span>
               </li>
               <li>
                 <span class="feature-check text-accent">✓</span>
-                <span><strong>Enlaces para videollamadas:</strong> Integración de Zoom y Google Meet directa en cada sesión online.</span>
+                <span><strong>Enlaces para videollamadas:</strong> Guarda y abre enlaces compatibles con Zoom y Google Meet en cada sesión online.</span>
               </li>
               <li>
                 <span class="feature-check text-accent">✓</span>
-                <span><strong>Base de datos privada:</strong> PostgreSQL dedicada con respaldos periódicos en la nube.</span>
+                <span><strong>Base de datos aislada:</strong> PostgreSQL por consultorio con respaldos diarios cifrados (30 días).</span>
               </li>
               <li>
                 <span class="feature-check text-accent">✓</span>
-                <span><strong>Exportación garantizada:</strong> Padrón de pacientes y notas descargables en formato estándar (CSV).</span>
+                <span><strong>Exportación:</strong> Padrón de pacientes y notas en CSV; adjuntos por solicitud.</span>
               </li>
             </ul>
 
@@ -1220,7 +1254,7 @@
           </div>
 
           <div class="pricing-action">
-            <a href="https://wa.me/528130938884?text=Hola%20Cristhian,%20me%20interesa%20implementar%20la%20Plataforma%20Cl%C3%ADnica%20($1,900%20MXN%20+%20$499/mes)%20para%20gestionar%20mis%20citas%20y%20expedientes.%20%C2%BFC%C3%B3mo%20podemos%20iniciar?" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block">
+            <a href="https://wa.me/528130938884?text=Hola%20Cristhian,%20me%20interesa%20implementar%20la%20Plataforma%20Cl%C3%ADnica%20($2,900%20MXN%20+%20$599/mes)%20para%20gestionar%20mis%20citas%20y%20expedientes.%20%C2%BFC%C3%B3mo%20podemos%20iniciar?" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block">
               <span>Quiero mi Plataforma Clínica</span>
               <span class="btn-arrow">&rarr;</span>
             </a>
@@ -1247,19 +1281,20 @@
           <div class="pricing-amount-box">
             <div class="pricing-main-price">
               <span class="currency">$</span>
-              <span class="amount">5,900</span>
-              <span class="period">MXN (Pago Inicial de Implementación)</span>
+              <span class="amount">7,900</span>
+              <span class="period">MXN (Precio final)</span>
             </div>
+            <div class="pricing-payment-type">Pago inicial de implementación</div>
             <div class="pricing-scheme">
-              ESQUEMA 50/50: $2,950 MXN anticipo · $2,950 MXN al entregar tu plataforma lista
+              ESQUEMA 50/50: $3,950 anticipo · $3,950 al entregar tu plataforma lista
             </div>
             <div class="pricing-recurring-details">
               <div class="detail-row">
-                <span>Servidor clínico, base de datos y soporte:</span>
-                <strong class="text-accent">$499 MXN / mes</strong>
+                <span>VPS, base de datos y soporte:</span>
+                <strong class="text-accent">$699 MXN / mes</strong>
               </div>
               <div class="detail-row detail-row-sub">
-                <span class="text-secondary">O anualidad: $4,990 MXN / año (Ahorras 2 meses e incluye tu dominio .com gratis el 1er año. A partir del 2do año la renovación del dominio corre por cuenta del cliente).</span>
+                <span class="text-secondary">O anualidad: $6,990 MXN / año (ahorras 2 meses e incluye tu dominio .com gratis el 1er año solo con plan anual. A partir del 2do año la renovación del dominio corre por cuenta del cliente).</span>
               </div>
               <div class="detail-row">
                 <span>Tiempo de Puesta en Marcha:</span>
@@ -1273,7 +1308,7 @@
             <ul class="pricing-feature-list">
               <li>
                 <span class="feature-check text-accent">✓</span>
-                <span><strong>Página web personalizada:</strong> Diseño y secciones adaptadas a tu identidad visual y servicios.</span>
+                <span><strong>Página web personalizada:</strong> Hasta 8 páginas estándar, 2 rondas de revisión y diseño adaptado a tu identidad.</span>
               </li>
               <li>
                 <span class="feature-check text-accent">✓</span>
@@ -1281,11 +1316,11 @@
               </li>
               <li>
                 <span class="feature-check text-accent">✓</span>
-                <span><strong>Gestión de expedientes:</strong> Expedientes clínicos y notas de evolución protegidas (NOM-004-SSA3).</span>
+                <span><strong>Gestión de expedientes:</strong> Expedientes y notas de evolución cifrados, alineados a los lineamientos NOM-004-SSA3.</span>
               </li>
               <li>
                 <span class="feature-check text-accent">✓</span>
-                <span><strong>Enlaces para videollamadas:</strong> Integración de Zoom y Google Meet directa en cada sesión online.</span>
+                <span><strong>Enlaces para videollamadas:</strong> Guarda y abre enlaces compatibles con Zoom y Google Meet en cada sesión online.</span>
               </li>
               <li>
                 <span class="feature-check text-accent">✓</span>
@@ -1310,7 +1345,7 @@
                   </li>
                   <li>
                     <span class="feature-check text-accent">✓</span>
-                    <span><strong>Soporte técnico directo:</strong> Atención 1 a 1, inducción personalizada y actualizaciones continuas.</span>
+                    <span><strong>Soporte técnico directo:</strong> 2 h/mes, inducción 1 a 1 y actualizaciones de seguridad incluidas.</span>
                   </li>
                   <li>
                     <span class="feature-check text-accent">✓</span>
@@ -1326,11 +1361,84 @@
           </div>
 
           <div class="pricing-action">
-            <a href="https://wa.me/528130938884?text=Hola%20Cristhian,%20me%20interesa%20Consultorio%20Inteligente%20($5,900%20MXN)%20para%20mi%20consulta" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+            <a href="https://wa.me/528130938884?text=Hola%20Cristhian,%20me%20interesa%20Consultorio%20Inteligente%20($7,900%20MXN)%20para%20mi%20consulta" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
               <span>Quiero mi Consultorio Inteligente</span>
               <span class="btn-arrow">&rarr;</span>
             </a>
           </div>
+        </div>
+      </div>
+
+      <!-- Scope & Add-ons: exact limits, no surprises -->
+      <div class="pricing-scope-card">
+        <h3 class="pricing-scope-title">Qué incluye exactamente cada paquete</h3>
+        <p class="pricing-scope-desc">Sin letras chiquitas: estos son los límites y lo que se cotiza aparte.</p>
+        <div class="pricing-scope-table-wrap">
+          <table class="pricing-scope-table">
+            <thead>
+              <tr>
+                <th scope="col">Concepto</th>
+                <th scope="col">01 · Web</th>
+                <th scope="col">02 · Plataforma</th>
+                <th scope="col">03 · Web + Plataforma</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Páginas web</th><td>Hasta 8</td><td>—</td><td>Hasta 8</td></tr>
+              <tr><th scope="row">Editor de contenido</th><td>No</td><td>No</td><td>Sí (“Mi Sitio Web”)</td></tr>
+              <tr><th scope="row">Dominio</th><td>Al costo, a tu nombre</td><td>Subdominio incluido</td><td>.com 1er año solo con plan anual</td></tr>
+              <tr><th scope="row">Hosting / SSL</th><td>VPS + Cloudflare</td><td>VPS + SSL</td><td>VPS + Cloudflare</td></tr>
+              <tr><th scope="row">Panel clínico</th><td>—</td><td>Agenda, pacientes, expedientes, notas, pagos, reportes, adjuntos y enlaces de video</td><td>Todo lo del 02</td></tr>
+              <tr><th scope="row">Almacenamiento</th><td>—</td><td>500 MB por consultorio</td><td>500 MB por consultorio</td></tr>
+              <tr><th scope="row">Usuarios</th><td>—</td><td>1 administrador</td><td>1 administrador</td></tr>
+              <tr><th scope="row">Formularios</th><td>1</td><td>—</td><td>1</td></tr>
+              <tr><th scope="row">SEO inicial</th><td>On-page + sitemap + Schema + Search Console</td><td>—</td><td>On-page + sitemap + Schema + Search Console</td></tr>
+              <tr><th scope="row">Capacitación</th><td>1 sesión de 60 min</td><td>1 sesión de 60 min</td><td>1 sesión de 60 min</td></tr>
+              <tr><th scope="row">Soporte</th><td>30 días de garantía por bugs</td><td>2 h/mes, L–V 9–18</td><td>2 h/mes, L–V 9–18</td></tr>
+              <tr><th scope="row">Respaldos</th><td>—</td><td>Diarios cifrados, 30 días</td><td>Diarios cifrados, 30 días</td></tr>
+              <tr><th scope="row">Exportación</th><td>Archivos estáticos</td><td>CSV + adjuntos por solicitud</td><td>CSV + adjuntos por solicitud</td></tr>
+              <tr><th scope="row">Revisiones</th><td>2 rondas</td><td>2 ajustes de configuración</td><td>2 rondas + 2 ajustes</td></tr>
+              <tr><th scope="row">Precio</th><td>Final, sin IVA</td><td>Final, sin IVA</td><td>Final, sin IVA</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pricing-scope-hint">Desliza para ver la tabla completa &rarr;</p>
+
+        <details class="pricing-details-accordion pricing-scope-accordion">
+          <summary class="pricing-details-summary">
+            <span>Qué no incluye (y se cotiza aparte)</span>
+            <svg class="pricing-details-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="pricing-details-content">
+            <p>Dominio (salvo el 03 anual), logo o identidad de marca, fotografía profesional, redacción extra, páginas o secciones adicionales, blog, e-commerce, portal de pacientes con login, cobros con tarjeta, SMS/WhatsApp API, email marketing, migración de datos, multi-usuario o clínica, SEO mensual, ads, trámites legales (aviso de publicidad, NOM-004, aviso de privacidad legal), soporte fuera de las 2 h/mes y costos de terceros.</p>
+            <p><strong>Regla:</strong> cualquier cosa que no esté en la tabla se cotiza antes de empezar. Si supera $1,000 MXN, se pide 50% de anticipo.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="pricing-addons-card">
+        <h3 class="pricing-scope-title">Add-ons y cotizaciones extra</h3>
+        <div class="pricing-scope-table-wrap">
+          <table class="pricing-scope-table pricing-addons-table">
+            <thead>
+              <tr><th scope="col">Servicio extra</th><th scope="col">Desde</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Página extra</td><td>$1,200 MXN</td></tr>
+              <tr><td>Sección extra dentro de una página</td><td>$600 MXN</td></tr>
+              <tr><td>Ronda extra de cambios</td><td>$400 MXN/h (mín. 1 h)</td></tr>
+              <tr><td>Instrumento interactivo (motor existente)</td><td>$500 MXN c/u</td></tr>
+              <tr><td>Sección de Recursos desde cero</td><td>$3,500 MXN + $500/instrumento</td></tr>
+              <tr><td>Migración de datos</td><td>$500–$1,500 MXN</td></tr>
+              <tr><td>Usuario adicional / roles</td><td>Desde $1,500 MXN + mensualidad</td></tr>
+              <tr><td>Portal de pacientes con login</td><td>Desde $8,000 MXN</td></tr>
+              <tr><td>Cobros con tarjeta</td><td>Desde $5,000 MXN + comisión de pasarela</td></tr>
+              <tr><td>Capacitación extra</td><td>$800 MXN por sesión</td></tr>
+              <tr><td>Soporte extra</td><td>$400 MXN/h</td></tr>
+              <tr><td>Urgencia (&lt;7 días)</td><td>+20–30%</td></tr>
+              <tr><td>SEO mensual / ads</td><td>Cotización aparte</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
@@ -1391,10 +1499,10 @@
   <section class="savings-calculator-section" id="savings-calculator">
     <div class="container">
       <div class="section-header text-center">
-        <div class="section-tag">CALCULADORA DE RETORNO · CRISTHIAN RUIZ</div>
-        <h2 class="section-title">Calcula tu Ahorro Real Frente a Rentas Mensuales</h2>
+        <div class="section-tag">COMPARADOR DE COSTO REAL · CRISTHIAN RUIZ</div>
+        <h2 class="section-title">¿Cuánto te Cuesta Rentar tu Consultorio Digital?</h2>
         <p class="section-desc">
-          Descubre cuánto dinero ahorras a 3 años al ser dueño de tu activo digital frente a pagar suscripciones mensuales en directorios o plataformas cerradas.
+          Compara a 3 años lo que pagas hoy en agenda, directorio o software contra el costo de tener tu propia plataforma. Sin promesas: números claros con plan anual.
         </p>
       </div>
 
@@ -1403,81 +1511,81 @@
         <div class="calculator-controls-box">
           <div class="slider-header-row">
             <label for="monthlyExpenseSlider" class="slider-label">
-              <span>¿Cuánto pagas (o pagarías) al mes en software o directorios?</span>
+              <span>¿Cuánto pagas (o pagarías) al mes en software o directorios? (monto con IVA si aplica)</span>
             </label>
-            <div class="slider-value-badge" id="sliderValueDisplay">$1,350 MXN/mes</div>
+            <div class="slider-value-badge" id="sliderValueDisplay">$2,018 MXN/mes</div>
           </div>
 
           <input type="range" 
                  class="calculator-range-slider" 
                  id="monthlyExpenseSlider" 
                  min="400" 
-                 max="3000" 
-                 step="50" 
-                 value="1350"
-                 aria-label="Gasto mensual estimado en plataformas o directorios">
+                 max="4000"
+                 step="0.1"
+                 value="2018.4"
+                 aria-label="Gasto mensual estimado en plataformas o directorios; para Doctoralia usa el precio de lista más IVA">
 
-          <div class="presets-section-title">O selecciona una referencia del mercado:</div>
-          <div class="presets-grid" role="group" aria-label="Presets de gasto mensual">
-            <button type="button" class="preset-btn" data-preset-value="400" data-suggested-package="pkg1">
+          <div class="presets-section-title">O selecciona una referencia del mercado (precio de lista + IVA):</div>
+          <div class="presets-grid" role="group" aria-label="Presets de gasto mensual de mercado con IVA">
+            <button type="button" class="preset-btn" data-preset-value="464" data-suggested-package="pkg1">
               <span class="preset-name">Constructores DIY (Wix sin anuncios)</span>
-              <span class="preset-price">~$400 MXN/mes + 40h de tu tiempo</span>
+              <span class="preset-price">~$464 MXN/mes + 40h de tu tiempo</span>
             </button>
-            <button type="button" class="preset-btn" data-preset-value="990" data-suggested-package="pkg2">
+            <button type="button" class="preset-btn" data-preset-value="1148.4" data-suggested-package="pkg2">
               <span class="preset-name">Agendas SaaS (Encuadrado)</span>
-              <span class="preset-price">~$990 MXN/mes</span>
+              <span class="preset-price">~$1,148 MXN/mes</span>
             </button>
-            <button type="button" class="preset-btn is-active" data-preset-value="1350" data-suggested-package="pkg3">
-              <span class="preset-name">Doctoralia Starter</span>
-              <span class="preset-price">~$1,350 MXN/mes</span>
+            <button type="button" class="preset-btn is-active" data-preset-value="2018.4" data-suggested-package="pkg3">
+              <span class="preset-name">Doctoralia Starter (lista)</span>
+              <span class="preset-price">~$2,018 MXN/mes</span>
             </button>
-            <button type="button" class="preset-btn" data-preset-value="2370" data-suggested-package="pkg3">
-              <span class="preset-name">Doctoralia Plus</span>
-              <span class="preset-price">~$2,370 MXN/mes + comisiones</span>
+            <button type="button" class="preset-btn" data-preset-value="3445.2" data-suggested-package="pkg3">
+              <span class="preset-name">Doctoralia VIP (lista)</span>
+              <span class="preset-price">~$3,445 MXN/mes</span>
             </button>
           </div>
 
           <!-- Package Toggle -->
           <div class="package-toggle-box">
-            <div class="package-toggle-label">Compara frente a tu solución CrisDev:</div>
-            <div class="package-pills-group" role="radiogroup" aria-label="Selecciona paquete CrisDev">
-              <button type="button" class="package-pill-btn" data-package="pkg1" role="radio" aria-checked="false">
-                Paquete 01 (Solo Web)
-              </button>
+            <div class="package-toggle-label">¿Ya tienes página web?</div>
+            <div class="package-pills-group" role="radiogroup" aria-label="¿Ya tienes página web?">
               <button type="button" class="package-pill-btn" data-package="pkg2" role="radio" aria-checked="false">
-                Paquete 02 (Solo Plataforma)
+                Sí, solo la plataforma (02)
               </button>
               <button type="button" class="package-pill-btn is-active" data-package="pkg3" role="radio" aria-checked="true">
-                Paquete 03 (Web + Plataforma)
+                No, web + plataforma (03)
               </button>
             </div>
+            <button type="button" class="calculator-text-link" id="pkg1Link" aria-pressed="false">
+              Solo quiero la página web (01) &rarr;
+            </button>
           </div>
         </div>
 
         <!-- Results Grid -->
-        <div class="calculator-results-grid">
+        <div class="calculator-results-grid" aria-live="polite" aria-atomic="true">
           <!-- Card 1: SaaS Cost -->
           <div class="calc-metric-card">
             <div class="metric-card-header">Gasto en Plataformas Externas</div>
-            <div class="metric-card-amount" id="saasTotalDisplay">$48,600 MXN</div>
-            <div class="metric-card-period">Acumulado en 36 meses sin adquirir ningún activo propio.</div>
+            <div class="metric-card-amount" id="saasTotalDisplay">$72,662 MXN</div>
+            <div class="metric-card-period">Acumulado en 36 meses sin adquirir ningún activo propio (Doctoralia y referencias con IVA).</div>
           </div>
 
           <!-- Card 2: CrisDev Cost -->
           <div class="calc-metric-card">
             <div class="metric-card-header">Inversión en CrisDev</div>
-            <div class="metric-card-amount" id="crisdevTotalDisplay">$20,870 MXN</div>
-            <div class="metric-card-period" id="crisdevPeriodDisplay">Incluye $5,900 de inicio + 3 anualidades de $4,990/año (ahorras 2 meses/año, incluye dominio 1er año, BD privada y soporte).</div>
+            <div class="metric-card-amount" id="crisdevTotalDisplay">$28,870 MXN</div>
+            <div class="metric-card-period" id="crisdevPeriodDisplay">Incluye $7,900 de inicio + 3 anualidades de $6,990 (plan anual, dominio .com incluido el 1er año).</div>
           </div>
 
           <!-- Card 3: Net Savings (Featured) -->
           <div class="calc-metric-card card-featured" id="netSavingsCard">
             <div class="metric-card-header" id="savingsCardHeader">Tu Ahorro Neto a 3 Años</div>
-            <div class="metric-card-amount" id="netSavingsDisplay">+$27,730 MXN</div>
-            <div class="metric-card-period" id="savingsCardPeriod">Dinero que se queda en tu consultorio privado en vez de pagar comisiones y rentas.</div>
+            <div class="metric-card-amount" id="netSavingsDisplay">+$43,792 MXN</div>
+            <div class="metric-card-period" id="savingsCardPeriod">Dinero que se queda en tu consultorio comparado con Doctoralia + IVA, en vez de pagar comisiones y rentas.</div>
             <div class="metric-badge-roi" id="roiBadgeDisplay">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span>Se amortiza en ~7 meses</span>
+              <span>Recuperas el enganche en ~6 meses</span>
             </div>
           </div>
         </div>
@@ -1489,14 +1597,18 @@
             <polyline points="12 6 12 12 16 14"></polyline>
           </svg>
           <div class="recovery-banner-text" id="recoveryBannerText">
-            <strong>El valor oculto de no perder pacientes:</strong> Al enviar recordatorios automáticos por WhatsApp y recuperar solo 2 citas mensuales que antes se cancelaban por olvido (~$1,600 MXN), el software se amortiza solo en tus primeros 90 días.
+            <strong>El valor de no perder pacientes:</strong> si recuperas 2 citas al mes (~$1,600), el software se paga solo; además no pagas comisiones a CrisDev por paciente.
           </div>
         </div>
+
+        <p class="calculator-note">
+          CrisDev sin IVA; Doctoralia con IVA. Cálculo con plan anual y precios de referencia a diciembre de 2026. No incluye comisiones por pagos en línea de los directorios; su porcentaje depende del plan y contrato.
+        </p>
 
         <!-- CTA Box -->
         <div class="calculator-cta-box">
           <div class="cta-subtext" id="calcCtaSubtext">¿Listo para dejar de pagar rentas mensuales y tener tu plataforma propia?</div>
-          <a href="https://wa.me/528130938884?text=Hola%20Cristhian%2C%20calcul%C3%A9%20en%20tu%20sitio%20un%20ahorro%20de%20%2B%2427%2C730%20MXN%20a%203%20a%C3%B1os%20frente%20a%20pagar%20%241%2C350%20MXN%2Fmes%20en%20plataformas%20de%20renta.%20Me%20interesa%20cotizar%20mi%20Paquete%2003%20(Web%20%2B%20Consultorio%20Inteligente)." 
+          <a href="https://wa.me/528130938884?text=Hola%20Cristhian%2C%20calcul%C3%A9%20en%20tu%20sitio%20un%20ahorro%20estimado%20de%20%2B%2443%2C792%20MXN%20a%203%20a%C3%B1os%20frente%20a%20pagar%20%242%2C018.40%20MXN%2Fmes%20en%20plataformas%20de%20renta.%20Me%20interesa%20cotizar%20mi%20Paquete%2003%20(Consultorio%20Inteligente)."
              class="btn btn-primary btn-calc-whatsapp" 
              id="calcWhatsappCta" 
              target="_blank" 
@@ -1520,7 +1632,7 @@
         <div class="comparison-tag">TRANSPARENCIA · RETORNO DE INVERSIÓN</div>
         <h2 class="comparison-title">Tu Consultorio Propio vs. Plataformas de Alquiler</h2>
         <p class="comparison-subtitle">
-          Compara el impacto financiero y operativo de poseer tu propia infraestructura profesional frente al alquiler mensual de perfiles en directorios con comisiones por paciente.
+          Compara el impacto financiero y operativo de poseer tu propia infraestructura profesional frente a la suscripción anual de perfiles en directorios.
         </p>
       </div>
 
@@ -1579,7 +1691,7 @@
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
                   </svg>
-                  <span class="comparison-value-text"><strong>$16,200 a $28,440+ MXN/año:</strong> Planes desde $1,350 hasta $2,370 MXN/mes cobrados anualmente, sin incluir comisiones extras.</span>
+                  <span class="comparison-value-text"><strong>$24,220.80 a $41,342.40+ MXN/año:</strong> Lista regular + IVA (Starter $1,740, Plus $2,340, VIP $2,970/mes, facturado anual); promociones pueden reducirlo. Sin incluir comisiones por pagos en línea.</span>
                 </div>
               </td>
               <td class="comparison-col-crisdev">
@@ -1588,7 +1700,7 @@
                   <svg class="comparison-icon comparison-icon-positive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="20 6 9 17 4 12"></polyline>
                   </svg>
-                  <span class="comparison-value-text"><strong>$11,888 MXN (Año 1):</strong> $5,900 de instalación + $499/mes. Ahorras $4,312 MXN frente al plan básico y >$16,500 MXN frente a planes con comisiones. <strong>Desde el Año 2:</strong> Solo $4,990 MXN/año (ahorro recurrente de $11,210 a $23,450 MXN anuales).</span>
+                  <span class="comparison-value-text"><strong>$14,890 MXN (Año 1 con plan anual, precio final):</strong> $7,900 de instalación + $6,990/año. Ahorras $9,330.80 frente a la lista regular de Starter (+IVA). Con pago mensual: $16,288 MXN. <strong>Desde el Año 2:</strong> $6,990 MXN/año (ahorro recurrente de $17,230.80 a $34,352.40 MXN anuales frente a la lista regular +IVA).</span>
                 </div>
               </td>
             </tr>
@@ -1606,7 +1718,7 @@
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
                   </svg>
-                  <span class="comparison-value-text"><strong>15% al 20% por cita online:</strong> Retenciones significativas sobre tus consultas y hasta 5% por cancelaciones tardías.</span>
+                  <span class="comparison-value-text"><strong>Comisiones sobre pagos en línea:</strong> Doctoralia puede cobrar comisiones por pagos en línea; el porcentaje depende del plan y contrato. No está incluido en la lista y no se suma aquí para no especular.</span>
                 </div>
               </td>
               <td class="comparison-col-crisdev">
@@ -1707,7 +1819,7 @@
         <div class="comparison-footer-callout">
           <div class="comparison-callout-main">
             <p class="comparison-callout-text">
-              <strong>Conclusión clave:</strong> Los directorios tradicionales son herramientas de alquiler donde tus pacientes le pertenecen a la plataforma. Con CrisDev construyes un <strong>activo digital propio</strong> con cero comisiones: ahorras <strong>$4,312 MXN en el Año 1</strong> y <strong>más de $11,200 a $23,450 MXN anuales</strong> a partir del segundo año.
+              <strong>Conclusión clave:</strong> Los directorios son herramientas de suscripción donde la visibilidad y la relación con el paciente dependen de la plataforma. Con CrisDev construyes un <strong>activo digital propio</strong> con cero comisiones: ahorras <strong>$9,330.80 MXN en el Año 1 con plan anual</strong> y <strong>de $17,230.80 a $34,352.40 MXN anuales</strong> a partir del segundo año frente a la lista regular +IVA.
             </p>
             <div class="comparison-deepdive-box">
               ¿Deseas ver el desglose numérico de comisiones y la proyección de ahorro a 3 años?
@@ -1724,7 +1836,7 @@
         </div>
       </div>
       <div class="comparison-footnote">
-        * Tarifas públicas de referencia para México consultadas en septiembre de 2026. No incluye el impacto de comisiones del 15% al 20% por cita online cobradas por plataformas intermediarias.
+        * Tarifas públicas de lista de Doctoralia PRO consultadas en diciembre de 2026 para México, facturadas anualmente y + IVA. CrisDev muestra precios finales, sin IVA. Pueden aplicar promociones. No incluye comisiones por pagos en línea; su porcentaje depende del plan y contrato. Comparación informativa; Doctoralia® es marca de su titular y CrisDev no está afiliado.
       </div>
     </div>
   </section>
@@ -1850,6 +1962,15 @@
         </p>
       </div>
 
+      <div class="faq-filters" role="group" aria-label="Filtrar preguntas frecuentes">
+        <button type="button" class="faq-filter-btn is-active" data-faq-filter="all" aria-pressed="true">Todas</button>
+        <button type="button" class="faq-filter-btn" data-faq-filter="precios" aria-pressed="false">Precios y contratación</button>
+        <button type="button" class="faq-filter-btn" data-faq-filter="web" aria-pressed="false">Web</button>
+        <button type="button" class="faq-filter-btn" data-faq-filter="plataforma" aria-pressed="false">Plataforma y datos</button>
+        <button type="button" class="faq-filter-btn" data-faq-filter="soporte" aria-pressed="false">Soporte</button>
+        <button type="button" class="faq-filter-btn" data-faq-filter="legal" aria-pressed="false">Legal y comparativa</button>
+      </div>
+
       <div class="faq-list">
         <!-- FAQ 1 -->
         <details class="faq-item">
@@ -1940,9 +2061,9 @@
             </span>
           </summary>
           <div class="faq-answer">
-            <p>En <strong>Presencia Digital ($4,800 MXN)</strong>, el alojamiento web en Cloudflare está incluido sin costo mensual permanente por <strong>$0 MXN/mes</strong>. El único costo recurrente es la renovación anual de tu dominio (~$195 a $800 MXN/año registrado a tu nombre).</p>
-            <p>En <strong>Plataforma Clínica ($1,900 MXN inicial)</strong>, el servidor en la nube dedicado, la base de datos privada y el mantenimiento continuo tienen una cuota de <strong>$499 MXN/mes</strong> (o <strong>$4,990 MXN/año</strong> con 2 meses bonificados), con subdominio seguro incluido.</p>
-            <p>En <strong>Consultorio Inteligente ($5,900 MXN inicial)</strong>, el servidor clínico seguro, la base de datos y el soporte técnico tienen la misma cuota de <strong>$499 MXN/mes</strong> o anualidad de <strong>$4,990 MXN/año</strong> (donde ahorras 2 meses e incluye tu dominio .com gratis durante el primer año).</p>
+            <p>En <strong>Presencia Digital ($5,900 MXN, precio final)</strong>, el hosting está incluido el primer año en VPS (Cloudflare como CDN/DNS); después cuesta <strong>$1,200 MXN/año</strong>. El único costo recurrente adicional es la renovación anual de tu dominio (~$195 a $800 MXN/año registrado a tu nombre).</p>
+            <p>En <strong>Plataforma Clínica ($2,900 MXN de inicio)</strong>, la base de datos aislada, el VPS y el mantenimiento continuo tienen una cuota de <strong>$599 MXN/mes</strong> (o <strong>$5,990 MXN/año</strong> con 2 meses bonificados), con subdominio seguro incluido.</p>
+            <p>En <strong>Consultorio Inteligente ($7,900 MXN inicial)</strong>, el VPS, la base de datos y el soporte técnico tienen una cuota de <strong>$699 MXN/mes</strong> o anualidad de <strong>$6,990 MXN/año</strong>, donde ahorras 2 meses e incluye tu dominio .com gratis durante el primer año solo con plan anual.</p>
           </div>
         </details>
 
@@ -1957,8 +2078,8 @@
             </span>
           </summary>
           <div class="faq-answer">
-            <p><strong>Sí, por supuesto.</strong> El paquete <strong>Plataforma Clínica ($1,900 MXN de puesta en marcha + $499 MXN/mes)</strong> está diseñado exactamente para profesionales que ya cuentan con un sitio web (en WordPress, Wix u otra plataforma) o que gestionan a sus pacientes a través de Instagram o WhatsApp Business y solo necesitan digitalizar su administración.</p>
-            <p>Se configura en <strong>24 a 48 horas hábiles</strong> bajo un subdominio seguro asignado (o configurado en un subdominio de tu dominio web actual). Incluye agenda semanal visual, gestión de expedientes protegidos (NOM-004-SSA3), enlaces a videollamadas y base de datos privada en PostgreSQL. Si en el futuro deseas crear tu página web profesional con nosotros, puedes integrarla en cualquier momento.</p>
+            <p><strong>Sí, por supuesto.</strong> El paquete <strong>Plataforma Clínica ($2,900 MXN de puesta en marcha + $599 MXN/mes)</strong> está diseñado exactamente para profesionales que ya cuentan con un sitio web (en WordPress, Wix u otra plataforma) o que gestionan a sus pacientes a través de Instagram o WhatsApp Business y solo necesitan digitalizar su administración.</p>
+            <p>Se configura en <strong>24 a 48 horas hábiles</strong> bajo un subdominio seguro asignado (o configurado en un subdominio de tu dominio web actual). Incluye agenda semanal visual, gestión de expedientes alineada a NOM-004-SSA3, enlaces a videollamadas y base de datos aislada en PostgreSQL. Si en el futuro deseas crear tu página web profesional con nosotros, puedes integrarla en cualquier momento.</p>
           </div>
         </details>
 
@@ -1973,8 +2094,8 @@
             </span>
           </summary>
           <div class="faq-answer">
-            <p><strong>Tu dominio y tu sitio web público son 100% tu propiedad.</strong> Tus expedientes y base de datos clínica te pertenecen exclusivamente a ti bajo secreto profesional (lineamientos NOM-004-SSA3) y son exportables en cualquier momento si decides migrar.</p>
-            <p>El panel clínico opera como un <strong>software gestionado en la nube con soporte continuo</strong>: nosotros nos encargamos del mantenimiento de servidores, la seguridad, los respaldos diarios y las actualizaciones para que tu consultorio funcione sin fricción técnica ni preocupaciones de infraestructura.</p>
+            <p><strong>Tu dominio y el contenido de tu sitio son tuyos.</strong> La plantilla, el código y el panel son de CrisDev y se licencian mientras el servicio esté activo. Tus expedientes y datos clínicos te pertenecen y son exportables; el profesional es el responsable del expediente bajo los lineamientos NOM-004-SSA3.</p>
+            <p>El panel clínico opera como un <strong>software gestionado en la nube con soporte continuo</strong>: nosotros nos encargamos del mantenimiento de servidores, la seguridad, los respaldos diarios y las actualizaciones para que tu consultorio funcione sin fricción técnica.</p>
           </div>
         </details>
 
@@ -1989,7 +2110,7 @@
             </span>
           </summary>
           <div class="faq-answer">
-            <p>Totalmente. El sistema está estructurado respetando los lineamientos de la norma mexicana <strong>NOM-004-SSA3</strong> y la <strong>LFPDPPP</strong>. Los expedientes, datos de contacto y notas de evolución se resguardan con <strong>cifrado de datos</strong>. Únicamente tú tienes acceso mediante tus credenciales privadas.</p>
+            <p>El sistema está diseñado para <strong>apoyar el cumplimiento</strong> de los lineamientos de la <strong>NOM-004-SSA3</strong> y la <strong>LFPDPPP</strong>. Los expedientes, datos de contacto y notas de evolución se resguardan con <strong>cifrado de datos</strong> y acceso mediante credenciales privadas. El profesional es el responsable del expediente clínico y del tratamiento de datos; CrisDev actúa como encargado y no sustituye la asesoría legal.</p>
           </div>
         </details>
 
@@ -2081,7 +2202,7 @@
             </span>
           </summary>
           <div class="faq-answer">
-            <p>Tu sitio web público está alojado sobre la infraestructura global de Cloudflare y tu plataforma clínica opera en servidores en la nube dedicados, por lo que funcionan de forma completamente autónoma las 24 horas del día sin depender de una computadora personal.</p>
+            <p>Tu sitio web y tu plataforma clínica operan en un VPS con Cloudflare como CDN/DNS, por lo que funcionan de forma autónoma las 24 horas del día sin depender de una computadora personal.</p>
             <p>Si requieres mantenimiento, ajustes o resolución de dudas, el soporte es directo y personal conmigo vía WhatsApp, pero la operación continua de tu consultorio y la recepción de pacientes nunca se detienen.</p>
           </div>
         </details>
@@ -2097,8 +2218,8 @@
             </span>
           </summary>
           <div class="faq-answer">
-            <p>Los directorios médicos tradicionales operan bajo un modelo de alquiler perpetuo (entre $16,200 y $28,440 MXN anuales) donde además retienen entre 15% y 20% de comisión por cita online y 5% por cancelaciones tardías, diluyendo tu visibilidad junto a la de tus colegas.</p>
-            <p>Con CrisDev construyes un activo digital propio (pago inicial de $5,900 MXN y mantenimiento de $499 MXN/mes = $11,888 MXN Año 1 y ~$4,990/año posteriores) con <strong>0% de comisiones por paciente de por vida</strong>, dominio propio y un ahorro de $4,312 MXN en el primer año y de $11,210 a $23,450 MXN anuales recurrentes a partir del segundo año.</p>
+            <p>Los directorios médicos operan con suscripción anual. La lista regular de Doctoralia PRO (consultada en diciembre de 2026, + IVA, facturada anual) es Starter $1,740/mes, Plus $2,340/mes y VIP $2,970/mes; pueden aplicar promociones. Además, Doctoralia puede cobrar comisiones sobre pagos en línea, con porcentaje según plan y contrato.</p>
+            <p>Con CrisDev (precios finales, sin IVA) construyes un activo digital propio: <strong>$7,900 de inicio y $6,990/año</strong>, es decir <strong>$14,890 el Año 1</strong> y <strong>$28,870 a 3 años</strong>, con <strong>0% de comisiones por paciente</strong>. Frente a la lista regular de Starter (+IVA), el ahorro a 3 años es $43,792.40; frente a Plus, $68,848.40; frente a VIP, $95,157.20. Con la promoción de Doctoralia el Año 1 puede quedar casi empatado, pero a 3 años el ahorro sigue siendo de aproximadamente $22,494.80.</p>
           </div>
         </details>
       </div>
@@ -2228,8 +2349,8 @@
   <!-- END:FOOTER -->
 
   <!-- JavaScript Modules -->
-  <script type="module" src="js/theme-manager.js?v=11.0"></script>
-  <script type="module" src="js/terminal-effects.js?v=11.0"></script>
+  <script type="module" src="js/theme-manager.js?v=13.5"></script>
+  <script type="module" src="js/terminal-effects.js?v=13.5"></script>
 
 </body>
 </html>

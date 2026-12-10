@@ -1,7 +1,26 @@
 # Sesión activa — CrisDev (`cristhianruiz.dev`)
 
-**Última actualización:** 2026-12-02
-**Fase SDD actual:** Cierre de Sesión — Feature 025 (Remediación Integral SEO, GEO, AEO, AIO y SXO) completada (`v5.5.0`, `?v=11.0`)
+**Última actualización:** 2026-12-10
+**Fase SDD actual:** Cierre de Sesión — Feature 027 (Precios finales sin IVA, hosting VPS y cuota anual del 01) implementada en local (`v5.7.5`, `?v=13.5`), pendiente de commit, deploy y validación legal/contable.
+
+## Feature 027 — Precios finales, hosting VPS y cuota anual del 01 (2026-12-10)
+
+- **Precios finales:** CrisDev no cobra IVA ni emite CFDI. Se retiraron “+ IVA”, totales gross, la FAQ “¿Emiten factura?” y las promesas de CFDI de landing, comparativa, llms y legal.
+- **Catálogo:** 01 `$5,900`; 02 `$2,900 + $599/mes` o `$5,990/año`; 03 `$7,900 + $699/mes` o `$6,990/año`. A 3 años: `$8,300 / $20,870 / $28,870`.
+- **Hosting:** los tres paquetes corren en VPS (Hetzner CX22); Cloudflare solo es DNS/CDN. El 01 incluye hosting el primer año y renueva a `$1,200/año` desde el año 2; 02/03 lo incluyen en su cuota.
+- **Calculadora:** default Doctoralia Starter + IVA (`$2,018.40/mes`) vs CrisDev 03 final (`$28,870`), ahorro `+$43,792` y ROI ~6 meses; el 01 suma sus dos renovaciones de hosting.
+- **Comparativa:** CrisDev final vs Doctoralia lista + IVA. Año 1: `$14,890` vs `$24,220.80` (ahorro `$9,330.80`). A 3 años: ahorros `$43,792.40 / $68,848.40 / $95,157.20`.
+- **Fuente única:** `js/config/pricing.js` con `TAX_RATE = 0`; referencias de mercado gross. `getThreeYearCost('pkg1') = $8,300`.
+- **Legal:** términos con estado fiscal y hosting del 01; SLA y tablas de subprocesadores con VPS + Cloudflare DNS/CDN. Siguen siendo **BORRADOR** y no se publican.
+- **Playbook `demo`:** precios finales, VPS, renovación del 01 y claims corregidos (v5.7.5).
+- **Tests:** `56/56` en verde, incluido guard RF-ADV-1 contra regresiones de IVA/CFDI y RF-ADV-2 de invariantes aritméticos.
+- **Pendiente:** verificación visual 390/1280, revisión legal/contable, consentimientos de casos, video, analítica y commit/push con autorización.
+
+## Feature 026 — Catálogo puente, IVA, alcance y comparador (histórico, superado por 027)
+
+- Publicó precios netos + IVA y FAQ de CFDI 4.0; la Feature 027 revirtió ese modelo porque CrisDev no está dado de alta ante el SAT.
+- Conserva el alcance explícito (8 páginas, 2 rondas, 1 formulario, 1 admin, 500 MB, 2 h/mes, respaldos 30 días), la tabla de add-ons y la comparativa con metodología/fuentes.
+- Conserva el pulido visual (tiny text 0, icon-tiles 0, side-tabs 0, FAQ con filtros) y los borradores legales en `legal/`.
 
 ## Lo que se logró en esta sesión
 

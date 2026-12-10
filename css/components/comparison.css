@@ -23,7 +23,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   background: var(--color-accent-subtle);
   padding: 0.35rem 0.85rem;
   border-radius: var(--radius-full);
@@ -265,7 +265,7 @@
   gap: 0.5rem;
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   text-decoration: none;
   padding: 0.6rem 1.25rem;
   border-radius: var(--radius-full);
@@ -470,7 +470,7 @@
 
 .comparison-alert-box {
   background: rgba(185, 28, 28, 0.06);
-  border-left: 4px solid #B91C1C;
+  border: 1px solid #B91C1C;
   padding: 1.25rem 1.5rem;
   border-radius: var(--radius-xs);
 }
@@ -478,7 +478,7 @@
 [data-theme="dark"] .comparison-alert-box,
 :root:not([data-theme="light"]) .comparison-alert-box {
   background: rgba(248, 113, 113, 0.08);
-  border-left-color: #F87171;
+  border-color: #F87171;
 }
 
 .comparison-alert-title {
@@ -497,6 +497,21 @@
   font-size: 0.92rem;
   line-height: 1.5;
   margin: 0;
+}
+
+.comparison-methodology {
+  margin-top: 0.85rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-elevated);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.comparison-methodology strong {
+  color: var(--text-primary);
 }
 
 .comparison-footnote {

@@ -27,14 +27,14 @@ CrisDev resuelve integralmente las necesidades de presencia y organización de l
 ## 2. Paquetes Comerciales y Precios Transparentes
 
 ### Paquete 01: Presencia Digital
-- **Inversión:** $4,800 MXN (Pago Único Inicial).
-- **Esquema de Pago:** 50/50 ($2,400 MXN de anticipo para iniciar · $2,400 MXN al entregar el sitio publicado).
-- **Mantenimiento o Servidores:** $0 MXN / mes (Alojamiento web de alta velocidad y certificado SSL incluidos de por vida).
+- **Inversión:** $5,900 MXN (precio final, sin IVA; pago inicial único, más hosting anual desde el año 2).
+- **Esquema de Pago:** 50/50 ($2,950 MXN de anticipo para iniciar · $2,950 MXN al entregar el sitio publicado).
+- **Hosting:** incluido el primer año en VPS (Cloudflare como CDN/DNS); después $1,200 MXN/año.
 - **Dominio Propio:** Registro estándar a nombre del cliente (~$195 a $800 MXN/año según extensión .com o .mx).
-- **Tiempo de Entrega:** 48 a 72 horas hábiles.
-- **Qué incluye:**
+- **Tiempo de Entrega:** 48 a 72 horas hábiles, a partir de recibir contenido y accesos completos.
+- **Qué incluye (hasta 8 páginas y 2 rondas de revisión):**
   - Diseño web profesional personalizado para representar tu práctica.
-  - Personalización total incluida (adaptación y adición de secciones según tu consulta).
+  - Personalización de diseño, colores, fotos y secciones; hasta 8 páginas estándar y 2 rondas de revisión.
   - Enfoque directo a tu especialidad y servicios clínicos.
   - Botones directos a WhatsApp para contacto inmediato.
   - Guía práctica para aviso de publicidad (orientación sobre requisitos de salud).
@@ -43,11 +43,11 @@ CrisDev resuelve integralmente las necesidades de presencia y organización de l
   - *Nota de alcance:* La personalización de diseño, secciones y contenido está incluida. Requerimientos técnicos avanzados o integraciones especiales se cotizan por separado.
 
 ### Paquete 02: Plataforma Clínica (Solo Software de Gestión)
-- **Inversión Setup:** $1,900 MXN (Pago Inicial de Puesta en Marcha).
-- **Esquema de Pago:** 50/50 ($950 MXN de anticipo · $950 MXN al entregar tu plataforma lista con credenciales).
-- **Servidor y Soporte Continuo:** $499 MXN / mes (O anualidad de $4,990 MXN / año con 2 meses bonificados; acumulado a 3 años con planes anuales: $16,870 MXN).
-- **Alojamiento:** Subdominio seguro incluido (ej. clinica.cristhianruiz.dev o subdominio de tu dominio web actual).
-- **Tiempo de Puesta en Marcha:** 24 a 48 horas hábiles.
+- **Inversión Setup:** $2,900 MXN (precio final, sin IVA; Pago Inicial de Puesta en Marcha).
+- **Esquema de Pago:** 50/50 ($1,450 MXN de anticipo · $1,450 MXN al entregar tu plataforma lista con credenciales).
+- **VPS y Soporte Continuo:** $599 MXN / mes (O anualidad de $5,990 MXN / año con 2 meses bonificados; acumulado a 3 años con planes anuales: $20,870 MXN).
+- **Alojamiento:** VPS con subdominio seguro incluido (ej. clinica.cristhianruiz.dev o subdominio de tu dominio web actual).
+- **Tiempo de Puesta en Marcha:** 24 a 48 horas hábiles, a partir de recibir datos y accesos.
 - **Qué incluye:**
   - Panel clínico privado con agenda semanal visual interactiva para control de citas.
   - Gestión de expedientes clínicos y notas de evolución protegidas bajo lineamientos NOM-004-SSA3.
@@ -59,10 +59,10 @@ CrisDev resuelve integralmente las necesidades de presencia y organización de l
   - *Nota de alcance:* Exclusivo para gestión administrativa y clínica interna. No incluye diseño de sitio web público (puede integrarse en el futuro si se requiere).
 
 ### Paquete 03: Consultorio Inteligente (Web + Plataforma Clínica)
-- **Inversión Setup:** $5,900 MXN (Pago Inicial Único).
-- **Esquema de Pago:** 50/50 ($2,950 MXN de anticipo · $2,950 MXN al entregar la plataforma lista).
-- **Infraestructura y Soporte Continuo:** $499 MXN / mes (O anualidad de $4,990 MXN / año con 2 meses de ahorro e incluye dominio .com gratis el 1er año; acumulado a 3 años con planes anuales: $20,870 MXN).
-- **Tiempo de Puesta en Marcha:** 3 a 5 días hábiles.
+- **Inversión Setup:** $7,900 MXN (precio final, sin IVA; Pago Inicial Único).
+- **Esquema de Pago:** 50/50 ($3,950 MXN de anticipo · $3,950 MXN al entregar la plataforma lista).
+- **VPS y Soporte Continuo:** $699 MXN / mes (O anualidad de $6,990 MXN / año con 2 meses de ahorro e incluye dominio .com gratis el 1er año solo con plan anual; acumulado a 3 años con planes anuales: $28,870 MXN).
+- **Tiempo de Puesta en Marcha:** 3 a 5 días hábiles, a partir de recibir contenido y accesos.
 - **Qué incluye (Todo lo del Paquete 01 + Paquete 02 combinado):**
   - **Plataforma Clínica Estándar:** Entorno privado protegido con acceso exclusivo para el profesional.
   - **Agenda Semanal Inteligente:** Control de citas por hora (7:00 a.m. a 12:00 a.m.), programación de sesiones recurrentes y enlaces directos para videollamadas Zoom o Google Meet en 1 clic.
@@ -85,14 +85,14 @@ Al comparar CrisDev con plataformas de directorio como Doctoralia, las diferenci
 
 | Factor | Directorios Tradicionales (ej. Doctoralia) | Consultorio Digital con CrisDev |
 | :--- | :--- | :--- |
-| **Modelo** | Alquiler perpetuo (SaaS cerrado). Si dejas de pagar, tu perfil y agenda desaparecen. | **Soberanía de datos y web propia:** Tu sitio web, dominio y base de datos te pertenecen al 100%. El panel clínico opera como software gestionado en la nube. |
-| **Coste Anual en México** | Entre **$16,200 y $28,440+ MXN/año** ($1,350 a $2,370 MXN/mes facturado anualmente). | **$11,888 MXN en el Año 1** ($5,900 instalación + $499/mes) y solo **$4,990 a $5,988 MXN/año** en los años siguientes. |
-| **Comisiones por Paciente** | **15% al 20%** por cita reservada online + 5% por cancelaciones tardías. | **0% de comisiones por paciente de por vida.** El 100% de honorarios va a tu cuenta. |
-| **Identidad y Competencia** | Perfil genérico dentro de un directorio donde compites con cientos de colegas que pagan por visibilidad. | **Página web exclusiva:** Tu propia marca, enfoque clínico, testimonios y sin publicidad de terceros. |
-| **Propiedad de Expedientes** | Datos almacenados bajo las políticas corporativas del directorio; exportación compleja. | **Base de datos clínica aislada** bajo tu titularidad legal con respaldo periódico (NOM-004-SSA3). |
+| **Modelo** | Suscripción anual (SaaS). Si no renuevas, pierdes acceso a las funciones de pago. | **Soberanía de datos y web propia:** el dominio y el contenido son tuyos; la base de datos es tuya y exportable. El panel clínico opera como software gestionado en la nube. |
+| **Coste Anual en México** | **$24,220.80 a $41,342.40+ MXN/año** (lista regular + IVA: Starter $1,740, Plus $2,340, VIP $2,970/mes, facturado anual; promociones pueden reducirlo). | **$14,890 MXN en el Año 1 con plan anual (precio final, sin IVA)**; $16,288 con pago mensual. Años siguientes: **$6,990 MXN/año**. A 3 años: **$28,870 MXN**. |
+| **Comisiones por Paciente** | Comisiones sobre pagos en línea según plan y contrato; no publicadas en la lista. | **0% de comisiones por paciente de CrisDev.** El 100% de honorarios va a tu cuenta. |
+| **Identidad y Competencia** | Perfil dentro de un directorio; la posición depende de la plataforma, el plan y otros factores. | **Página web exclusiva:** Tu propia marca, enfoque clínico, testimonios y sin publicidad de terceros. |
+| **Propiedad de Expedientes** | Datos bajo las políticas del directorio; la exportación depende de la plataforma. | **Base de datos clínica aislada** bajo tu titularidad legal con respaldo diario cifrado; el profesional es responsable del expediente (NOM-004-SSA3). |
 | **Canal de Pacientes** | La plataforma intermedia los mensajes y las citas del paciente. | **Canal directo a tu WhatsApp:** Trato humano, directo y sin intermediarios. |
 
-**Conclusión financiera:** Con CrisDev el profesional ahorra $4,312 MXN desde el primer año frente al plan básico de directorios (y más de $16,500 MXN frente a planes con comisiones) y entre $11,210 y $23,450 MXN anuales recurrentes a partir del segundo año, eliminando por completo las comisiones porcentuales sobre sus consultas y consolidando su propia reputación profesional independiente.
+**Conclusión financiera:** Con CrisDev el profesional ahorra $9,330.80 MXN en el Año 1 con plan anual frente a la lista regular de Starter (+IVA) y entre $17,230.80 y $34,352.40 MXN anuales recurrentes a partir del segundo año. A 3 años, el ahorro es $43,792.40 frente a Starter, $68,848.40 frente a Plus y $95,157.20 frente a VIP. Doctoralia puede aplicar promociones que reducen la diferencia el primer año; a 3 años el ahorro con promo sigue siendo de aproximadamente $22,494.80. CrisDev no cobra comisiones por paciente.
 
 ---
 
@@ -110,10 +110,10 @@ Al comparar CrisDev con plataformas de directorio como Doctoralia, las diferenci
 - **¿La página web se puede personalizar?** Sí, 100% tu identidad, colores, contenido, servicios y fotografías.
 - **¿El panel también se personaliza?** Utiliza la plataforma clínica estándar de CrisDev, probada y estable. Necesidades especiales se cotizan como desarrollo a medida.
 - **¿Me ayudan con el aviso de publicidad?** Sí, se entrega una guía práctica sobre qué es, por qué aplica y cómo gestionarlo ante normativas de salud.
-- **¿De quién es la propiedad de mis datos y cómo los respaldo?** El dominio y sitio web son 100% tu propiedad; los expedientes clínicos son privados, respaldados periódicamente en la nube y exportables en formato estándar (CSV u hoja de cálculo). El panel opera como software gestionado.
-- **¿Puedo contratar solo la plataforma clínica si ya tengo página web o uso redes?** Sí, con el Paquete 02 ($1,900 setup + $499/mes) obtienes exclusivamente el software de gestión (agenda, expedientes NOM-004, videollamadas y BD privada), listo en 24 a 48 horas hábiles sin rediseñar tu web actual.
-- **¿Es seguro para el secreto profesional?** Sí, estructurado conforme a lineamientos de la NOM-004-SSA3 y LFPDPPP, con cifrado de datos en expedientes y notas clínicas.
-- **¿Qué pasa con la continuidad y soporte?** La web pública corre en Cloudflare ($0/mes) y la plataforma clínica en servidores en la nube dedicados, funcionando 24/7 de forma autónoma; el soporte y atención a dudas es directo y personal con Cristhian Ruiz vía WhatsApp.
+- **¿De quién es la propiedad de mis datos y cómo los respaldo?** El dominio y el contenido de tu sitio son tuyos; la plantilla, el código y el panel son de CrisDev y se licencian mientras el servicio esté activo. Los expedientes clínicos son tuyos, respaldados diariamente de forma cifrada y exportables en formato estándar (CSV u hoja de cálculo). Los adjuntos se entregan por solicitud. El panel opera como software gestionado.
+- **¿Puedo contratar solo la plataforma clínica si ya tengo página web o uso redes?** Sí, con el Paquete 02 ($2,900 MXN de setup + $599 MXN/mes) obtienes el software de gestión (agenda, expedientes alineados a NOM-004, videollamadas y BD aislada), listo en 24 a 48 horas hábiles sin rediseñar tu web actual.
+- **¿Es seguro para el secreto profesional?** El sistema está diseñado para apoyar los lineamientos de la NOM-004-SSA3 y la LFPDPPP, con cifrado de datos y acceso por credenciales. El profesional es el responsable del expediente y del tratamiento de datos; CrisDev actúa como encargado y no sustituye la asesoría legal.
+- **¿Qué incluye el soporte y qué pasa si necesito más?** Incluye 2 h/mes de soporte, L–V 9–18, con respuesta de 24–48 h; el soporte extra se cotiza a $400 MXN/h. La web y la plataforma corren en VPS (Cloudflare como CDN/DNS); la operación es autónoma 24/7.
 - **¿Puedo probar el sistema antes de contratar?** Sí, la demo interactiva está disponible libremente en https://demo.cristhianruiz.dev/ con acceso al panel clínico en 1 clic.
 
 ---

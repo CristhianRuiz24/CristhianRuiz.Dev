@@ -4,6 +4,7 @@
 # General Web Crawlers
 User-agent: *
 Allow: /
+Disallow: /legal/
 
 # AI & Generative Search Engines (Welcome)
 User-agent: Google-Extended

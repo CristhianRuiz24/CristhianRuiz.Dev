@@ -144,11 +144,25 @@
   font-weight: 600;
 }
 
+.pricing-payment-type {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-top: 0.15rem;
+}
+
+.pricing-gross-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-top: 0.35rem;
+}
+
 .pricing-scheme {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--text-secondary);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   border-top: 1px solid var(--border-muted);
   padding-top: 0.6rem;
 }
@@ -171,7 +185,7 @@
 }
 
 .detail-row-sub {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   line-height: 1.45;
   padding-left: 0.25rem;
   word-break: break-word;
@@ -234,7 +248,7 @@
   font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   cursor: pointer;
   list-style: none;
   user-select: none;
@@ -281,7 +295,6 @@
 .pricing-custom-note {
   background: var(--bg-surface-elevated);
   border: 1px solid var(--border-subtle);
-  border-left: 3px solid var(--color-accent);
   border-radius: var(--radius-md);
   padding: 1.5rem 1.75rem;
   display: flex;
@@ -349,7 +362,6 @@
   gap: 1.5rem;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-left: 4px solid var(--color-accent);
   border-radius: var(--radius-md);
   padding: 1.75rem 2rem;
   margin-bottom: 2rem;
@@ -405,6 +417,93 @@
 }
 
 /* Responsive Pricing Adjustments */
+/* Scope & add-ons tables */
+.pricing-scope-card,
+.pricing-addons-card {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.pricing-scope-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.pricing-scope-desc {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.pricing-scope-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-top: 1rem;
+}
+
+.pricing-scope-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.pricing-scope-table th,
+.pricing-scope-table td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--border-muted);
+  text-align: left;
+  vertical-align: top;
+  color: var(--text-secondary);
+}
+
+.pricing-scope-table thead th {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--bg-surface-elevated);
+}
+
+.pricing-scope-table tbody th {
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.pricing-addons-table {
+  min-width: 420px;
+}
+
+.pricing-scope-accordion {
+  margin-top: 1rem;
+}
+
+.pricing-scope-hint {
+  display: none;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 640px) {
+  .pricing-scope-card,
+  .pricing-addons-card {
+    padding: 1.15rem;
+  }
+
+  .pricing-scope-hint {
+    display: block;
+  }
+}
+
 @media (max-width: 1024px) {
   .pricing-grid {
     grid-template-columns: minmax(0, 1fr);

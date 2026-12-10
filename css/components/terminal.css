@@ -446,7 +446,6 @@
 .case-testimonial-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-left: 3px solid var(--color-accent);
   border-radius: var(--radius-md);
   padding: 1.25rem 1.35rem;
   margin-bottom: 1.5rem;
@@ -462,7 +461,6 @@
 .case-testimonial-card:hover {
   transform: translateY(-2px);
   border-color: var(--color-accent);
-  border-left-color: var(--color-primary);
   box-shadow: var(--shadow-hover);
 }
 
@@ -533,7 +531,7 @@
   font-family: var(--font-sans);
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   user-select: none;
   list-style: none;
   padding: 0.4rem 0.95rem;
@@ -577,7 +575,6 @@
   background-color: var(--bg-primary);
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
-  border-left: 3px solid var(--color-accent);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -686,7 +683,7 @@
   gap: 0.45rem;
   background-color: var(--color-accent-subtle);
   border: 1px solid rgba(0, 119, 182, 0.25);
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   padding: 0.35rem 0.95rem;
   border-radius: var(--radius-full);
   font-family: var(--font-sans);
@@ -1088,3 +1085,46 @@
 }
 
 
+
+/* --------------------------------------------------------------------------
+   Polish 2026-12: icon + heading side-by-side (avoid icon-tile stack)
+   -------------------------------------------------------------------------- */
+.web-pillar-card,
+.demo-pillar-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.85rem;
+  row-gap: 0.35rem;
+  align-items: start;
+}
+
+.web-pillar-card > .pillar-icon-box,
+.demo-pillar-card > .pillar-icon-box {
+  grid-row: 1 / span 2;
+  margin-bottom: 0;
+}
+
+.web-pillar-card > .web-pillar-title,
+.web-pillar-card > .web-pillar-desc,
+.demo-pillar-card > .pillar-title,
+.demo-pillar-card > .pillar-desc {
+  grid-column: 2;
+}
+
+.duality-card-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.85rem;
+  row-gap: 0.35rem;
+  align-items: start;
+}
+
+.duality-card-header > .duality-icon-box {
+  grid-row: 1 / span 2;
+  margin-bottom: 0;
+}
+
+.duality-card-header > .duality-card-title,
+.duality-card-header > .duality-card-desc {
+  grid-column: 2;
+}

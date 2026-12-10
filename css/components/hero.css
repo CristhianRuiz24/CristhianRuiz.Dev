@@ -33,7 +33,7 @@
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 700;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   background: var(--color-accent-subtle);
   padding: 0.35rem 0.85rem;
   border-radius: var(--radius-full);

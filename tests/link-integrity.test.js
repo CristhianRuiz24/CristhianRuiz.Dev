@@ -288,21 +288,21 @@ describe('Navigation & Link Integrity Suite', () => {
     assert.ok(indexHtml.includes('Paquete 01 · Solo Página Web'), 'Missing Paquete 01 badge in index.html');
     assert.ok(indexHtml.includes('Paquete 02 · Solo Software Clínico'), 'Missing Paquete 02 badge in index.html');
     assert.ok(indexHtml.includes('Paquete 03 · Web + Plataforma'), 'Missing Paquete 03 badge in index.html');
-    assert.ok(indexHtml.includes('1,900'), 'Missing $1,900 MXN pricing for Paquete 02 in index.html');
-    assert.ok(indexHtml.includes('$950 MXN anticipo'), 'Missing $950 MXN 50/50 breakdown in index.html');
+    assert.ok(indexHtml.includes('2,900'), 'Missing $2,900 MXN pricing for Paquete 02 in index.html');
+    assert.ok(indexHtml.includes('$1,450 anticipo'), 'Missing $1,450 50/50 breakdown in index.html');
     assert.ok(
       indexHtml.includes('¿Puedo contratar únicamente la plataforma clínica si ya tengo mi propia página web o uso redes sociales?'),
       'Missing standalone platform FAQ in index.html'
     );
 
-    assert.ok(indexHtml.includes('data-package="pkg1"'), 'Missing pkg1 button in savings calculator');
+    assert.ok(indexHtml.includes('id="pkg1Link"'), 'Missing pkg1 secondary link in savings calculator');
     assert.ok(indexHtml.includes('data-package="pkg2"'), 'Missing pkg2 button in savings calculator');
-    assert.ok(indexHtml.includes('Paquete 02 (Solo Plataforma)'), 'Missing Paquete 02 label in savings calculator');
+    assert.ok(indexHtml.includes('Sí, solo la plataforma (02)'), 'Missing pkg2 label in savings calculator');
     assert.ok(indexHtml.includes('data-package="pkg3"'), 'Missing pkg3 button in savings calculator');
-    assert.ok(indexHtml.includes('Paquete 03 (Web + Plataforma)'), 'Missing Paquete 03 label in savings calculator');
+    assert.ok(indexHtml.includes('No, web + plataforma (03)'), 'Missing pkg3 label in savings calculator');
 
     assert.ok(
-      compHtml.includes('Plataforma Clínica (Paquete 02) ($1,900 MXN de puesta en marcha + $499 MXN/mes)'),
+      compHtml.includes('Plataforma Clínica (Paquete 02) ($2,900 MXN de puesta en marcha + $599 MXN/mes)'),
       'Missing Paquete 02 reference in comparativa-doctoralia.html'
     );
     assert.ok(
@@ -313,7 +313,7 @@ describe('Navigation & Link Integrity Suite', () => {
     const llmsContent = fs.readFileSync(path.join(rootDir, 'llms.txt'), 'utf8');
     assert.ok(llmsContent.includes('### Paquete 02: Plataforma Clínica (Solo Software de Gestión)'));
     assert.ok(llmsContent.includes('### Paquete 03: Consultorio Inteligente (Web + Plataforma Clínica)'));
-    assert.ok(llmsContent.includes('$1,900 MXN'));
+    assert.ok(llmsContent.includes('$2,900 MXN'));
   });
 
   test('Spec 025: Single WhatsApp FAB, 404.html, and AIO llms-full.txt Integrity', () => {
@@ -337,7 +337,7 @@ describe('Navigation & Link Integrity Suite', () => {
     const llmsFullPath = path.join(rootDir, 'llms-full.txt');
     assert.ok(fs.existsSync(llmsFullPath), 'llms-full.txt must exist in root');
     const llmsFull = fs.readFileSync(llmsFullPath, 'utf8');
-    assert.ok(llmsFull.includes('$20,870 MXN'), 'llms-full.txt must document 3-year total $20,870 MXN');
+    assert.ok(llmsFull.includes('$28,870 MXN'), 'llms-full.txt must document final 3-year total $28,870 MXN');
 
     const llmsContent = fs.readFileSync(path.join(rootDir, 'llms.txt'), 'utf8');
     assert.ok(
@@ -353,4 +353,62 @@ describe('Navigation & Link Integrity Suite', () => {
       'llms.txt must use clean URL /aviso-de-privacidad without .html'
     );
   });
+});
+
+test('Feature 026: bridge catalog parity across landing, comparison and AIO files', () => {
+  const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+  const compHtml = fs.readFileSync(path.join(rootDir, 'comparativa-doctoralia.html'), 'utf8');
+  const llms = fs.readFileSync(path.join(rootDir, 'llms.txt'), 'utf8');
+  const llmsFull = fs.readFileSync(path.join(rootDir, 'llms-full.txt'), 'utf8');
+
+  for (const html of [indexHtml, compHtml]) {
+    assert.ok(!html.includes('4,800 MXN'), 'Old $4,800 price must not remain');
+    assert.ok(!html.includes('$1,900 MXN de puesta en marcha'), 'Old $1,900 setup must not remain');
+    assert.ok(!html.includes('$499 MXN / mes'), 'Old $499 monthly must not remain');
+    assert.ok(!html.includes('$4,990 MXN / año'), 'Old $4,990 annual must not remain');
+  }
+
+  assert.ok(indexHtml.includes('5,900'), 'Missing $5,900 for Package 01');
+  assert.ok(indexHtml.includes('2,900'), 'Missing $2,900 for Package 02');
+  assert.ok(indexHtml.includes('7,900'), 'Missing $7,900 for Package 03');
+  assert.ok(indexHtml.includes('$599 MXN / mes'), 'Missing $599 monthly for Package 02');
+  assert.ok(indexHtml.includes('$699 MXN / mes'), 'Missing $699 monthly for Package 03');
+  assert.ok(indexHtml.includes('$6,990 MXN / año'), 'Missing $6,990 annual for Package 03');
+  assert.ok(compHtml.includes('$28,870 MXN'), 'Comparison page must document $28,870 final 3-year total');
+  assert.ok(compHtml.includes('$43,792.40 MXN'), 'Comparison page must document $43,792.40 savings');
+  assert.ok(llms.includes('$28,870 MXN'), 'llms.txt must document $28,870 final 3-year total');
+  assert.ok(llmsFull.includes('$28,870 MXN'), 'llms-full.txt must document $28,870 final 3-year total');
+  assert.ok(llmsFull.includes('$43,792.40 MXN'), 'llms-full.txt must document $43,792.40 savings');
+});
+
+test('Feature 027: final prices without IVA/CFDI claims and VPS hosting', () => {
+  const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+  const compHtml = fs.readFileSync(path.join(rootDir, 'comparativa-doctoralia.html'), 'utf8');
+  const llmsFull = fs.readFileSync(path.join(rootDir, 'llms-full.txt'), 'utf8');
+
+  const forbiddenCrisDevClaims = [
+    '$5,900 MXN + IVA',
+    '$2,900 MXN + IVA',
+    '$7,900 MXN + IVA',
+    '$599 MXN + IVA',
+    '$699 MXN + IVA',
+    '$5,990 MXN + IVA',
+    '$6,990 MXN + IVA',
+    'Total con IVA',
+    'IVA incluido',
+    'CFDI 4.0'
+  ];
+
+  for (const html of [indexHtml, compHtml]) {
+    for (const claim of forbiddenCrisDevClaims) {
+      assert.ok(!html.includes(claim), `Forbidden CrisDev tax claim found: ${claim}`);
+    }
+    assert.ok(!html.includes('Alojamiento Cloudflare'), 'Cloudflare must not be described as hosting');
+  }
+
+  assert.ok(indexHtml.includes('Precio final'), 'Landing must label CrisDev prices as final');
+  assert.ok(indexHtml.includes('Hosting incluido en VPS'), 'Landing must document VPS hosting for Package 01');
+  assert.ok(indexHtml.includes('$1,200 MXN/año'), 'Landing must document $1,200/year hosting renewal for Package 01');
+  assert.ok(indexHtml.includes('VPS + Cloudflare'), 'Comparison table must show VPS + Cloudflare');
+  assert.ok(llmsFull.includes('$8,300 MXN'), 'llms-full.txt must document Package 01 3-year total with hosting renewals');
 });

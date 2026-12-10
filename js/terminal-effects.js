@@ -4,7 +4,7 @@
  */
 
 import { CONFIG, getWhatsAppUrl } from './config.js';
-import { initSavingsCalculator, initContactIntentSelector } from './modules/savings-calculator.js';
+import { initSavingsCalculator, initContactIntentSelector } from './modules/savings-calculator.js?v=13.5';
 
 /**
  * Injects dynamic WhatsApp URLs into all designated CTA buttons
@@ -181,6 +181,99 @@ function initHeroMockupTabs() {
   });
 }
 
+/**
+ * FAQ category filter. Keeps all items in the DOM (SEO/JSON-LD parity)
+ * and only hides them visually.
+ */
+function initFaqFilters() {
+  const filters = [...document.querySelectorAll('.faq-filter-btn')];
+  const items = [...document.querySelectorAll('.faq-item')];
+  if (!filters.length || !items.length) return;
+
+  const categories = {
+    '¿La página web se puede personalizar?': 'web',
+    '¿El panel de gestión también se personaliza?': 'plataforma',
+    '¿Me ayudan con el aviso de publicidad?': 'legal',
+    '¿Hay comisión por cada paciente o consulta?': 'precios',
+    '¿Puedo utilizar mi propio dominio?': 'web',
+    '¿Cómo funciona el pago del dominio y los servidores?': 'precios',
+    '¿Puedo contratar únicamente la plataforma clínica si ya tengo mi propia página web o uso redes sociales?': 'plataforma',
+    '¿De quién es la propiedad de mi página web y de los expedientes de mis pacientes?': 'legal',
+    '¿Es seguro el panel para las notas de evolución y el secreto profesional?': 'plataforma',
+    '¿Cómo protegen mi información y cómo puedo exportar los expedientes de mis pacientes?': 'plataforma',
+    '¿Puedo atender sesiones por videollamada para pacientes online?': 'plataforma',
+    '¿Qué sucede si necesito una función que no existe en el sistema o cambios grandes en mi web?': 'precios',
+    '¿Puedo probar el sistema antes de contratar?': 'soporte',
+    '¿Me ayudan a aprender a utilizarlo?': 'soporte',
+    '¿Qué sucede si un día no estás disponible de inmediato o hay un imprevisto?': 'soporte',
+    '¿Cuál es la diferencia entre CrisDev y plataformas como Doctoralia?': 'legal',
+    '¿Emiten factura?': 'precios'
+  };
+
+  items.forEach((item) => {
+    const question = item.querySelector('.faq-title')?.textContent.trim();
+    item.dataset.faqCategory = categories[question] || 'otros';
+  });
+
+  const applyFilter = (filter) => {
+    filters.forEach((btn) => {
+      const active = btn.dataset.faqFilter === filter;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    items.forEach((item) => {
+      const match = filter === 'all' || item.dataset.faqCategory === filter;
+      item.hidden = !match;
+    });
+
+    window.dispatchEvent(new CustomEvent('crisdev:faq-filter', { detail: { filter } }));
+  };
+
+  filters.forEach((btn) => {
+    btn.addEventListener('click', () => applyFilter(btn.dataset.faqFilter || 'all'));
+  });
+}
+
+/**
+ * Lightweight analytics bridge. It is a no-op unless Umami or Plausible
+ * is loaded by the site; see docs/analytics-plan.md.
+ */
+function initAnalytics() {
+  const send = (name, props = {}) => {
+    try {
+      if (window.umami && typeof window.umami.track === 'function') {
+        window.umami.track(name, props);
+      } else if (typeof window.plausible === 'function') {
+        window.plausible(name, { props });
+      }
+    } catch (_) {
+      // Analytics must never break the page.
+    }
+  };
+
+  window.addEventListener('crisdev:calculator', (event) => {
+    const detail = event.detail || {};
+    send(detail.name || 'calculator_event', detail);
+  });
+
+  window.addEventListener('crisdev:faq-filter', (event) => {
+    send('faq_filter', event.detail || {});
+  });
+
+  document.querySelectorAll('a[href*="wa.me"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      send('whatsapp_click', { href: link.href.slice(0, 80) });
+    });
+  });
+
+  document.querySelectorAll('a[href*="demo.cristhianruiz.dev"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      send('demo_click', { href: link.href });
+    });
+  });
+}
+
 function initApp() {
   initWhatsAppButtons();
   initSmoothScroll();
@@ -188,6 +281,8 @@ function initApp() {
   initHeroMockupTabs();
   initSavingsCalculator();
   initContactIntentSelector();
+  initFaqFilters();
+  initAnalytics();
   printSystemBanner();
 }
 
