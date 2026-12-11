@@ -485,7 +485,7 @@ Referencia: `specs/024-paquete-03-plataforma-clinica-independiente/tasks.md`
 
 # Feature 028: Refresh editorial con marca CrisDev y alcance en FAQ (`v5.8.0`, `?v=14.0`)
 
-**Estado:** ✅ Implementada en local (56/56 tests; pendiente commit, deploy y validación final)
+**Estado:** ✅ Desplegada en producción (commit `bb71b26`)
 **Referencia:** `specs/028-refresh-editorial-brand-faq/tasks.md`
 
 | ID | Tarea | Estado | Nota |
@@ -497,12 +497,12 @@ Referencia: `specs/024-paquete-03-plataforma-clinica-independiente/tasks.md`
 | **T5** | Hero y secciones | ✅ hecho | Captura real; headers izquierda; columnas con reglas finas. |
 | **T6** | Pricing y páginas secundarias | ✅ hecho | 3 tarjetas + enlace a FAQ; comparativa/legal/404 alineadas. |
 | **T7** | Tests, versión y documentación | ✅ hecho | `56/56`, `17/17`, `v5.8.0`, `?v=14.0`. |
-| **T8** | Verificación visual y commit | 🔄 en curso | 390/1280 claro/oscuro sin overflow ni errores; falta autorización de commit. |
+| **T8** | Verificación visual y commit | ✅ hecho | 390/1280 claro/oscuro sin overflow ni errores; commit `bb71b26`, push y producción verificada. |
 
 **Backlog posterior (no incluido en 028):**
 - [ ] P1: revisión legal/contable y firma de documentos; publicar solo después.
 - [ ] P1: consentimientos de casos de estudio.
 - [ ] P2: grabar video demo y configurar Umami/Plausible.
-- [ ] P2: commit/push y deploy, previa autorización.
+- [x] P2: commit/push y deploy (commit `bb71b26`).
 
 Estados: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⛔ bloqueado · ⏸️ pospuesta

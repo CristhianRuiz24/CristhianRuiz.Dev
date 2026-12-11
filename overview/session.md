@@ -1,9 +1,9 @@
 # Sesión activa — CrisDev (`cristhianruiz.dev`)
 
 **Última actualización:** 2026-12-10
-**Fase SDD actual:** Cierre de Sesión — Feature 028 (Refresh editorial con marca CrisDev y alcance en FAQ) implementada en local (`v5.8.0`, `?v=14.0`); pendiente commit, deploy y validación final.
+**Fase SDD actual:** Cierre de Ciclo — Feature 028 desplegada en producción (`v5.8.0`, `?v=14.0`, commit `bb71b26`).
 
-## Feature 028 — Refresh editorial con marca CrisDev y alcance en FAQ (2026-12-10)
+## Feature 028 — Refresh editorial con marca CrisDev y alcance en FAQ (2026-12-10, desplegada)
 
 - **Alcance en FAQ:** la tabla de “qué incluye”, la lista de “qué no incluye” y la tabla de add-ons salieron de pricing y viven en FAQ. Pricing quedó en tres tarjetas con precio, pago 50/50 y enlace a la FAQ.
 - **FAQ de paquetes:** 17 preguntas; “¿Qué incluye cada paquete y dónde se aloja mi web?” resume 01/02/03 y explica que todas las webs/plataformas viven en un VPS privado administrado por CrisDev; “¿Qué no incluye y qué puedo agregar después?” concentra exclusiones y add-ons.
@@ -12,7 +12,8 @@
 - **Hero y secciones:** captura real del panel en el hero, secciones alineadas a la izquierda, columnas con reglas finas en lugar de tarjetas repetidas; se retiraron los tres pilares genéricos de web.
 - **Páginas secundarias:** comparativa, privacidad y 404 heredan tipografía y paleta.
 - **Tests:** `56/56` en verde; paridad FAQ `17/17`; guard de IVA/CFDI intacto.
-- **Pendiente:** verificación visual final, commit/push con autorización, revisión legal/contable, consentimientos, video y analítica.
+- **Cierre:** verificación visual 390/1280 en claro y oscuro sin overflow ni errores; commit `bb71b26` y push `2bd8ac9..bb71b26`; producción verificada con 17 FAQs, 3 tarjetas, alcance fuera de pricing y paleta de marca.
+- **Pendiente externo:** revisión legal/contable, consentimientos, video y analítica.
 
 ## Feature 027 — Precios finales, hosting VPS y cuota anual del 01 (histórico, desplegado)
 
@@ -151,7 +152,7 @@
 
 ## En qué quedó el proyecto
 
-- **Features 001 a 025:** Todas especificadas, implementadas, probadas, validadas y desplegadas en `origin/main` (`v5.5.0`, cache-busting `?v=11.0`, commits `a85f478` y `7fdd6a6`).
+- **Features 001 a 028:** Todas especificadas, implementadas, probadas, validadas y desplegadas en `origin/main` (`v5.8.0`, cache-busting `?v=14.0`, commit `bb71b26`).
 - **Tríada Comercial en Producción (referencia 3 años):**
   - **Paquete 01:** Presencia Digital (Solo Web) — $4,800 MXN pago único ($4,800 a 3 años).
   - **Paquete 02:** Plataforma Clínica (Solo Software) — $1,900 MXN setup + $499 MXN/mes ($16,870 a 3 años con anualidad).
