@@ -14,7 +14,7 @@
   <meta name="geo.position" content="25.8147;-100.5947">
   <meta name="ICBM" content="25.8147, -100.5947">
   <meta name="theme-color" content="#F8F9FA" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0A0C10" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0A0F1D" media="(prefers-color-scheme: dark)">
 
   <!-- Canonical URL & AI Agent Discovery -->
   <link rel="canonical" href="https://cristhianruiz.dev/">
@@ -244,10 +244,18 @@
           },
           {
             "@type": "Question",
-            "name": "¿Cómo funciona el pago del dominio y los servidores?",
+            "name": "¿Qué incluye cada paquete y dónde se aloja mi web?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "En Presencia Digital ($5,900 MXN, precio final), el hosting está incluido el primer año en VPS (Cloudflare como CDN/DNS); después cuesta $1,200 MXN/año. El único costo recurrente adicional es la renovación anual de tu dominio (~$195 a $800 MXN/año). En Plataforma Clínica ($2,900 MXN de inicio), la cuota es de $599 MXN/mes o $5,990 MXN/año, con VPS, base de datos aislada y soporte incluidos. En Consultorio Inteligente ($7,900 MXN inicial), la cuota es de $699 MXN/mes o $6,990 MXN/año (incluye dominio .com gratis el 1er año solo con plan anual)."
+              "text": "Elige la base que necesitas: 01 Presencia digital incluye una web de hasta 8 páginas, 2 rondas, formulario, WhatsApp y dominio propio; 02 Plataforma clínica incluye agenda, pacientes, expedientes, notas, pagos y videollamadas, con servidor y soporte; 03 Consultorio inteligente reúne 01 y 02 y, con plan anual, incluye dominio .com el primer año. Todas las webs y plataformas se alojan en un VPS privado administrado por CrisDev; no tienes que contratar hosting ni servidores. Cloudflare solo aporta velocidad y seguridad, sin cobro aparte. El alcance completo está en la tabla de la página."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué no incluye y qué puedo agregar después?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Se cotizan aparte: dominio (salvo el 03 anual), logo o identidad de marca, fotografía profesional, redacción extra, páginas o secciones adicionales, blog, e-commerce, portal de pacientes con login, cobros con tarjeta, SMS/WhatsApp API, email marketing, migración de datos, multi-usuario o clínica, SEO mensual, ads, trámites legales, soporte fuera de las 2 h/mes y costos de terceros. Los add-ons y precios están en la tabla de la página."
             }
           },
           {
@@ -355,20 +363,21 @@
   <!-- Google Fonts Preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Modular CSS Architecture -->
-  <link rel="stylesheet" href="css/main.css?v=13.5">
-  <link rel="stylesheet" href="css/components/navbar.css?v=13.5">
-  <link rel="stylesheet" href="css/components/hero.css?v=13.5">
-  <link rel="stylesheet" href="css/components/terminal.css?v=13.5">
-  <link rel="stylesheet" href="css/components/trust-operator.css?v=13.5">
-  <link rel="stylesheet" href="css/components/pricing.css?v=13.5">
-  <link rel="stylesheet" href="css/components/savings-calculator.css?v=13.5">
-  <link rel="stylesheet" href="css/components/comparison.css?v=13.5">
-  <link rel="stylesheet" href="css/components/faq.css?v=13.5">
-  <link rel="stylesheet" href="css/components/form.css?v=13.5">
-  <link rel="stylesheet" href="css/components/footer.css?v=13.5">
+  <link rel="stylesheet" href="css/main.css?v=14.0">
+  <link rel="stylesheet" href="css/components/navbar.css?v=14.0">
+  <link rel="stylesheet" href="css/components/hero.css?v=14.0">
+  <link rel="stylesheet" href="css/components/terminal.css?v=14.0">
+  <link rel="stylesheet" href="css/components/trust-operator.css?v=14.0">
+  <link rel="stylesheet" href="css/components/pricing.css?v=14.0">
+  <link rel="stylesheet" href="css/components/savings-calculator.css?v=14.0">
+  <link rel="stylesheet" href="css/components/comparison.css?v=14.0">
+  <link rel="stylesheet" href="css/components/faq.css?v=14.0">
+  <link rel="stylesheet" href="css/components/form.css?v=14.0">
+  <link rel="stylesheet" href="css/components/footer.css?v=14.0">
+  <link rel="stylesheet" href="css/editorial.css?v=14.0">
 </head>
 <body>
 
@@ -388,11 +397,11 @@
 
     <nav class="header-nav" aria-label="Navegación principal">
       <a href="#hero" class="nav-link">Inicio</a>
-      <a href="#web-ui" class="nav-link">Presencia Digital</a>
-      <a href="#infrastructure" class="nav-link">Gestión de Consultas</a>
-      <a href="#pricing" class="nav-link">Planes y Precios</a>
+      <a href="#web-ui" class="nav-link">Presencia digital</a>
+      <a href="#infrastructure" class="nav-link">Gestión de consultas</a>
+      <a href="#pricing" class="nav-link">Planes y precios</a>
       <a href="#security" class="nav-link">Privacidad</a>
-      <a href="#operator" class="nav-link">Sobre Mí</a>
+      <a href="#operator" class="nav-link">Sobre mí</a>
       <a href="#faq" class="nav-link">FAQ</a>
     </nav>
 
@@ -468,15 +477,15 @@
       <svg class="mobile-nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
     </a>
     <a href="#web-ui" class="mobile-nav-link">
-      <span>Presencia Digital</span>
+      <span>Presencia digital</span>
       <svg class="mobile-nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
     </a>
     <a href="#infrastructure" class="mobile-nav-link" id="mobileLinkInfrastructure">
-      <span>Gestión de Consultas</span>
+      <span>Gestión de consultas</span>
       <svg class="mobile-nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
     </a>
     <a href="#pricing" class="mobile-nav-link">
-      <span>Planes y Precios</span>
+      <span>Planes y precios</span>
       <svg class="mobile-nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
     </a>
     <a href="#security" class="mobile-nav-link">
@@ -484,11 +493,11 @@
       <svg class="mobile-nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
     </a>
     <a href="#operator" class="mobile-nav-link">
-      <span>Sobre Mí</span>
+      <span>Sobre mí</span>
       <svg class="mobile-nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
     </a>
     <a href="#faq" class="mobile-nav-link">
-      <span>Preguntas Frecuentes</span>
+      <span>Preguntas frecuentes</span>
       <svg class="mobile-nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
     </a>
   </div>
@@ -528,22 +537,15 @@
   <section class="hero-section section-spacing" id="hero">
     <div class="container hero-container">
       <div class="hero-content">
-        <div class="hero-badge-tag">SOLUCIONES DIGITALES · SALUD PRIVADA</div>
-        <h1 class="hero-title">
-          Tu consultorio profesional, <span class="highlight-accent">en un solo lugar</span>
-        </h1>
+        <h1 class="hero-title">Tu consultorio, en un solo lugar.</h1>
 
         <p class="hero-description">
-          Una página web creada para representar tu práctica terapéutica y una plataforma privada para gestionar tu agenda, pacientes y expedientes sin pagar comisiones por consulta.
-        </p>
-
-        <p class="hero-mantra">
-          <strong>Tu marca. Tu información. Tu consultorio.</strong>
+          Una web que representa tu práctica y un panel privado para tu agenda, pacientes y expedientes. Sin comisiones por consulta y sin depender de cinco herramientas distintas.
         </p>
 
         <div class="hero-actions">
           <a href="#contact" class="btn btn-primary">
-            <span>Quiero modernizar mi consulta</span>
+            <span>Empezar mi consultorio</span>
             <span class="btn-arrow">&rarr;</span>
           </a>
           <a href="#pricing" class="btn btn-secondary">
@@ -551,92 +553,36 @@
           </a>
         </div>
 
-        <!-- Trust Badges Bar (Confianza Médica y Propiedad de Activo) -->
-        <div class="hero-trust-bar">
-          <div class="trust-badge-item">
+        <ul class="hero-trust-list" aria-label="Principios de confianza">
+          <li>
             <svg class="trust-badge-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
-            <span class="trust-pill">Lineamientos NOM-004</span>
-          </div>
-          <span class="trust-dot">·</span>
-          <div class="trust-badge-item">
+            <span>Lineamientos NOM-004</span>
+          </li>
+          <li>
             <svg class="trust-badge-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
-            <span class="trust-pill">Base de Datos Privada</span>
-          </div>
-          <span class="trust-dot">·</span>
-          <div class="trust-badge-item">
+            <span>Base de datos privada</span>
+          </li>
+          <li>
             <svg class="trust-badge-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>
-            <span class="trust-pill">0% Comisiones por Paciente</span>
-          </div>
-        </div>
+            <span>0% comisiones por paciente</span>
+          </li>
+        </ul>
       </div>
 
-      <!-- Hero Visual Proof: Interactive Workstation Mockup -->
-      <div class="hero-visual">
-        <div class="hero-mockup-frame">
-          <div class="hero-mockup-header">
-            <div class="hero-mockup-controls" aria-hidden="true">
-              <span class="hero-mockup-dot dot-red"></span>
-              <span class="hero-mockup-dot dot-yellow"></span>
-              <span class="hero-mockup-dot dot-green"></span>
-            </div>
-
-            <div class="hero-mockup-tabs" role="tablist" aria-label="Selector de vistas previas">
-              <button class="hero-mockup-tab is-active" id="heroTabAgenda" role="tab" aria-selected="true" aria-controls="heroViewAgenda" type="button">
-                Agenda Clínica
-              </button>
-              <button class="hero-mockup-tab" id="heroTabWeb" role="tab" aria-selected="false" aria-controls="heroViewWeb" type="button">
-                Sitio Web
-              </button>
-            </div>
-          </div>
-
-          <div class="hero-mockup-body">
-            <!-- View 1: Clinical Agenda Real Screenshot -->
-            <div class="hero-view-panel is-active" id="heroViewAgenda" role="tabpanel" aria-labelledby="heroTabAgenda">
-              <div class="mockup-screenshot-wrapper">
-                <img src="assets/images/agenda-clinica-real.webp?v=9.1" 
-                     alt="Agenda Clínica y Panel de Consultas de PsicoClínica — Software de Gestión Médica" 
-                     class="mockup-screenshot-img" 
-                     width="1408" 
-                     height="771" 
-                     loading="eager">
-                <div class="mockup-screenshot-badge">
-                  <span class="pulse-indicator-dot"></span>
-                  <span>Interfaz Real · Sistema Estándar</span>
-                </div>
-              </div>
-
-              <div class="mockup-agenda-footer">
-                <span class="mockup-footer-note">Consultorio Inteligente · Agenda semanal activa</span>
-                <a href="https://demo.cristhianruiz.dev/panel/" target="_blank" rel="noopener noreferrer" class="mockup-footer-link">Probar demo en vivo &rarr;</a>
-              </div>
-            </div>
-
-            <!-- View 2: Actual Web Demo Real Screenshot -->
-            <div class="hero-view-panel" id="heroViewWeb" role="tabpanel" aria-labelledby="heroTabWeb">
-              <div class="mockup-screenshot-wrapper">
-                <img src="assets/images/web-demo-actual.webp?v=9.1" 
-                     alt="Sitio Web Profesional de PsicoClínica — Demostración de Presencia Digital para Terapeutas" 
-                     class="mockup-screenshot-img" 
-                     width="1408" 
-                     height="771" 
-                     loading="lazy">
-                <div class="mockup-screenshot-badge">
-                  <span class="pulse-indicator-dot"></span>
-                  <span>Web Pública · demo.cristhianruiz.dev</span>
-                </div>
-              </div>
-
-              <div class="mockup-agenda-footer">
-                <span class="mockup-footer-note">Presencia digital personalizada para pacientes</span>
-                <a href="https://demo.cristhianruiz.dev/" target="_blank" rel="noopener noreferrer" class="mockup-footer-link">Visitar sitio web demo &rarr;</a>
-              </div>
-            </div>
-          </div>
+      <figure class="hero-visual">
+        <div class="hero-visual-frame">
+          <img src="assets/images/agenda-clinica-real.webp?v=9.1"
+               alt="Panel clínico de CrisDev con la agenda semanal de un consultorio"
+               width="1408"
+               height="771"
+               loading="eager">
         </div>
-      </div>
+        <figcaption class="hero-visual-caption">
+          <span>Panel clínico · agenda semanal</span>
+          <a href="https://demo.cristhianruiz.dev/panel/" target="_blank" rel="noopener noreferrer">Probar la demo <span aria-hidden="true">&rarr;</span></a>
+        </figcaption>
+      </figure>
     </div>
-
   </section>
 
   <!-- =========================================================================
@@ -645,8 +591,7 @@
   <section class="terminal-section section-spacing" id="solutions">
     <div class="container">
       <div class="section-header">
-        <div class="section-tag">SOLUCIONES DIGITALES · SALUD PRIVADA</div>
-        <h2 class="section-title">Una Presencia Profesional y una Gestión Más Sencilla</h2>
+        <h2 class="section-title">Una presencia profesional y una gestión más sencilla</h2>
         <p class="section-subtitle">
           Tener una consulta privada no debería significar administrar tu día entre WhatsApp, Excel, libretas y diferentes aplicaciones. En CrisDev creo soluciones digitales para psicólogos, psicoterapeutas y profesionales de la salud que quieren profesionalizar su presencia en internet y simplificar la administración de su consulta.
         </p>
@@ -663,17 +608,14 @@
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
               </svg>
             </div>
-            <h3 class="duality-card-title">Tu Página Web</h3>
+            <h3 class="duality-card-title">Tu página web</h3>
             <p class="duality-card-desc">Una presencia digital diseñada específicamente para ti y tu práctica profesional.</p>
           </div>
           <ul class="duality-feature-list">
             <li><span class="feature-bullet text-accent">✓</span><span>Diseño personalizado con tu identidad</span></li>
             <li><span class="feature-bullet text-accent">✓</span><span>Tu propio nombre de dominio</span></li>
-            <li><span class="feature-bullet text-accent">✓</span><span>Información sobre tus servicios y especialidades</span></li>
-            <li><span class="feature-bullet text-accent">✓</span><span>Botones directos a WhatsApp</span></li>
-            <li><span class="feature-bullet text-accent">✓</span><span>Formulario de contacto</span></li>
-            <li><span class="feature-bullet text-accent">✓</span><span>Optimización para celulares</span></li>
-            <li><span class="feature-bullet text-accent">✓</span><span>SEO local y aviso de privacidad</span></li>
+            <li><span class="feature-bullet text-accent">✓</span><span>Botones directos a WhatsApp y formulario</span></li>
+            <li><span class="feature-bullet text-accent">✓</span><span>Optimización para celulares y SEO local</span></li>
             <li><span class="feature-bullet text-accent">✓</span><span>Guía práctica para aviso de publicidad</span></li>
           </ul>
         </div>
@@ -688,18 +630,15 @@
                 <line x1="9" y1="21" x2="9" y2="9"></line>
               </svg>
             </div>
-            <h3 class="duality-card-title">Tu Plataforma de Gestión</h3>
+            <h3 class="duality-card-title">Tu plataforma de gestión</h3>
             <p class="duality-card-desc">Una plataforma privada para organizar las tareas administrativas de tu consulta.</p>
           </div>
           <ul class="duality-feature-list">
-            <li><span class="feature-bullet text-primary">✓</span><span>Agenda semanal</span></li>
-            <li><span class="feature-bullet text-primary">✓</span><span>Gestión de pacientes</span></li>
-            <li><span class="feature-bullet text-primary">✓</span><span>Expedientes clínicos</span></li>
-            <li><span class="feature-bullet text-primary">✓</span><span>Notas de evolución</span></li>
-            <li><span class="feature-bullet text-primary">✓</span><span>Seguimiento de pagos</span></li>
-            <li><span class="feature-bullet text-primary">✓</span><span>Reportes administrativos</span></li>
+            <li><span class="feature-bullet text-primary">✓</span><span>Agenda semanal y gestión de pacientes</span></li>
+            <li><span class="feature-bullet text-primary">✓</span><span>Expedientes y notas de evolución</span></li>
+            <li><span class="feature-bullet text-primary">✓</span><span>Seguimiento de pagos y reportes</span></li>
             <li><span class="feature-bullet text-primary">✓</span><span>Enlaces para videollamadas (Zoom / Meet)</span></li>
-            <li><span class="feature-bullet text-primary">✓</span><span>Herramientas para facilitar tu administración</span></li>
+            <li><span class="feature-bullet text-primary">✓</span><span>Respaldos y soporte continuo</span></li>
           </ul>
         </div>
       </div>
@@ -719,55 +658,13 @@
   <section class="terminal-section section-spacing" id="web-ui">
     <div class="container">
       <div class="section-header">
-        <div class="section-tag">PRESENCIA DIGITAL · PSICOLOGÍA Y SALUD</div>
-        <h2 class="section-title">Una Web Que Representa Tu Práctica</h2>
+        <h2 class="section-title">Una web que representa tu práctica</h2>
         <p class="section-subtitle">
           Tu página no tiene que parecerse a la de todos los demás. Trabajo contigo para crear una presencia digital que comunique quién eres, qué haces y cómo pueden contactarte tus pacientes.
         </p>
       </div>
 
       <!-- 3 Ejes de Tu Web -->
-      <div class="web-pillars-grid">
-        <div class="web-pillar-card">
-          <div class="pillar-icon-box text-accent">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            </svg>
-          </div>
-          <h3 class="web-pillar-title">Diseñada para Generar Confianza</h3>
-          <p class="web-pillar-desc">
-            Tus servicios, especialidades, trayectoria, preguntas frecuentes y formas de contacto se organizan para que un visitante entienda rápidamente cómo trabajas.
-          </p>
-        </div>
-
-        <div class="web-pillar-card">
-          <div class="pillar-icon-box text-primary">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="2" y1="12" x2="22" y2="12"></line>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-            </svg>
-          </div>
-          <h3 class="web-pillar-title">Tu Propia Marca</h3>
-          <p class="web-pillar-desc">
-            Utilizamos tu nombre, identidad visual, fotografías, servicios y dominio propio (.com o .mx) registrado a tu nombre.
-          </p>
-        </div>
-
-        <div class="web-pillar-card">
-          <div class="pillar-icon-box text-accent">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-              <line x1="12" y1="18" x2="12.01" y2="18"></line>
-            </svg>
-          </div>
-          <h3 class="web-pillar-title">Pensada para Celulares</h3>
-          <p class="web-pillar-desc">
-            La mayoría de tus pacientes visitará tu página desde su teléfono. La experiencia está optimizada para cargar al instante y verse impecable en móviles.
-          </p>
-        </div>
-      </div>
-
       <div class="case-study-card">
         <div class="case-study-grid">
           <!-- Live Preview Showcase Card (Entorno de Proyecto Real) -->
@@ -778,7 +675,7 @@
                   <span class="pulse-dot pulse-green"></span>
                   <span>psicolau.com</span>
                 </div>
-                <span class="showcase-badge text-accent">Caso de Estudio: Desarrollo Personalizado</span>
+                <span class="showcase-badge text-accent">Caso de estudio: desarrollo personalizado</span>
               </div>
 
               <div class="showcase-screen-body">
@@ -806,7 +703,7 @@
 
           <!-- Commercial Case Story & Results -->
           <div class="case-details">
-            <div class="case-meta-tag text-accent">Caso de Desarrollo Personalizado · PsicoLau</div>
+            <div class="case-meta-tag text-accent">Caso de desarrollo personalizado · PsicoLau</div>
             <h3 class="case-client-name">PsicoLau — Neuropsicología Clínica</h3>
             <p class="case-client-desc">
               Demostración de desarrollo personalizado para una práctica con requerimientos avanzados: diseño de presencia pública y panel clínico a medida, eliminando la dispersión en WhatsApp y centralizando expedientes.
@@ -822,7 +719,7 @@
                   </svg>
                 </div>
                 <div class="feature-content">
-                  <strong>El Reto:</strong>
+                  <strong>El reto:</strong>
                   <span>La especialista invertía horas respondiendo dudas repetitivas por mensaje y gestionaba las notas de sus pacientes de forma dispersa.</span>
                 </div>
               </div>
@@ -835,7 +732,7 @@
                   </svg>
                 </div>
                 <div class="feature-content">
-                  <strong>La Solución:</strong>
+                  <strong>La solución:</strong>
                   <span>Diseñamos una plataforma cálida y profesional que genera confianza inmediata, guía al paciente a agendar en 2 clics a WhatsApp y le brinda un panel privado para sus notas y agenda.</span>
                 </div>
               </div>
@@ -920,8 +817,7 @@
   <section class="terminal-section section-spacing" id="infrastructure">
     <div class="container">
       <div class="section-header">
-        <div class="section-tag">DEMO OPERATIVA · PSICOCLÍNICA</div>
-        <h2 class="section-title">Conoce tu Plataforma Antes de Contratar</h2>
+        <h2 class="section-title">Conoce tu plataforma antes de contratar</h2>
         <p class="section-subtitle">
           No tienes que imaginar cómo funciona. Puedes probar una demostración del sistema y conocer la agenda, los expedientes, las notas y las herramientas administrativas antes de tomar una decisión.
         </p>
@@ -932,15 +828,15 @@
           <div class="demo-brand-block">
             <span class="demo-brand-pill">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-              <span>DEMO EN VIVO · PSICOCLÍNICA</span>
+              <span>Demo en vivo · PsicoClínica</span>
             </span>
             <span class="demo-status-indicator">
               <span class="pulse-dot pulse-green"></span>
-              <span>100% Operativa en Tiempo Real</span>
+              <span>100% operativa en tiempo real</span>
             </span>
           </div>
 
-          <h3 class="demo-showcase-title">Mira Exactamente lo que Vas a Utilizar</h3>
+          <h3 class="demo-showcase-title">Mira exactamente lo que vas a utilizar</h3>
           <p class="demo-showcase-desc">
             Prueba directamente el entorno desarrollado para psicólogos y psicoterapeutas: desde la cara pública que orienta y capta a tus pacientes, hasta el panel privado donde organizas tu agenda semanal, expedientes clínicos y finanzas mensuales.
           </p>
@@ -1057,8 +953,7 @@
   <section class="pricing-section section-spacing" id="pricing">
     <div class="container">
       <div class="section-header">
-        <div class="section-tag">INVERSIÓN TRANSPARENTE · SIN COMISIONES</div>
-        <h2 class="section-title">Planes y Soluciones para Psicoterapeutas</h2>
+        <h2 class="section-title">Planes y soluciones para psicoterapeutas</h2>
         <p class="section-subtitle">
           Inversión clara, sin sorpresas ni comisiones ocultas por paciente. Diseñados para adaptarse a la etapa en que se encuentra tu práctica terapéutica.
         </p>
@@ -1083,11 +978,11 @@
             </div>
             <div class="pricing-payment-type">Pago inicial único</div>
             <div class="pricing-scheme">
-              ESQUEMA 50/50: $2,950 anticipo · $2,950 al entregar tu sitio publicado
+              50% de anticipo ($2,950) · 50% al publicar tu sitio ($2,950)
             </div>
             <div class="pricing-recurring-details">
               <div class="detail-row">
-                <span>Hosting en VPS (1er año):</span>
+                <span>Hosting y servidor privado (1er año):</span>
                 <strong class="text-accent">Incluido · después $1,200 MXN/año</strong>
               </div>
               <div class="detail-row">
@@ -1128,33 +1023,6 @@
                 <span><strong>Acompañamiento directo 1 a 1:</strong> Inducción personalizada con Cristhian Ruiz para operar tu web con fluidez.</span>
               </li>
             </ul>
-
-            <details class="pricing-details-accordion">
-              <summary class="pricing-details-summary">
-                <span>Ver todo lo que incluye</span>
-                <svg class="pricing-details-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </summary>
-              <div class="pricing-details-content">
-                <ul class="pricing-feature-list">
-                  <li>
-                    <span class="feature-check text-accent">✓</span>
-                    <span><strong>Formulario y aviso de privacidad:</strong> Redacción formal bajo normativas de confidencialidad de datos.</span>
-                  </li>
-                  <li>
-                    <span class="feature-check text-accent">✓</span>
-                    <span><strong>Guía para aviso de publicidad:</strong> Orientación sobre requisitos de publicidad sanitaria en México.</span>
-                  </li>
-                  <li>
-                    <span class="feature-check text-accent">✓</span>
-                    <span><strong>Hosting incluido en VPS:</strong> Primer año incluido; después $1,200 MXN/año (Cloudflare como CDN/DNS).</span>
-                  </li>
-                </ul>
-              </div>
-            </details>
-
-            <div class="pricing-scope-clarification">
-              <p><strong>La personalización de tu identidad, secciones y contenido está incluida.</strong> Los requerimientos técnicos avanzados o integraciones especiales se cotizan por separado.</p>
-            </div>
           </div>
 
           <div class="pricing-action">
@@ -1183,15 +1051,15 @@
             </div>
             <div class="pricing-payment-type">Pago inicial de puesta en marcha</div>
             <div class="pricing-scheme">
-              ESQUEMA 50/50: $1,450 anticipo · $1,450 al entregar tu plataforma lista
+              50% de anticipo ($1,450) · 50% al entregar tu plataforma ($1,450)
             </div>
             <div class="pricing-recurring-details">
               <div class="detail-row">
-                <span>VPS, base de datos y soporte:</span>
+                <span>Servidor privado, base de datos y soporte:</span>
                 <strong class="text-accent">$599 MXN / mes</strong>
               </div>
               <div class="detail-row detail-row-sub">
-                <span class="text-secondary">O anualidad: $5,990 MXN / año (ahorras 2 meses de servicio). Hosting en VPS y subdominio seguro incluidos.</span>
+                <span class="text-secondary">O anualidad: $5,990 MXN / año (ahorras 2 meses de servicio). Hosting y subdominio seguro incluidos.</span>
               </div>
               <div class="detail-row">
                 <span>Tiempo de Puesta en Marcha:</span>
@@ -1224,33 +1092,6 @@
                 <span><strong>Exportación:</strong> Padrón de pacientes y notas en CSV; adjuntos por solicitud.</span>
               </li>
             </ul>
-
-            <details class="pricing-details-accordion">
-              <summary class="pricing-details-summary">
-                <span>Ver todo lo que incluye</span>
-                <svg class="pricing-details-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </summary>
-              <div class="pricing-details-content">
-                <ul class="pricing-feature-list">
-                  <li>
-                    <span class="feature-check text-accent">✓</span>
-                    <span><strong>Subdominio seguro asignado:</strong> Acceso inmediato o conexión a un subdominio de tu dominio web actual.</span>
-                  </li>
-                  <li>
-                    <span class="feature-check text-accent">✓</span>
-                    <span><strong>Inducción personalizada 1 a 1:</strong> Sesión con Cristhian Ruiz para dejar tu sistema operativo y listo para usar.</span>
-                  </li>
-                  <li>
-                    <span class="feature-check text-accent">✓</span>
-                    <span><strong>Cero comisiones por consulta:</strong> Sin cobros por cita ni retenciones sobre tus honorarios profesionales.</span>
-                  </li>
-                </ul>
-              </div>
-            </details>
-
-            <div class="pricing-scope-clarification">
-              <p><strong>Exclusivo para gestión interna de tu consulta.</strong> No incluye diseño de sitio web público. Si en el futuro requieres tu web propia, puedes integrarla fácilmente.</p>
-            </div>
           </div>
 
           <div class="pricing-action">
@@ -1263,13 +1104,6 @@
 
         <!-- Plan 3: Consultorio Inteligente (Featured) -->
         <div class="pricing-card featured-pricing-card">
-          <div class="pricing-featured-ribbon">
-            <svg class="pricing-ribbon-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-            </svg>
-            <span>Tu Presencia Digital + Tu Plataforma</span>
-          </div>
-
           <div class="pricing-card-header">
             <span class="pricing-plan-badge text-accent">Paquete 03 · Web + Plataforma</span>
             <h3 class="pricing-plan-title">Consultorio Inteligente</h3>
@@ -1286,11 +1120,11 @@
             </div>
             <div class="pricing-payment-type">Pago inicial de implementación</div>
             <div class="pricing-scheme">
-              ESQUEMA 50/50: $3,950 anticipo · $3,950 al entregar tu plataforma lista
+              50% de anticipo ($3,950) · 50% al entregar tu plataforma ($3,950)
             </div>
             <div class="pricing-recurring-details">
               <div class="detail-row">
-                <span>VPS, base de datos y soporte:</span>
+                <span>Servidor privado, base de datos y soporte:</span>
                 <strong class="text-accent">$699 MXN / mes</strong>
               </div>
               <div class="detail-row detail-row-sub">
@@ -1327,37 +1161,6 @@
                 <span><strong>Cero comisiones por consulta:</strong> El 100% de tus honorarios entra directo a tu cuenta sin intermediarios.</span>
               </li>
             </ul>
-
-            <details class="pricing-details-accordion">
-              <summary class="pricing-details-summary">
-                <span>Ver todo lo que incluye</span>
-                <svg class="pricing-details-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </summary>
-              <div class="pricing-details-content">
-                <ul class="pricing-feature-list">
-                  <li>
-                    <span class="feature-check text-accent">✓</span>
-                    <span><strong>Control de cobros:</strong> Registro de honorarios y reportes administrativos básicos.</span>
-                  </li>
-                  <li>
-                    <span class="feature-check text-accent">✓</span>
-                    <span><strong>Guía para aviso de publicidad:</strong> Orientación sobre requisitos para servicios de salud en México.</span>
-                  </li>
-                  <li>
-                    <span class="feature-check text-accent">✓</span>
-                    <span><strong>Soporte técnico directo:</strong> 2 h/mes, inducción 1 a 1 y actualizaciones de seguridad incluidas.</span>
-                  </li>
-                  <li>
-                    <span class="feature-check text-accent">✓</span>
-                    <span><strong>Dominio .com gratis el 1er año:</strong> En modalidad de contratación anual.</span>
-                  </li>
-                </ul>
-              </div>
-            </details>
-
-            <div class="pricing-scope-clarification">
-              <p><strong>La personalización de tu identidad y contenido está incluida en la página web.</strong> Las funcionalidades adicionales o desarrollos especiales para necesidades específicas se cotizan por separado.</p>
-            </div>
           </div>
 
           <div class="pricing-action">
@@ -1369,127 +1172,10 @@
         </div>
       </div>
 
-      <!-- Scope & Add-ons: exact limits, no surprises -->
-      <div class="pricing-scope-card">
-        <h3 class="pricing-scope-title">Qué incluye exactamente cada paquete</h3>
-        <p class="pricing-scope-desc">Sin letras chiquitas: estos son los límites y lo que se cotiza aparte.</p>
-        <div class="pricing-scope-table-wrap">
-          <table class="pricing-scope-table">
-            <thead>
-              <tr>
-                <th scope="col">Concepto</th>
-                <th scope="col">01 · Web</th>
-                <th scope="col">02 · Plataforma</th>
-                <th scope="col">03 · Web + Plataforma</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Páginas web</th><td>Hasta 8</td><td>—</td><td>Hasta 8</td></tr>
-              <tr><th scope="row">Editor de contenido</th><td>No</td><td>No</td><td>Sí (“Mi Sitio Web”)</td></tr>
-              <tr><th scope="row">Dominio</th><td>Al costo, a tu nombre</td><td>Subdominio incluido</td><td>.com 1er año solo con plan anual</td></tr>
-              <tr><th scope="row">Hosting / SSL</th><td>VPS + Cloudflare</td><td>VPS + SSL</td><td>VPS + Cloudflare</td></tr>
-              <tr><th scope="row">Panel clínico</th><td>—</td><td>Agenda, pacientes, expedientes, notas, pagos, reportes, adjuntos y enlaces de video</td><td>Todo lo del 02</td></tr>
-              <tr><th scope="row">Almacenamiento</th><td>—</td><td>500 MB por consultorio</td><td>500 MB por consultorio</td></tr>
-              <tr><th scope="row">Usuarios</th><td>—</td><td>1 administrador</td><td>1 administrador</td></tr>
-              <tr><th scope="row">Formularios</th><td>1</td><td>—</td><td>1</td></tr>
-              <tr><th scope="row">SEO inicial</th><td>On-page + sitemap + Schema + Search Console</td><td>—</td><td>On-page + sitemap + Schema + Search Console</td></tr>
-              <tr><th scope="row">Capacitación</th><td>1 sesión de 60 min</td><td>1 sesión de 60 min</td><td>1 sesión de 60 min</td></tr>
-              <tr><th scope="row">Soporte</th><td>30 días de garantía por bugs</td><td>2 h/mes, L–V 9–18</td><td>2 h/mes, L–V 9–18</td></tr>
-              <tr><th scope="row">Respaldos</th><td>—</td><td>Diarios cifrados, 30 días</td><td>Diarios cifrados, 30 días</td></tr>
-              <tr><th scope="row">Exportación</th><td>Archivos estáticos</td><td>CSV + adjuntos por solicitud</td><td>CSV + adjuntos por solicitud</td></tr>
-              <tr><th scope="row">Revisiones</th><td>2 rondas</td><td>2 ajustes de configuración</td><td>2 rondas + 2 ajustes</td></tr>
-              <tr><th scope="row">Precio</th><td>Final, sin IVA</td><td>Final, sin IVA</td><td>Final, sin IVA</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="pricing-scope-hint">Desliza para ver la tabla completa &rarr;</p>
-
-        <details class="pricing-details-accordion pricing-scope-accordion">
-          <summary class="pricing-details-summary">
-            <span>Qué no incluye (y se cotiza aparte)</span>
-            <svg class="pricing-details-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </summary>
-          <div class="pricing-details-content">
-            <p>Dominio (salvo el 03 anual), logo o identidad de marca, fotografía profesional, redacción extra, páginas o secciones adicionales, blog, e-commerce, portal de pacientes con login, cobros con tarjeta, SMS/WhatsApp API, email marketing, migración de datos, multi-usuario o clínica, SEO mensual, ads, trámites legales (aviso de publicidad, NOM-004, aviso de privacidad legal), soporte fuera de las 2 h/mes y costos de terceros.</p>
-            <p><strong>Regla:</strong> cualquier cosa que no esté en la tabla se cotiza antes de empezar. Si supera $1,000 MXN, se pide 50% de anticipo.</p>
-          </div>
-        </details>
-      </div>
-
-      <div class="pricing-addons-card">
-        <h3 class="pricing-scope-title">Add-ons y cotizaciones extra</h3>
-        <div class="pricing-scope-table-wrap">
-          <table class="pricing-scope-table pricing-addons-table">
-            <thead>
-              <tr><th scope="col">Servicio extra</th><th scope="col">Desde</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Página extra</td><td>$1,200 MXN</td></tr>
-              <tr><td>Sección extra dentro de una página</td><td>$600 MXN</td></tr>
-              <tr><td>Ronda extra de cambios</td><td>$400 MXN/h (mín. 1 h)</td></tr>
-              <tr><td>Instrumento interactivo (motor existente)</td><td>$500 MXN c/u</td></tr>
-              <tr><td>Sección de Recursos desde cero</td><td>$3,500 MXN + $500/instrumento</td></tr>
-              <tr><td>Migración de datos</td><td>$500–$1,500 MXN</td></tr>
-              <tr><td>Usuario adicional / roles</td><td>Desde $1,500 MXN + mensualidad</td></tr>
-              <tr><td>Portal de pacientes con login</td><td>Desde $8,000 MXN</td></tr>
-              <tr><td>Cobros con tarjeta</td><td>Desde $5,000 MXN + comisión de pasarela</td></tr>
-              <tr><td>Capacitación extra</td><td>$800 MXN por sesión</td></tr>
-              <tr><td>Soporte extra</td><td>$400 MXN/h</td></tr>
-              <tr><td>Urgencia (&lt;7 días)</td><td>+20–30%</td></tr>
-              <tr><td>SEO mensual / ads</td><td>Cotización aparte</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Compliance Notice Card: Aviso de Publicidad -->
-      <div class="pricing-compliance-card">
-        <div class="compliance-icon-box text-accent">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-          </svg>
-        </div>
-        <div class="compliance-content">
-          <h4 class="compliance-title">También te orientamos con tu aviso de publicidad</h4>
-          <p class="compliance-desc">
-            Si utilizas tu sitio web para promocionar tus servicios profesionales de salud, es importante conocer las obligaciones relacionadas con la publicidad de estos servicios. Por eso, como parte de la puesta en marcha de tu sitio, te proporcionamos una <strong>guía práctica sobre el aviso de publicidad</strong>, explicándote qué es, por qué puede ser necesario y qué pasos debes considerar para realizarlo.
-          </p>
-          <p class="compliance-disclaimer">
-            <em>CrisDev no realiza el trámite en tu nombre ni sustituye la asesoría legal o regulatoria. Te proporcionamos la información y orientación necesaria para que puedas gestionarlo correctamente.</em>
-          </p>
-        </div>
-      </div>
-
-      <!-- Custom Project Notice Banner -->
-      <div class="pricing-custom-note">
-        <div class="custom-note-icon text-accent">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-            <polyline points="2 17 12 22 22 17"></polyline>
-            <polyline points="2 12 12 17 22 12"></polyline>
-          </svg>
-        </div>
-        <div class="custom-note-text">
-          <strong>¿Y si necesito algo diferente? — Desarrollo a medida</strong>
-          <span>La plataforma estándar de CrisDev está diseñada para cubrir las necesidades habituales de un profesional independiente. Si tienes una clínica, varios especialistas o necesitas una integración o flujo específico, podemos desarrollar una solución adicional: múltiples especialistas, agendas compartidas, roles para recepción y administración, pagos en línea o integraciones externas.</span>
-          <span class="custom-note-quote-tag">Los desarrollos a medida se cotizan de forma independiente.</span>
-        </div>
-        <a href="#contact" class="btn btn-secondary">
-          <span>Solicitar una cotización</span>
-          <span class="btn-arrow">&rarr;</span>
-        </a>
-      </div>
-
-      <!-- Contextual Link to Comparison Section -->
-      <div class="pricing-comparison-jump-wrapper">
-        <a href="#comparison" class="pricing-comparison-jump-link">
-          <span>¿Cómo nos comparamos con plataformas tradicionales como Doctoralia? Ver tabla comparativa</span>
-          <svg class="pricing-comparison-jump-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <polyline points="19 12 12 19 5 12"></polyline>
-          </svg>
-        </a>
-      </div>
+      <p class="pricing-detail-link">
+        ¿Quieres ver el alcance completo, lo que no incluye y los servicios extra?
+        <a href="#faq">Revisa las preguntas frecuentes <span aria-hidden="true">&rarr;</span></a>
+      </p>
     </div>
   </section>
 
@@ -1499,8 +1185,7 @@
   <section class="savings-calculator-section" id="savings-calculator">
     <div class="container">
       <div class="section-header text-center">
-        <div class="section-tag">COMPARADOR DE COSTO REAL · CRISTHIAN RUIZ</div>
-        <h2 class="section-title">¿Cuánto te Cuesta Rentar tu Consultorio Digital?</h2>
+        <h2 class="section-title">¿Cuánto te cuesta rentar tu consultorio digital?</h2>
         <p class="section-desc">
           Compara a 3 años lo que pagas hoy en agenda, directorio o software contra el costo de tener tu propia plataforma. Sin promesas: números claros con plan anual.
         </p>
@@ -1566,7 +1251,7 @@
         <div class="calculator-results-grid" aria-live="polite" aria-atomic="true">
           <!-- Card 1: SaaS Cost -->
           <div class="calc-metric-card">
-            <div class="metric-card-header">Gasto en Plataformas Externas</div>
+            <div class="metric-card-header">Gasto en plataformas externas</div>
             <div class="metric-card-amount" id="saasTotalDisplay">$72,662 MXN</div>
             <div class="metric-card-period">Acumulado en 36 meses sin adquirir ningún activo propio (Doctoralia y referencias con IVA).</div>
           </div>
@@ -1580,7 +1265,7 @@
 
           <!-- Card 3: Net Savings (Featured) -->
           <div class="calc-metric-card card-featured" id="netSavingsCard">
-            <div class="metric-card-header" id="savingsCardHeader">Tu Ahorro Neto a 3 Años</div>
+            <div class="metric-card-header" id="savingsCardHeader">Tu ahorro neto a 3 años</div>
             <div class="metric-card-amount" id="netSavingsDisplay">+$43,792 MXN</div>
             <div class="metric-card-period" id="savingsCardPeriod">Dinero que se queda en tu consultorio comparado con Doctoralia + IVA, en vez de pagar comisiones y rentas.</div>
             <div class="metric-badge-roi" id="roiBadgeDisplay">
@@ -1630,7 +1315,7 @@
     <div class="container">
       <div class="comparison-header">
         <div class="comparison-tag">TRANSPARENCIA · RETORNO DE INVERSIÓN</div>
-        <h2 class="comparison-title">Tu Consultorio Propio vs. Plataformas de Alquiler</h2>
+        <h2 class="comparison-title">Tu consultorio propio vs. plataformas de alquiler</h2>
         <p class="comparison-subtitle">
           Compara el impacto financiero y operativo de poseer tu propia infraestructura profesional frente a la suscripción anual de perfiles en directorios.
         </p>
@@ -1640,12 +1325,12 @@
         <table class="comparison-table" aria-label="Tabla comparativa entre directorios médicos tradicionales y CrisDev">
           <thead>
             <tr>
-              <th scope="col" class="comparison-col-factor">Criterio Operativo</th>
-              <th scope="col" class="comparison-col-competitor">Directorios Tradicionales (ej. Doctoralia)</th>
+              <th scope="col" class="comparison-col-factor">Criterio operativo</th>
+              <th scope="col" class="comparison-col-competitor">Directorios tradicionales (ej. Doctoralia)</th>
               <th scope="col" class="comparison-col-crisdev">
                 <div class="comparison-header-crisdev">
-                  <span>Tu Consultorio con CrisDev</span>
-                  <span class="comparison-badge-recommended">Activo Propio</span>
+                  <span>Tu consultorio con CrisDev</span>
+                  <span class="comparison-badge-recommended">Activo propio</span>
                 </div>
               </th>
             </tr>
@@ -1654,7 +1339,7 @@
             <!-- Row 1: Modelo -->
             <tr class="comparison-row">
               <td class="comparison-factor-cell">
-                <div class="comparison-factor-title">Modelo de Propiedad</div>
+                <div class="comparison-factor-title">Modelo de propiedad</div>
                 <div class="comparison-factor-desc">Titularidad del software y la presencia web</div>
               </td>
               <td class="comparison-col-competitor">
@@ -1668,7 +1353,7 @@
                 </div>
               </td>
               <td class="comparison-col-crisdev">
-                <span class="comparison-mobile-label">Tu Consultorio con CrisDev</span>
+                <span class="comparison-mobile-label">Tu consultorio con CrisDev</span>
                 <div class="comparison-cell-value">
                   <svg class="comparison-icon comparison-icon-positive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="20 6 9 17 4 12"></polyline>
@@ -1681,7 +1366,7 @@
             <!-- Row 2: Inversión Anual -->
             <tr class="comparison-row">
               <td class="comparison-factor-cell">
-                <div class="comparison-factor-title">Coste Anual Estimado</div>
+                <div class="comparison-factor-title">Coste anual estimado</div>
                 <div class="comparison-factor-desc">Cálculo de tarifas para consulta individual</div>
               </td>
               <td class="comparison-col-competitor">
@@ -1695,7 +1380,7 @@
                 </div>
               </td>
               <td class="comparison-col-crisdev">
-                <span class="comparison-mobile-label">Tu Consultorio con CrisDev</span>
+                <span class="comparison-mobile-label">Tu consultorio con CrisDev</span>
                 <div class="comparison-cell-value">
                   <svg class="comparison-icon comparison-icon-positive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="20 6 9 17 4 12"></polyline>
@@ -1708,7 +1393,7 @@
             <!-- Row 3: Comisiones -->
             <tr class="comparison-row">
               <td class="comparison-factor-cell">
-                <div class="comparison-factor-title">Comisiones por Paciente</div>
+                <div class="comparison-factor-title">Comisiones por paciente</div>
                 <div class="comparison-factor-desc">Cobros porcentuales por citas y cancelaciones</div>
               </td>
               <td class="comparison-col-competitor">
@@ -1722,7 +1407,7 @@
                 </div>
               </td>
               <td class="comparison-col-crisdev">
-                <span class="comparison-mobile-label">Tu Consultorio con CrisDev</span>
+                <span class="comparison-mobile-label">Tu consultorio con CrisDev</span>
                 <div class="comparison-cell-value">
                   <svg class="comparison-icon comparison-icon-positive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="20 6 9 17 4 12"></polyline>
@@ -1735,7 +1420,7 @@
             <!-- Row 4: Identidad y Marca -->
             <tr class="comparison-row">
               <td class="comparison-factor-cell">
-                <div class="comparison-factor-title">Marca y Exclusividad</div>
+                <div class="comparison-factor-title">Marca y exclusividad</div>
                 <div class="comparison-factor-desc">Entorno donde el paciente te encuentra</div>
               </td>
               <td class="comparison-col-competitor">
@@ -1749,7 +1434,7 @@
                 </div>
               </td>
               <td class="comparison-col-crisdev">
-                <span class="comparison-mobile-label">Tu Consultorio con CrisDev</span>
+                <span class="comparison-mobile-label">Tu consultorio con CrisDev</span>
                 <div class="comparison-cell-value">
                   <svg class="comparison-icon comparison-icon-positive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="20 6 9 17 4 12"></polyline>
@@ -1776,7 +1461,7 @@
                 </div>
               </td>
               <td class="comparison-col-crisdev">
-                <span class="comparison-mobile-label">Tu Consultorio con CrisDev</span>
+                <span class="comparison-mobile-label">Tu consultorio con CrisDev</span>
                 <div class="comparison-cell-value">
                   <svg class="comparison-icon comparison-icon-positive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="20 6 9 17 4 12"></polyline>
@@ -1803,7 +1488,7 @@
                 </div>
               </td>
               <td class="comparison-col-crisdev">
-                <span class="comparison-mobile-label">Tu Consultorio con CrisDev</span>
+                <span class="comparison-mobile-label">Tu consultorio con CrisDev</span>
                 <div class="comparison-cell-value">
                   <svg class="comparison-icon comparison-icon-positive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="20 6 9 17 4 12"></polyline>
@@ -1847,8 +1532,7 @@
   <section class="trust-section section-spacing" id="security">
     <div class="container">
       <div class="section-header">
-        <div class="section-tag">PRIVACIDAD · SECRETO PROFESIONAL</div>
-        <h2 class="section-title">Tu Información Merece Especial Cuidado</h2>
+        <h2 class="section-title">Tu información merece especial cuidado</h2>
         <p class="section-subtitle">
           Una consulta profesional maneja información sensible. Por eso la privacidad, el resguardo clínico y el control de acceso forman parte fundamental de cada solución.
         </p>
@@ -1861,7 +1545,7 @@
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
             </svg>
           </div>
-          <h3 class="trust-card-title">Protección y Control de Acceso</h3>
+          <h3 class="trust-card-title">Protección y control de acceso</h3>
           <p class="trust-card-desc">
             La plataforma utiliza mecanismos de resguardo y acceso privado con credenciales exclusivas, orientada a los lineamientos de confidencialidad de la norma NOM-004-SSA3 y el secreto profesional.
           </p>
@@ -1875,7 +1559,7 @@
               <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
             </svg>
           </div>
-          <h3 class="trust-card-title">Sin Marketplaces ni Directorios</h3>
+          <h3 class="trust-card-title">Sin marketplaces ni directorios</h3>
           <p class="trust-card-desc">
             La información de tus pacientes te pertenece exclusivamente a ti. No se utiliza para directorios públicos ni tienes que competir con otros terapeutas dentro de una app masiva.
           </p>
@@ -1890,7 +1574,7 @@
               <line x1="12" y1="3" x2="12" y2="15"/>
             </svg>
           </div>
-          <h3 class="trust-card-title">Cobros Directos Sin Comisiones</h3>
+          <h3 class="trust-card-title">Cobros directos sin comisiones</h3>
           <p class="trust-card-desc">
             Tus pacientes te pagan el 100% de sus honorarios directamente a tu cuenta bancaria o en efectivo. CrisDev no descuenta ni cobra comisiones por paciente atendido.
           </p>
@@ -1906,7 +1590,7 @@
   <section class="operator-section section-spacing" id="operator">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">¿Quién Está Detrás de CrisDev?</h2>
+        <h2 class="section-title">¿Quién está detrás de CrisDev?</h2>
         <p class="section-subtitle">
           Soy Cristhian Ruiz, desarrollador de software y plataformas web. Trabajo directamente contigo para construir tu presencia digital y poner en marcha tu plataforma.
         </p>
@@ -1955,8 +1639,7 @@
 
     <div class="container faq-container">
       <div class="section-header">
-        <div class="section-tag">DUDAS RESUELTAS · TRANSPARENCIA TOTAL</div>
-        <h2 class="section-title">Preguntas Frecuentes</h2>
+        <h2 class="section-title">Preguntas frecuentes</h2>
         <p class="section-subtitle">
           Todo lo que necesitas saber sobre el desarrollo, inversión, funcionamiento y seguridad de tu plataforma antes de iniciar.
         </p>
@@ -2050,10 +1733,10 @@
           </div>
         </details>
 
-        <!-- FAQ 6 -->
+        <!-- FAQ 6: Paquetes, hosting y alcance -->
         <details class="faq-item">
           <summary class="faq-question">
-            <span class="faq-title">¿Cómo funciona el pago del dominio y los servidores?</span>
+            <span class="faq-title">¿Qué incluye cada paquete y dónde se aloja mi web?</span>
             <span class="faq-icon-box" aria-hidden="true">
               <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="6 9 12 15 18 9"></polyline>
@@ -2061,9 +1744,87 @@
             </span>
           </summary>
           <div class="faq-answer">
-            <p>En <strong>Presencia Digital ($5,900 MXN, precio final)</strong>, el hosting está incluido el primer año en VPS (Cloudflare como CDN/DNS); después cuesta <strong>$1,200 MXN/año</strong>. El único costo recurrente adicional es la renovación anual de tu dominio (~$195 a $800 MXN/año registrado a tu nombre).</p>
-            <p>En <strong>Plataforma Clínica ($2,900 MXN de inicio)</strong>, la base de datos aislada, el VPS y el mantenimiento continuo tienen una cuota de <strong>$599 MXN/mes</strong> (o <strong>$5,990 MXN/año</strong> con 2 meses bonificados), con subdominio seguro incluido.</p>
-            <p>En <strong>Consultorio Inteligente ($7,900 MXN inicial)</strong>, el VPS, la base de datos y el soporte técnico tienen una cuota de <strong>$699 MXN/mes</strong> o anualidad de <strong>$6,990 MXN/año</strong>, donde ahorras 2 meses e incluye tu dominio .com gratis durante el primer año solo con plan anual.</p>
+            <p>Elige la base que necesitas. Puedes empezar con una y sumar la otra después.</p>
+            <ul class="faq-package-list">
+              <li><strong>01 · Presencia digital.</strong> Tu web profesional de hasta 8 páginas, con 2 rondas de revisión, formulario, botones de WhatsApp y tu propio dominio. Ideal si solo necesitas presencia en internet.</li>
+              <li><strong>02 · Plataforma clínica.</strong> Agenda, pacientes, expedientes, notas, pagos y enlaces de videollamada. Incluye servidor y soporte, pero no una web pública.</li>
+              <li><strong>03 · Consultorio inteligente.</strong> Todo lo del 01 y el 02 en un solo lugar. Con plan anual, el dominio .com va incluido el primer año.</li>
+            </ul>
+            <p><strong>¿Dónde vive todo?</strong> Todas las webs y plataformas se alojan en un VPS privado que yo administro. No tienes que contratar hosting, servidores ni estar al pendiente de la infraestructura. Cloudflare solo nos ayuda con velocidad y seguridad; no es un cobro aparte.</p>
+            <details class="faq-scope-details">
+              <summary>Ver tabla completa de alcance</summary>
+              <div class="pricing-scope-table-wrap">
+                <table class="pricing-scope-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Concepto</th>
+                      <th scope="col">01 · Web</th>
+                      <th scope="col">02 · Plataforma</th>
+                      <th scope="col">03 · Web + Plataforma</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+              <tr><th scope="row">Páginas web</th><td>Hasta 8</td><td>—</td><td>Hasta 8</td></tr>
+              <tr><th scope="row">Editor de contenido</th><td>No</td><td>No</td><td>Sí (“Mi Sitio Web”)</td></tr>
+              <tr><th scope="row">Dominio</th><td>Al costo, a tu nombre</td><td>Subdominio incluido</td><td>.com 1er año solo con plan anual</td></tr>
+              <tr><th scope="row">Hosting / SSL</th><td>VPS + Cloudflare</td><td>VPS + SSL</td><td>VPS + Cloudflare</td></tr>
+              <tr><th scope="row">Panel clínico</th><td>—</td><td>Agenda, pacientes, expedientes, notas, pagos, reportes, adjuntos y enlaces de video</td><td>Todo lo del 02</td></tr>
+              <tr><th scope="row">Almacenamiento</th><td>—</td><td>500 MB por consultorio</td><td>500 MB por consultorio</td></tr>
+              <tr><th scope="row">Usuarios</th><td>—</td><td>1 administrador</td><td>1 administrador</td></tr>
+              <tr><th scope="row">Formularios</th><td>1</td><td>—</td><td>1</td></tr>
+              <tr><th scope="row">SEO inicial</th><td>On-page + sitemap + Schema + Search Console</td><td>—</td><td>On-page + sitemap + Schema + Search Console</td></tr>
+              <tr><th scope="row">Capacitación</th><td>1 sesión de 60 min</td><td>1 sesión de 60 min</td><td>1 sesión de 60 min</td></tr>
+              <tr><th scope="row">Soporte</th><td>30 días de garantía por bugs</td><td>2 h/mes, L–V 9–18</td><td>2 h/mes, L–V 9–18</td></tr>
+              <tr><th scope="row">Respaldos</th><td>—</td><td>Diarios cifrados, 30 días</td><td>Diarios cifrados, 30 días</td></tr>
+              <tr><th scope="row">Exportación</th><td>Archivos estáticos</td><td>CSV + adjuntos por solicitud</td><td>CSV + adjuntos por solicitud</td></tr>
+              <tr><th scope="row">Revisiones</th><td>2 rondas</td><td>2 ajustes de configuración</td><td>2 rondas + 2 ajustes</td></tr>
+              <tr><th scope="row">Precio</th><td>Final, sin IVA</td><td>Final, sin IVA</td><td>Final, sin IVA</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="pricing-scope-hint">Desliza para ver la tabla completa &rarr;</p>
+            </details>
+          </div>
+        </details>
+
+        <!-- FAQ 6b: Exclusiones y add-ons -->
+        <details class="faq-item">
+          <summary class="faq-question">
+            <span class="faq-title">¿Qué no incluye y qué puedo agregar después?</span>
+            <span class="faq-icon-box" aria-hidden="true">
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            <p>Para que no haya sorpresas, esto se cotiza aparte: dominio (salvo el 03 anual), logo o identidad de marca, fotografía profesional, redacción extra, páginas o secciones adicionales, blog, e-commerce, portal de pacientes con login, cobros con tarjeta, SMS/WhatsApp API, email marketing, migración de datos, multi-usuario o clínica, SEO mensual, ads, trámites legales (aviso de publicidad, NOM-004, aviso de privacidad legal), soporte fuera de las 2 h/mes y costos de terceros.</p>
+            <p><strong>Regla:</strong> cualquier cosa que no esté en la tabla se cotiza antes de empezar. Si supera $1,000 MXN, se pide 50% de anticipo.</p>
+            <details class="faq-scope-details">
+              <summary>Ver add-ons y precios</summary>
+              <div class="pricing-scope-table-wrap">
+                <table class="pricing-scope-table pricing-addons-table">
+                  <thead>
+                    <tr><th scope="col">Servicio extra</th><th scope="col">Desde</th></tr>
+                  </thead>
+                  <tbody>
+              <tr><td>Página extra</td><td>$1,200 MXN</td></tr>
+              <tr><td>Sección extra dentro de una página</td><td>$600 MXN</td></tr>
+              <tr><td>Ronda extra de cambios</td><td>$400 MXN/h (mín. 1 h)</td></tr>
+              <tr><td>Instrumento interactivo (motor existente)</td><td>$500 MXN c/u</td></tr>
+              <tr><td>Sección de Recursos desde cero</td><td>$3,500 MXN + $500/instrumento</td></tr>
+              <tr><td>Migración de datos</td><td>$500–$1,500 MXN</td></tr>
+              <tr><td>Usuario adicional / roles</td><td>Desde $1,500 MXN + mensualidad</td></tr>
+              <tr><td>Portal de pacientes con login</td><td>Desde $8,000 MXN</td></tr>
+              <tr><td>Cobros con tarjeta</td><td>Desde $5,000 MXN + comisión de pasarela</td></tr>
+              <tr><td>Capacitación extra</td><td>$800 MXN por sesión</td></tr>
+              <tr><td>Soporte extra</td><td>$400 MXN/h</td></tr>
+              <tr><td>Urgencia (&lt;7 días)</td><td>+20–30%</td></tr>
+              <tr><td>SEO mensual / ads</td><td>Cotización aparte</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
           </div>
         </details>
 
@@ -2202,7 +1963,7 @@
             </span>
           </summary>
           <div class="faq-answer">
-            <p>Tu sitio web y tu plataforma clínica operan en un VPS con Cloudflare como CDN/DNS, por lo que funcionan de forma autónoma las 24 horas del día sin depender de una computadora personal.</p>
+            <p>Tu web y tu plataforma viven en un servidor privado que administro yo, con respaldos y monitoreo. Cloudflare nos ayuda con velocidad y seguridad. Por eso funcionan de forma autónoma las 24 horas del día, sin depender de una computadora personal.</p>
             <p>Si requieres mantenimiento, ajustes o resolución de dudas, el soporte es directo y personal conmigo vía WhatsApp, pero la operación continua de tu consultorio y la recepción de pacientes nunca se detienen.</p>
           </div>
         </details>
@@ -2232,8 +1993,7 @@
   <section class="contact-section section-spacing" id="contact">
     <div class="container">
       <div class="section-header">
-        <div class="section-tag">CONTACTO DIRECTO · ASESORÍA PERSONALIZADA</div>
-        <h2 class="section-title">Empieza a Modernizar Tu Consulta</h2>
+        <h2 class="section-title">Empieza a modernizar tu consulta</h2>
         <p class="section-subtitle">
           No necesitas combinar diferentes herramientas para tener una presencia profesional y organizar tu consulta.
         </p>
@@ -2243,7 +2003,7 @@
       <div class="central-whatsapp-wrapper">
         <div class="contact-card centered-whatsapp-card">
           <div class="action-card-header">
-            <h3>Conversemos Sobre Tu Consulta</h3>
+            <h3>Conversemos sobre tu consulta</h3>
           </div>
           <p class="action-card-desc">
             Una web que representa tu práctica.<br>
@@ -2272,11 +2032,11 @@
             <div class="intent-pills-row" role="radiogroup" aria-label="Preferencia de contacto">
               <button type="button" class="intent-pill-btn is-active" id="intentChat" data-intent="chat" role="radio" aria-checked="true">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                <span>Preguntas Rápidas</span>
+                <span>Preguntas rápidas</span>
               </button>
               <button type="button" class="intent-pill-btn" id="intentDemo" data-intent="demo" role="radio" aria-checked="false">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
-                <span>Demo en Vivo de 15 Min</span>
+                <span>Demo en vivo de 15 min</span>
               </button>
             </div>
           </div>
@@ -2313,17 +2073,17 @@
     <div class="footer-links">
       <a href="#hero" class="footer-link">Inicio</a>
       <span class="footer-separator">·</span>
-      <a href="#web-ui" class="footer-link">Presencia Digital</a>
+      <a href="#web-ui" class="footer-link">Presencia digital</a>
       <span class="footer-separator">·</span>
-      <a href="#infrastructure" class="footer-link">Gestión de Consultas</a>
+      <a href="#infrastructure" class="footer-link">Gestión de consultas</a>
       <span class="footer-separator">·</span>
-      <a href="#pricing" class="footer-link">Planes y Precios</a>
+      <a href="#pricing" class="footer-link">Planes y precios</a>
       <span class="footer-separator">·</span>
       <a href="#security" class="footer-link">Privacidad</a>
       <span class="footer-separator">·</span>
-      <a href="#operator" class="footer-link">Sobre Mí</a>
+      <a href="#operator" class="footer-link">Sobre mí</a>
       <span class="footer-separator">·</span>
-      <a href="#faq" class="footer-link">Preguntas Frecuentes</a>
+      <a href="#faq" class="footer-link">Preguntas frecuentes</a>
       <span class="footer-separator">·</span>
       <a href="/aviso-de-privacidad" class="footer-link">Aviso de Privacidad</a>
       <span class="footer-separator">·</span>
@@ -2349,8 +2109,8 @@
   <!-- END:FOOTER -->
 
   <!-- JavaScript Modules -->
-  <script type="module" src="js/theme-manager.js?v=13.5"></script>
-  <script type="module" src="js/terminal-effects.js?v=13.5"></script>
+  <script type="module" src="js/theme-manager.js?v=14.0"></script>
+  <script type="module" src="js/terminal-effects.js?v=14.0"></script>
 
 </body>
 </html>

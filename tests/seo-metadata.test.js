@@ -94,10 +94,10 @@ describe('SEO, GEO, AEO & Accessibility Metadata Compliance Suite', () => {
     }
   });
 
-  test('AEO 1:1 Parity: index.html FAQPage JSON-LD must match visible DOM FAQs (16/16)', () => {
+  test('AEO 1:1 Parity: index.html FAQPage JSON-LD must match visible DOM FAQs (17/17)', () => {
     const schemaQs = extractSchemaFaqQuestions(indexHtml);
     const domQs = extractDomFaqQuestions(indexHtml);
-    assert.equal(schemaQs.length, 16, 'index.html JSON-LD must have 16 FAQs');
+    assert.equal(schemaQs.length, 17, 'index.html JSON-LD must have 17 FAQs');
     assert.deepEqual(domQs, schemaQs, 'index.html DOM FAQs must match FAQPage JSON-LD 1:1');
   });
 

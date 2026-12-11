@@ -6,7 +6,7 @@
  * ==========================================================================
  */
 
-import { PRICING, getThreeYearCostGross, getAnnualGross, getSetupGross } from '../config/pricing.js?v=13.5';
+import { PRICING, getThreeYearCostGross, getAnnualGross, getSetupGross } from '../config/pricing.js?v=14.0';
 
 /**
  * Calculates 3-year subscription costs, CrisDev investment, and net savings.

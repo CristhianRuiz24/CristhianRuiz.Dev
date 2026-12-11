@@ -1,21 +1,24 @@
 # Sesión activa — CrisDev (`cristhianruiz.dev`)
 
 **Última actualización:** 2026-12-10
-**Fase SDD actual:** Cierre de Sesión — Feature 027 (Precios finales sin IVA, hosting VPS y cuota anual del 01) implementada, comprometida y desplegada en producción (`v5.7.5`, `?v=13.5`, commit `d2ae251`); pendiente validación legal/contable.
+**Fase SDD actual:** Cierre de Sesión — Feature 028 (Refresh editorial con marca CrisDev y alcance en FAQ) implementada en local (`v5.8.0`, `?v=14.0`); pendiente commit, deploy y validación final.
 
-## Feature 027 — Precios finales, hosting VPS y cuota anual del 01 (2026-12-10)
+## Feature 028 — Refresh editorial con marca CrisDev y alcance en FAQ (2026-12-10)
 
-- **Precios finales:** CrisDev no cobra IVA ni emite CFDI. Se retiraron “+ IVA”, totales gross, la FAQ “¿Emiten factura?” y las promesas de CFDI de landing, comparativa, llms y legal.
-- **Catálogo:** 01 `$5,900`; 02 `$2,900 + $599/mes` o `$5,990/año`; 03 `$7,900 + $699/mes` o `$6,990/año`. A 3 años: `$8,300 / $20,870 / $28,870`.
-- **Hosting:** los tres paquetes corren en VPS (Hetzner CX22); Cloudflare solo es DNS/CDN. El 01 incluye hosting el primer año y renueva a `$1,200/año` desde el año 2; 02/03 lo incluyen en su cuota.
-- **Calculadora:** default Doctoralia Starter + IVA (`$2,018.40/mes`) vs CrisDev 03 final (`$28,870`), ahorro `+$43,792` y ROI ~6 meses; el 01 suma sus dos renovaciones de hosting.
-- **Comparativa:** CrisDev final vs Doctoralia lista + IVA. Año 1: `$14,890` vs `$24,220.80` (ahorro `$9,330.80`). A 3 años: ahorros `$43,792.40 / $68,848.40 / $95,157.20`.
-- **Fuente única:** `js/config/pricing.js` con `TAX_RATE = 0`; referencias de mercado gross. `getThreeYearCost('pkg1') = $8,300`.
-- **Legal:** términos con estado fiscal y hosting del 01; SLA y tablas de subprocesadores con VPS + Cloudflare DNS/CDN. Siguen siendo **BORRADOR** y no se publican.
-- **Playbook `demo`:** precios finales, VPS, renovación del 01 y claims corregidos (v5.7.5).
-- **Tests:** `56/56` en verde, incluido guard RF-ADV-1 contra regresiones de IVA/CFDI y RF-ADV-2 de invariantes aritméticos.
-- **Cierre:** verificación visual 390/1280 sin overflow ni errores; commit `d2ae251` y push a `origin/main`; producción sirve “Precio final” y “$1,200 MXN/año” sin claims de IVA/CFDI.
-- **Pendiente:** revisión legal/contable, consentimientos de casos, video y analítica.
+- **Alcance en FAQ:** la tabla de “qué incluye”, la lista de “qué no incluye” y la tabla de add-ons salieron de pricing y viven en FAQ. Pricing quedó en tres tarjetas con precio, pago 50/50 y enlace a la FAQ.
+- **FAQ de paquetes:** 17 preguntas; “¿Qué incluye cada paquete y dónde se aloja mi web?” resume 01/02/03 y explica que todas las webs/plataformas viven en un VPS privado administrado por CrisDev; “¿Qué no incluye y qué puedo agregar después?” concentra exclusiones y add-ons.
+- **Marca:** se restauró la paleta CrisDev (`#1A365D`, `#0077B6`, `#F8F9FA`; oscuro `#0A0F1D`, `#111C35`, `#38BDF8`) tras una primera iteración cálida que se salió de la identidad.
+- **Jerarquía editorial:** Fraunces para títulos + Inter para cuerpo/datos; sentence case; sin etiquetas Eyebrow en mayúsculas; sin gradientes en tarjetas; bordes de 1 px y sombras casi nulas.
+- **Hero y secciones:** captura real del panel en el hero, secciones alineadas a la izquierda, columnas con reglas finas en lugar de tarjetas repetidas; se retiraron los tres pilares genéricos de web.
+- **Páginas secundarias:** comparativa, privacidad y 404 heredan tipografía y paleta.
+- **Tests:** `56/56` en verde; paridad FAQ `17/17`; guard de IVA/CFDI intacto.
+- **Pendiente:** verificación visual final, commit/push con autorización, revisión legal/contable, consentimientos, video y analítica.
+
+## Feature 027 — Precios finales, hosting VPS y cuota anual del 01 (histórico, desplegado)
+
+- CrisDev sin IVA/CFDI; precios finales y hosting en VPS con Cloudflare como DNS/CDN.
+- 01 `$5,900` + `$1,200/año` desde el año 2 (`$8,300` a 3 años); 02 `$20,870`; 03 `$28,870`.
+- Calculadora y comparativa recalculadas; commit `d2ae251` desplegado en producción.
 
 ## Feature 026 — Catálogo puente, IVA, alcance y comparador (histórico, superado por 027)
 

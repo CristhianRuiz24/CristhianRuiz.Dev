@@ -4,7 +4,7 @@
  */
 
 import { CONFIG, getWhatsAppUrl } from './config.js';
-import { initSavingsCalculator, initContactIntentSelector } from './modules/savings-calculator.js?v=13.5';
+import { initSavingsCalculator, initContactIntentSelector } from './modules/savings-calculator.js?v=14.0';
 
 /**
  * Injects dynamic WhatsApp URLs into all designated CTA buttons
@@ -196,7 +196,8 @@ function initFaqFilters() {
     '¿Me ayudan con el aviso de publicidad?': 'legal',
     '¿Hay comisión por cada paciente o consulta?': 'precios',
     '¿Puedo utilizar mi propio dominio?': 'web',
-    '¿Cómo funciona el pago del dominio y los servidores?': 'precios',
+    '¿Qué incluye cada paquete y dónde se aloja mi web?': 'precios',
+    '¿Qué no incluye y qué puedo agregar después?': 'precios',
     '¿Puedo contratar únicamente la plataforma clínica si ya tengo mi propia página web o uso redes sociales?': 'plataforma',
     '¿De quién es la propiedad de mi página web y de los expedientes de mis pacientes?': 'legal',
     '¿Es seguro el panel para las notas de evolución y el secreto profesional?': 'plataforma',
@@ -206,8 +207,7 @@ function initFaqFilters() {
     '¿Puedo probar el sistema antes de contratar?': 'soporte',
     '¿Me ayudan a aprender a utilizarlo?': 'soporte',
     '¿Qué sucede si un día no estás disponible de inmediato o hay un imprevisto?': 'soporte',
-    '¿Cuál es la diferencia entre CrisDev y plataformas como Doctoralia?': 'legal',
-    '¿Emiten factura?': 'precios'
+    '¿Cuál es la diferencia entre CrisDev y plataformas como Doctoralia?': 'legal'
   };
 
   items.forEach((item) => {

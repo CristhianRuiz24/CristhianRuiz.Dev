@@ -459,7 +459,7 @@ Referencia: `specs/024-paquete-03-plataforma-clinica-independiente/tasks.md`
 
 # Feature 027: Precios finales sin IVA y Hosting VPS (`v5.7.5`, `?v=13.5`)
 
-**Estado:** ✅ Implementada en local (56/56 tests; pendiente verificación visual, commit y deploy)
+**Estado:** ✅ Desplegada en producción (commit `d2ae251`)
 **Referencia:** `specs/027-precios-finales-sin-iva-hosting-vps/tasks.md`
 
 | ID | Tarea | Estado | Nota |
@@ -479,6 +479,30 @@ Referencia: `specs/024-paquete-03-plataforma-clinica-independiente/tasks.md`
 - [ ] P1: consentimientos escritos de Laura/Viviana/Frida/César para casos de estudio.
 - [ ] P2: grabar video demo de 60–90 s con datos ficticios.
 - [ ] P2: crear sitio en Umami/Plausible y añadir `data-website-id`.
+- [ ] P2: commit/push y deploy, previa autorización.
+
+---
+
+# Feature 028: Refresh editorial con marca CrisDev y alcance en FAQ (`v5.8.0`, `?v=14.0`)
+
+**Estado:** ✅ Implementada en local (56/56 tests; pendiente commit, deploy y validación final)
+**Referencia:** `specs/028-refresh-editorial-brand-faq/tasks.md`
+
+| ID | Tarea | Estado | Nota |
+| :--- | :--- | :--- | :--- |
+| **T1** | Documentación SDD inicial (Spec 028) | ✅ hecho | `spec.md`, `plan.md` y `tasks.md`. |
+| **T2** | Alcance, exclusiones y add-ons a FAQ | ✅ hecho | Pricing sin tablas; FAQ con alcance completo. |
+| **T3** | FAQ de paquetes y hosting | ✅ hecho | 17 FAQs; VPS privado explicado una vez; tabla desplegable. |
+| **T4** | Capa editorial con marca | ✅ hecho | Azul marino/azul clínico; Fraunces + Inter; sin uppercase ni gradientes. |
+| **T5** | Hero y secciones | ✅ hecho | Captura real; headers izquierda; columnas con reglas finas. |
+| **T6** | Pricing y páginas secundarias | ✅ hecho | 3 tarjetas + enlace a FAQ; comparativa/legal/404 alineadas. |
+| **T7** | Tests, versión y documentación | ✅ hecho | `56/56`, `17/17`, `v5.8.0`, `?v=14.0`. |
+| **T8** | Verificación visual y commit | 🔄 en curso | 390/1280 claro/oscuro sin overflow ni errores; falta autorización de commit. |
+
+**Backlog posterior (no incluido en 028):**
+- [ ] P1: revisión legal/contable y firma de documentos; publicar solo después.
+- [ ] P1: consentimientos de casos de estudio.
+- [ ] P2: grabar video demo y configurar Umami/Plausible.
 - [ ] P2: commit/push y deploy, previa autorización.
 
 Estados: ⬜ pendiente · 🔄 en curso · ✅ hecho · ⛔ bloqueado · ⏸️ pospuesta

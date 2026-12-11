@@ -289,7 +289,7 @@ describe('Navigation & Link Integrity Suite', () => {
     assert.ok(indexHtml.includes('Paquete 02 · Solo Software Clínico'), 'Missing Paquete 02 badge in index.html');
     assert.ok(indexHtml.includes('Paquete 03 · Web + Plataforma'), 'Missing Paquete 03 badge in index.html');
     assert.ok(indexHtml.includes('2,900'), 'Missing $2,900 MXN pricing for Paquete 02 in index.html');
-    assert.ok(indexHtml.includes('$1,450 anticipo'), 'Missing $1,450 50/50 breakdown in index.html');
+    assert.ok(indexHtml.includes('50% de anticipo ($1,450)'), 'Missing $1,450 50/50 breakdown in index.html');
     assert.ok(
       indexHtml.includes('¿Puedo contratar únicamente la plataforma clínica si ya tengo mi propia página web o uso redes sociales?'),
       'Missing standalone platform FAQ in index.html'
@@ -407,8 +407,10 @@ test('Feature 027: final prices without IVA/CFDI claims and VPS hosting', () => 
   }
 
   assert.ok(indexHtml.includes('Precio final'), 'Landing must label CrisDev prices as final');
-  assert.ok(indexHtml.includes('Hosting incluido en VPS'), 'Landing must document VPS hosting for Package 01');
+  assert.ok(indexHtml.includes('se alojan en un VPS privado'), 'FAQ must document the private VPS hosting model');
   assert.ok(indexHtml.includes('$1,200 MXN/año'), 'Landing must document $1,200/year hosting renewal for Package 01');
-  assert.ok(indexHtml.includes('VPS + Cloudflare'), 'Comparison table must show VPS + Cloudflare');
+  assert.ok(indexHtml.includes('VPS + Cloudflare'), 'FAQ scope table must show VPS + Cloudflare');
+  assert.ok(indexHtml.includes('¿Qué incluye cada paquete y dónde se aloja mi web?'), 'FAQ must explain what each package includes and where it is hosted');
+  assert.ok(indexHtml.includes('¿Qué no incluye y qué puedo agregar después?'), 'FAQ must explain exclusions and add-ons');
   assert.ok(llmsFull.includes('$8,300 MXN'), 'llms-full.txt must document Package 01 3-year total with hosting renewals');
 });
